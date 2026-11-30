@@ -28,17 +28,18 @@
   /* top bar: every control is 34 px tall and they share one centre line; the selling terms sit under the buttons on the right */
   #top .bar { display: flex; align-items: flex-start; gap: 12px; --bh: 34px; }
   #top h1 { height: var(--bh); display: flex; align-items: center; margin: 0; font-size: 16px; }
-  #quickSets { height: var(--bh); align-items: center; }
   #top .namehint { line-height: var(--bh); }
   #nameWrap #name { min-height: var(--bh); }
   #top h1 { margin: 0; white-space: nowrap; }
   #top #nameWrap { flex: 0 1 720px; min-width: 260px; position: relative; }
   #nameWrap #name { width: 100%; padding-right: 34px; }
   #nameClear { position: absolute; top: 5px; right: 5px; width: 24px; height: 24px; padding: 0; border-radius: 50%; font-size: 16px; line-height: 1; }
-  #quickSets { display: flex; gap: 4px; white-space: nowrap; }
+  /* quick sets: a grid of small buttons, 5 to a row (letters and beads first, then the random emoji by group) */
+  #quickSets { display: grid; grid-template-columns: repeat(5, auto); gap: 3px; white-space: nowrap; }
+  #quickSets button { height: 22px; padding: 0 8px; font-size: 11.5px; line-height: 1; }
   #top .namehint { flex: 1 1 0; min-width: 0; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   @media (max-width: 1700px) { #top .namehint { visibility: hidden; } } /* too narrow to read: the same words are in the name box tooltip and the help */
-  @media (min-width: 801px) and (max-width: 1600px) { #top .bar { flex-wrap: wrap; row-gap: 6px; } #top #nameWrap { order: 8; flex: 1 1 calc(100% - 330px); } #quickSets { order: 9; } } /* no room on one row: the name and its quick sets go on a second row */
+  @media (min-width: 801px) and (max-width: 1600px) { #top .bar { flex-wrap: wrap; row-gap: 6px; } #top #nameWrap { order: 8; flex: 1 1 100%; } #quickSets { order: 9; grid-template-columns: repeat(8, auto); } } /* no room on one row: the name and its quick sets go on a second row */
   #topRight { margin-left: auto; display: flex; flex-direction: column; gap: 4px; }
   #topRight .row1 { display: flex; align-items: center; gap: 8px; }
   #topRight .row1 > button, #topRight .row1 > a, #top .undo button, #exp3mfTop { height: var(--bh); display: inline-flex; align-items: center; justify-content: center; padding: 0 12px; font-size: 13px; line-height: 1; white-space: nowrap; }
@@ -83,6 +84,7 @@
   #expTop { display: flex; align-items: center; gap: 8px; }
   #expTop .check { font-size: 12px; white-space: nowrap; margin: 0; }
   #emojiFind { width: min(320px, 100%); margin: 8px 0 2px; }
+  #emojiCols { margin-top: 8px; gap: 10px; }
   #emojiList button[hidden], #emojiList section[hidden] { display: none; }
   #emojiList h3 { font-size: 12px; margin: 10px 0 4px; color: var(--muted); font-weight: 600; }
   #emojiList .grid { display: grid; grid-template-columns: repeat(auto-fill, 34px); gap: 2px; }
@@ -192,7 +194,7 @@
     #topRight .row1 { flex-wrap: wrap; }
     #top #nameWrap { flex: 1 1 100%; order: 3; }
     #top .namehint { display: none; }
-    #quickSets { order: 4; }
+    #quickSets { order: 4; grid-template-columns: repeat(3, 1fr); width: 100%; }
     #panel { max-height: 50vh; }
     .pane .sec { padding: 8px 10px 12px; }
     .row { grid-template-columns: 110px 1fr 56px 22px; }
@@ -224,7 +226,7 @@ addEventListener('error', ev => {
     <div class="bar">
       <h1>StrungCharms</h1>
       <div id="nameWrap"><textarea id="name" rows="1" maxlength="2000" spellcheck="false" aria-label="Name" title="One bead per letter. Enter starts the next cord. Spacer beads go in brackets, like [heart]." placeholder="Type a name… (Enter = next cord)">[heart-bead]C[puck]H[puck]E[puck]E[puck]R[bow]</textarea><button id="nameClear" class="ghost" type="button" title="Clear the name" aria-label="Clear the name">×</button></div>
-      <div id="quickSets" role="group" aria-label="Quick sets"><button class="ghost small" data-set="common" title="Replaces the name with a stock of the most used letters (30 beads): A A A A E E E L L L L I I I O O O R R R S S N N T T M M C H">Common letters</button><button class="ghost small" data-set="spacers" title="Replaces the name with one of every spacer bead: puck, barrel, heart, bow, cube, star and the other shapes">Spacer beads</button><button class="ghost small" data-set="all" title="Replaces the name with A to Z, 0 to 9 and one of every spacer bead">Every bead</button><button class="ghost small" data-set="emoji" title="Replaces the name with 60 smileys and people emoji picked at random from the Emoji tab (four cords of 15, about four build plates). Press again for a different 60.">Random emoji</button></div>
+      <div id="quickSets" role="group" aria-label="Quick sets"><button class="ghost small" data-set="common" title="Replaces the name with a stock of the most used letters (30 beads): A A A A E E E L L L L I I I O O O R R R S S N N T T M M C H">Common letters</button><button class="ghost small" data-set="az" title="Replaces the name with A to Z (two cords: A to M and N to Z)">A to Z</button><button class="ghost small" data-set="digits" title="Replaces the name with 0 to 9">0 to 9</button><button class="ghost small" data-set="symbols" title="Replaces the name with the symbols ! @ # $ ? &amp; * = -">Symbols</button><button class="ghost small" data-set="spacers" title="Replaces the name with one of every spacer bead: puck, barrel, heart, bow, cube, star and the other shapes">Spacer beads</button><button class="ghost small" data-set="all" title="Replaces the name with A to Z, 0 to 9, the symbols and one of every spacer bead">Every bead</button><button class="ghost small" data-set="emoji" title="Replaces the name with 60 smileys and people emoji picked at random from the Emoji tab (four cords of 15, about four build plates). Press again for a different 60.">Random emoji</button><button class="ghost small" data-set="emo:Smileys and Emotion" title="Replaces the name with 60 emoji picked at random from Smileys and Emotion on the Emoji tab (four cords of 15, about four build plates). Press again for a different 60.">🎲 Smileys</button><button class="ghost small" data-set="emo:People and Body" title="Replaces the name with 60 emoji picked at random from People and Body on the Emoji tab (four cords of 15, about four build plates). Press again for a different 60.">🎲 People</button><button class="ghost small" data-set="emo:Animals and Nature" title="Replaces the name with 60 emoji picked at random from Animals and Nature on the Emoji tab (four cords of 15, about four build plates). Press again for a different 60.">🎲 Animals</button><button class="ghost small" data-set="emo:Food and Drink" title="Replaces the name with 60 emoji picked at random from Food and Drink on the Emoji tab (four cords of 15, about four build plates). Press again for a different 60.">🎲 Food</button><button class="ghost small" data-set="emo:Travel and Places" title="Replaces the name with 60 emoji picked at random from Travel and Places on the Emoji tab (four cords of 15, about four build plates). Press again for a different 60.">🎲 Travel</button><button class="ghost small" data-set="emo:Activities" title="Replaces the name with 60 emoji picked at random from Activities on the Emoji tab (four cords of 15, about four build plates). Press again for a different 60.">🎲 Activities</button><button class="ghost small" data-set="emo:Objects" title="Replaces the name with 60 emoji picked at random from Objects on the Emoji tab (four cords of 15, about four build plates). Press again for a different 60.">🎲 Objects</button><button class="ghost small" data-set="emo:Symbols" title="Replaces the name with 60 emoji picked at random from Symbols on the Emoji tab (four cords of 15, about four build plates). Press again for a different 60.">🎲 Symbols</button></div>
       <div class="hint namehint">One bead per letter, one cord per line. Spacer beads in brackets, e.g. <code>MIA [heart]</code> or <code>[star] SAM</code>.</div>
       <div id="topRight"><div class="row1">
       <button id="wizBtn" class="ghost" title="Answer a few questions to set the bead size, spacer beads, cord, letter sides and direction" aria-haspopup="dialog">Setup wizard</button>
@@ -316,6 +318,10 @@ addEventListener('error', ev => {
     <section class="pane" data-tab="emoji" role="tabpanel" hidden>
       <div class="sec">
         <div class="hint">Click an emoji to add it where the cursor is in the name box, or type or paste emoji straight into the name. Each one becomes a bead with the emoji inlaid like a letter, in one colour: the shape comes from Google's Noto Emoji font, so it prints as an outline drawing, not in colour. Emoji made of several joined emoji (families, flags) show only the first one.</div>
+        <div class="row wide" id="emojiCols"><span title="Emoji you add from here (and the 🎲 quick sets) get these colours. The Colours tab sets the colours of beads without their own.">Colours for new emoji</span><span class="bpCols">
+          <label for="newEmoBody">Bead</label><input type="color" id="newEmoBody" value="#f4f1ea">
+          <label for="newEmoLetter">Emoji</label><input type="color" id="newEmoLetter" value="#1c1c1f">
+          <button class="ghost small" id="emojiColAll" title="Give every emoji bead on the cords these colours">Apply to all emoji beads</button></span></div>
         <input id="emojiFind" type="search" placeholder="Find an emoji: cat, heart, ball…" aria-label="Find an emoji" autocomplete="off">
         <div id="emojiList"></div>
       </div>
@@ -339,7 +345,7 @@ addEventListener('error', ev => {
           <button class="ghost small" data-ins="[football-bead]">Football</button>
           <button class="ghost small" data-ins="[basketball-bead]">Basketball</button>
           <button class="ghost small" data-ins="[soccer-bead]">Soccer ball</button>
-          <button class="ghost small" data-ins="[baseball-bead]">Baseball</button>
+          <button class="ghost small" data-ins="[baseball-bead]">Baseball</button><button class="ghost small" data-ins="[softball-bead]">Softball</button>
           <button class="ghost small" data-ins="[smiley-bead]">Smiley</button> <button class="ghost small" data-ins="[duck-bead]">Duck</button> <button class="ghost small" data-ins="[roundbow-bead]">Round bow</button>
           <button class="ghost small" data-ins="[bear-bead]">Bear</button> <button class="ghost small" data-ins="[cat-bead]">Cat</button> <button class="ghost small" data-ins="[bunny-bead]">Bunny</button> <button class="ghost small" data-ins="[ladybug-bead]">Ladybug</button> <button class="ghost small" data-ins="[cupcake-bead]">Cupcake</button> <button class="ghost small" data-ins="[fire-bead]">Fire</button> <button class="ghost small" data-ins="[bulldog-bead]">Bulldog</button>
         </div>
@@ -455,7 +461,7 @@ addEventListener('error', ev => {
         <button class="ghost small" data-bp="[football-bead]">Football</button>
         <button class="ghost small" data-bp="[basketball-bead]">Basketball</button>
         <button class="ghost small" data-bp="[soccer-bead]">Soccer ball</button>
-        <button class="ghost small" data-bp="[baseball-bead]">Baseball</button>
+        <button class="ghost small" data-bp="[baseball-bead]">Baseball</button><button class="ghost small" data-bp="[softball-bead]">Softball</button>
         <button class="ghost small" data-bp="[smiley-bead]">Smiley</button> <button class="ghost small" data-bp="[duck-bead]">Duck</button> <button class="ghost small" data-bp="[roundbow-bead]">Round bow</button>
         <button class="ghost small" data-bp="[bear-bead]">Bear</button> <button class="ghost small" data-bp="[cat-bead]">Cat</button> <button class="ghost small" data-bp="[bunny-bead]">Bunny</button> <button class="ghost small" data-bp="[ladybug-bead]">Ladybug</button> <button class="ghost small" data-bp="[cupcake-bead]">Cupcake</button> <button class="ghost small" data-bp="[fire-bead]">Fire</button> <button class="ghost small" data-bp="[bulldog-bead]">Bulldog</button>
         <button class="ghost small" data-bp="[blank]">Blank</button>
@@ -1080,11 +1086,11 @@ function starParts(W) {
   });
 }
 // more extra bead shapes: kind -> label. Typed as [flower-bead], [soccer-bead], …
-const SHAPES = { flower: 'Flower', cloud: 'Cloud', butterfly: 'Butterfly', gem: 'Gem', paw: 'Paw', crown: 'Crown', football: 'Football', basketball: 'Basketball', soccer: 'Soccer ball', baseball: 'Baseball',
+const SHAPES = { flower: 'Flower', cloud: 'Cloud', butterfly: 'Butterfly', gem: 'Gem', paw: 'Paw', crown: 'Crown', football: 'Football', basketball: 'Basketball', soccer: 'Soccer ball', baseball: 'Baseball', softball: 'Softball',
   smiley: 'Smiley', duck: 'Duck', roundbow: 'Round bow', emerald: 'Emerald',
   bear: 'Bear', cat: 'Cat', bunny: 'Bunny', ladybug: 'Ladybug', cupcake: 'Cupcake', fire: 'Fire', bulldog: 'Bulldog' };
 const holeSpan = p => p.holeAxis === 'none' ? 0 : p.holeShape === 'slot' ? Math.max(p.holeW, p.holeD) : p.holeD;
-const shapeW = (p, kind) => p.diameter * (kind === 'roundbow' ? p.decorPct : p.extraPct) / 100; // the round bow sizes with the bow
+const shapeW = (p, kind) => p.diameter * (kind === 'roundbow' ? p.decorPct : p.extraPct * (kind === 'softball' ? 4 / 3 : 1)) / 100; // the round bow sizes with the bow; a softball is 4/3 of a baseball (12 in round against 9 in)
 const rot90 = paths => paths.map(path => path.map(({ X, Y }) => ({ X: -Y, Y: X }))); // clipper paths turned 90°
 const GEM = [[-0.3, 0.36], [0.3, 0.36], [0.5, 0.13], [0, -0.42], [-0.5, 0.13]];
 // emerald cut: a rectangle with cut corners, hw × hh half-size, corners cut by c (fractions of W); long side along the cord
@@ -1162,7 +1168,7 @@ function decorParts(kind, p) {
       return [part(c(-0.11, 0.08, 0.27), c(0.11, 0.08, 0.27)), part(c(-0.22, -0.1, 0.16), c(0.22, -0.1, 0.16)),
         part(c(-0.25, -0.12, 0.1), c(0.25, -0.12, 0.1), c(-0.22, -0.27, 0.1), c(0.22, -0.27, 0.1)),
         ...[-1, 1].map(s => part(c(s * 0.42, 0.31, 0.05), c(s * 0.41, 0.2, 0.05), c(s * 0.22, 0.36, 0.04), c(s * 0.32, 0.22, 0.05)))];
-    default: return [circle(0, 0, W / 2, Math.max(96, Math.round(W * 3)))]; // basketball, soccer, baseball, smiley
+    default: return [circle(0, 0, W / 2, Math.max(96, Math.round(W * 3)))]; // basketball, soccer, baseball, softball, smiley
   }
 }
 // markings on an extra bead as clipper paths (cut, inlaid or raised like a letter), solid or as outlines; null for a plain shape (puck, cloud) or with markings off
@@ -1251,8 +1257,9 @@ function decorDetail(kind, p, bc) {
       const arc = s => Array.from({ length: 25 }, (_, i) => { const a = (120 + i * 5) * Math.PI / 180; return [s * (0.7 + 0.5 * Math.cos(a)), 0.5 * Math.sin(a)]; });
       d = [line([-0.5, 0], [0.5, 0]), line([0, -0.5], [0, 0.5]), line(...arc(1)), line(...arc(-1))]; break;
     }
-    case 'baseball': { // two seams curving in from the rim, with slanted stitches across each, pointing opposite ways on the two sides
-      const at = (s, r, deg) => { const a = deg * Math.PI / 180; return [s * (0.68 + r * Math.cos(a)), r * Math.sin(a)]; };
+    case 'baseball': case 'softball': { // two seams curving in from the rim, with slanted stitches across each, pointing opposite ways on the two sides
+      // the softball's seams are turned 90° from the baseball's
+      const at = (s, r, deg) => { const a = deg * Math.PI / 180, x = s * (0.68 + r * Math.cos(a)), y = r * Math.sin(a); return kind === 'softball' ? [-y, x] : [x, y]; };
       d = [-1, 1].flatMap(s => [line(...Array.from({ length: 31 }, (_, i) => at(s, 0.44, 120 + i * 120 / 30))),
         ...Array.from({ length: 9 }, (_, i) => 140 + i * 10).map(a => line(at(s, 0.385, a - 5 * s), at(s, 0.495, a + 5 * s)))]);
       break;
@@ -2061,11 +2068,12 @@ function thumbSvg(tok, p) {
     + `<path d="${pathD(outline)}" fill="var(${blank ? '--c-bead' : '--c-new'})" stroke="#0008" stroke-width="${(side / 60).toFixed(2)}"/>`
     + (detail?.length ? `<path d="${pathD(detail)}" fill="var(--c-letter)"/>` : '') + '</g></svg>';
 }
-let thumbKey = '', newColTouched = false;
+let thumbKey = '', newColTouched = false, newEmoTouched = false;
 function updateThumbs(p) {
   const rs = document.documentElement.style;
   rs.setProperty('--c-bead', p.beadColor); rs.setProperty('--c-letter', p.letterColor); rs.setProperty('--c-accent', p.accentColor);
   if (!newColTouched) $('newSpacerCol').value = p.accentColor;
+  if (!newEmoTouched) { $('newEmoBody').value = p.beadColor; $('newEmoLetter').value = p.letterColor; }
   rs.setProperty('--c-new', $('newSpacerCol').value); // picker beads show the colour they will be added in
   const key = JSON.stringify([p.diameter, p.thick, p.shape, p.cornerR, p.edgeStyle, p.edgeSize, p.puckD, p.barrelD, p.barrelL, p.cubeD, p.cubeT, p.heartPct, p.decorPct, p.starPct, p.extraPct, p.bowRotate, p.gemRotate, p.decorArt, p.holeAxis, p.holeShape, p.holeD, p.holeW]);
   if (key === thumbKey) return;
@@ -2079,10 +2087,10 @@ function updateThumbs(p) {
 // where a dragged picker bead would land: before or after the nearest bead on its cord
 const dropMark = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshBasicMaterial({ color: 0x2cc2b0 }));
 dropMark.visible = false; scene.add(dropMark);
-function dropSlot(ev) {
+function dropSlot(ev, skip) {
   if (!built || document.elementFromPoint(ev.clientX, ev.clientY) !== renderer.domElement) return null;
-  const real = beadGroups.filter(o => !o.userData.auto);
-  if (!real.length) return { at: 0, line: 0 };
+  const real = beadGroups.filter(o => !o.userData.auto && o !== skip);
+  if (!real.length) return skip ? null : { at: 0, line: 0 };
   const T = built.p.thick, pt = planeLocal(ev, built.items[0]?.holeZ ?? T / 2);
   if (!pt) return null;
   let best = null, bd = Infinity;
@@ -2096,6 +2104,20 @@ function dropSlot(ev) {
 const newSpacerTok = tok => { const c = $('newSpacerCol').value.toLowerCase(); return c === $('accentColor').value.toLowerCase() ? tok : tok + fmtMod({ body: c }); };
 
 for (const ev of ['input', 'change']) $('newSpacerCol').addEventListener(ev, () => { newColTouched = true; document.documentElement.style.setProperty('--c-new', $('newSpacerCol').value); });
+// emoji added from the Emoji tab or a 🎲 quick set get the "Colours for new emoji"; they follow the Colours tab until changed there
+const emoCols = () => { const b = $('newEmoBody').value.toLowerCase(), l = $('newEmoLetter').value.toLowerCase();
+  return { body: b === $('beadColor').value.toLowerCase() ? undefined : b, letter: l === $('letterColor').value.toLowerCase() ? undefined : l }; };
+const newEmojiTok = e => e + fmtMod(emoCols());
+for (const id of ['newEmoBody', 'newEmoLetter']) for (const ev of ['input', 'change']) $(id).addEventListener(ev, () => { newEmoTouched = true; });
+$('emojiColAll').onclick = () => {
+  const real = realTokens(), isEmo = t => String(t.value?.[0]).startsWith('emoji:');
+  if (!real.some(isEmo)) { status('There are no emoji beads on the cords yet.'); return; }
+  const c = emoCols();
+  editBeads(s => {
+    s.forEach((b, i) => { if (!isEmo(real[i])) return; const m = parseMod(b.mod) || {}; m.body = c.body; m.letter = c.letter; b.mod = fmtMod(m); });
+    return selected;
+  });
+};
 $('spacerColAll').onclick = () => {
   const real = realTokens(), c = $('newSpacerCol').value.toLowerCase(), own = c !== $('accentColor').value.toLowerCase();
   if (!real.some(t => t.type === 'decor')) { status('There are no spacer beads on the cords yet.'); return; }
@@ -2149,6 +2171,9 @@ cv.addEventListener('pointermove', ev => {
   drag.moved = true; cv.style.cursor = 'grabbing';
   const pt = planeLocal(ev, built.items[0]?.holeZ ?? built.p.thick / 2);
   if (pt) drag.g.position.set(pt.x + drag.off.x, pt.y + drag.off.y, 4);
+  const slot = dropSlot(ev, drag.g);
+  dropMark.visible = !!slot?.mark;
+  if (slot?.mark) { dropMark.position.set(...slot.mark.pos).add(modelGroup.position); dropMark.scale.set(...slot.mark.scale); }
 });
 cv.addEventListener('pointerup', ev => {
   const click = downAt && Math.hypot(ev.clientX - downAt[0], ev.clientY - downAt[1]) < 5;
@@ -2156,20 +2181,23 @@ cv.addEventListener('pointerup', ev => {
     const { g, moved } = drag; drag = null; controls.enabled = true; cv.style.cursor = '';
     if (!moved && g.userData.auto) { unpackPucks(g.userData.ti); return; }
     if (!moved) { selected = g.userData.auto ? null : g.userData.ri; if (g.userData.auto) status('This puck is added automatically. To edit pucks one by one, untick "Puck spacer between every bead" under Spacer beads.'); showSelection(); return; }
-    // drop: take the slot of the nearest other real bead
-    let best = null, bd = Infinity;
-    for (const o of beadGroups) {
-      if (o === g || o.userData.auto) continue;
-      const d = o.userData.home.distanceTo(new THREE.Vector3(g.position.x, g.position.y, 0));
-      if (d < bd) { bd = d; best = o; }
-    }
-    const from = g.userData.ri, to = best ? best.userData.ri : from;
-    if (to !== from) moveBead(from, to); else { g.position.copy(g.userData.home); }
+    // drop: the slot the marker showed, before or after the nearest other bead (and on its cord)
+    const slot = dropSlot(ev, g); dropMark.visible = false;
+    const from = g.userData.ri;
+    const same = slot && (slot.at === from || slot.at === from + 1) && realTokens()[from]?.line === slot.line;
+    if (slot && !same) editBeads(s => { const [x] = s.splice(from, 1), at = slot.at > from ? slot.at - 1 : slot.at; x.line = slot.line; s.splice(at, 0, x); return null; }); // a drop does not open the bead editor
+    else g.position.copy(g.userData.home);
     return;
   }
   if (click && ev.button === 0) { selected = null; showSelection(); }
 });
 $('bpClose').onclick = () => { selected = null; showSelection(); };
+addEventListener('pointerdown', ev => {
+  const t = ev.target;
+  if (selected == null || t === cv || modalOpen() || $('beadPanel').contains(t) || $('colPop').contains(t)) return;
+  if ($('beadPanel').contains(document.activeElement)) document.activeElement.blur(); // commit a half-typed edit first
+  selected = null; showSelection();
+}, true);
 $('bpText').addEventListener('change', () => editBeads(s => {
   const v = $('bpText').value;
   if (v.trim()) { s[selected].src = v; return selected; }
@@ -2573,7 +2601,13 @@ async function export3mf(items, p, filename) {
   const blob = await zip.generateAsync({ type: 'blob', compression: 'DEFLATE', mimeType: 'model/3mf' });
   download(blob, filename + '.3mf');
 }
-// full project_settings.config: flattened system presets (unchanged, so Bambu Studio selects the system presets),
+// process changes from the system preset, suited to small solid beads: 2 walls with an alternating extra wall
+// (which needs "Ensure vertical shell thickness" at partial) and 10% gyroid infill. Bambu Studio lists them as changed.
+const BBL_PROCESS = {
+  wall_loops: '2', alternate_extra_wall: '1', ensure_vertical_shell_thickness: 'partial',
+  sparse_infill_density: '10%', sparse_infill_pattern: 'gyroid', skin_infill_density: '10%', skeleton_infill_density: '10%',
+};
+// full project_settings.config: flattened system presets plus BBL_PROCESS (so Bambu Studio selects the system presets),
 // one Bambu PLA Basic per filament slot in the page colours, chosen bed type and a prime tower position per plate
 function bblProject(k, p, lay) {
   const D = BBL_PROFILES, pr = D.printers[k];
@@ -2591,7 +2625,8 @@ function bblProject(k, p, lay) {
     filament_settings_id: Array(N).fill(pr.fname), filament_ids: Array(N).fill(pr.fid), filament_colour: colour,
     filament_self_index: Array.from({ length: N }, (_, i) => String(i + 1)), filament_map: Array(N).fill('1'),
     flush_volumes_matrix: Array.from({ length: N * N }, (_, i) => i % (N + 1) ? '280' : '0'), flush_volumes_vector: Array(2 * N).fill('140'),
-    different_settings_to_system: Array(N + 2).fill(''), inherits_group: Array(N + 2).fill(''),
+    ...BBL_PROCESS,
+    different_settings_to_system: [Object.keys(BBL_PROCESS).filter(key => c[key] !== BBL_PROCESS[key]).sort().join(';'), ...Array(N + 1).fill('')], inherits_group: Array(N + 2).fill(''),
     curr_bed_type: p.bedType, name: 'project_settings', from: 'project', version: D.version,
     wipe_tower_x: towers.map(t => f6(t ? t.x : 15)), wipe_tower_y: towers.map(t => f6(t ? t.y : 15)),
   });
@@ -2977,7 +3012,7 @@ $('emojiFind').addEventListener('input', () => {
 });
 $('emojiList').addEventListener('click', ev => {
   const b = ev.target.closest('[data-emo]'); if (!b) return;
-  const el = $('name'), s = el.selectionStart ?? el.value.length, e = el.selectionEnd ?? s, t = b.dataset.emo;
+  const el = $('name'), s = el.selectionStart ?? el.value.length, e = el.selectionEnd ?? s, t = newEmojiTok(b.dataset.emo);
   el.value = el.value.slice(0, s) + t + el.value.slice(e);
   el.focus(); el.selectionStart = el.selectionEnd = s + t.length;
   onChange('name');
@@ -2988,17 +3023,23 @@ const QUICK_SETS = {
   // one of every bead on the Spacer beads tab
   spacers: () => [...document.querySelectorAll('[data-ins]')].map(b => b.dataset.ins).join(''),
   // one cord per group: letters, digits, then the spacer beads
-  all: () => ['ABCDEFGHIJKLM', 'NOPQRSTUVWXYZ', '0123456789', QUICK_SETS.spacers()].join('\n'),
+  all: () => ['ABCDEFGHIJKLM', 'NOPQRSTUVWXYZ', '0123456789', '!@#$?&*=-', QUICK_SETS.spacers()].join('\n'),
+  az: () => 'ABCDEFGHIJKLM\nNOPQRSTUVWXYZ',
+  digits: () => '0123456789',
+  symbols: () => '!@#$?&*=-',
   // 60 different smileys and people emoji at random from the Emoji tab, four cords of 15 (about 15 fit a plate) (all 1,356 at once would take minutes to build)
-  emoji: () => {
-    const all = [EMOJI['Smileys and Emotion'], EMOJI['People and Body']].flatMap(list => list.split('|').map(x => [...x][0]));
-    for (let i = all.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [all[i], all[j]] = [all[j], all[i]]; }
-    return [0, 15, 30, 45].map(k => all.slice(k, k + 15).join('')).join('\n');
-  },
+  emoji: () => randomEmoji(['Smileys and Emotion', 'People and Body']),
 };
+// 60 different emoji at random from the given Emoji tab groups, four cords of 15
+function randomEmoji(groups) {
+  const all = groups.flatMap(g => EMOJI[g].split('|').map(x => [...x][0]));
+  for (let i = all.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [all[i], all[j]] = [all[j], all[i]]; }
+  return [0, 15, 30, 45].map(k => all.slice(k, k + 15).map(newEmojiTok).join('')).filter(Boolean).join('\n');
+}
 document.querySelectorAll('[data-set]').forEach(b => b.onclick = () => {
   snap(); // keep the old name as its own undo step
-  $('name').value = QUICK_SETS[b.dataset.set]();
+  const k = b.dataset.set;
+  $('name').value = k.startsWith('emo:') ? randomEmoji([k.slice(4)]) : QUICK_SETS[k]();
   onChange('name');
   snap();
 });
