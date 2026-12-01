@@ -45,12 +45,13 @@ One filament only? Choose **Engraved** under Letter and set every filament slot 
 - **Two previews:**
   - **On cord:** an isometric view of the finished strings. Use the mouse wheel or + / − to zoom, and 0 to fit the window. Drag to look around; the view eases back by itself.
   - **Build plate:** shows exactly what will be exported.
+  - The corner label gives the bead count, the letter bead size and how long the threaded beads are (without the cord ends), per cord.
   - **Screenshot** opens a PNG of the preview to copy or download, snapped to the default view and cropped to the beads.
 - **Plate layout:**
   - fills one or more plates
   - spacer beads in another colour go on their own plate
   - packs each bead at its own size, in lined-up rows, so mixed spacer beads fit tightly
-  - keeps only the prime tower corner (back left) free, and keeps clear of the P1S / X1C no-print corner (front left)
+  - keeps only the prime tower corner (back left) free; the P1S and X1C use the whole plate like the A1
   - "Fill the plate with sets" prints as many copies of the name as fit
 - **Export** (under **Printer & export**):
   - **3MF for Bambu Studio / OrcaSlicer**, pre-painted or as separate parts per colour. Bambu projects are set up for the A1 mini, A1, P1S, X1 Carbon, P2S and H2S.

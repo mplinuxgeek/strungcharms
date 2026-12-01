@@ -2346,9 +2346,12 @@ function towerFor(its, p) {
   const w = parseFloat(bblCfg(k).prime_tower_width) || 35;
   return { w, d: TOWER_D };
 }
-// printers with a no-print corner (P1S/X1C: front-left, by the purge chute): bounding box of bed_exclude_area
+// printers with a no-print corner: bounding box of bed_exclude_area. The P1S / X1C preset marks the front-left corner
+// (by the purge chute), but beads print fine there, so plates use the whole bed like the A1 and the exported project
+// clears the area (see bblProject). Set USE_BED_EXCLUDE to keep beads out of it again.
+const USE_BED_EXCLUDE = false;
 function bedExclude(p) {
-  const k = bblKey(p); if (!k) return null;
+  const k = bblKey(p); if (!k || !USE_BED_EXCLUDE) return null;
   const pts = (bblCfg(k).bed_exclude_area || []).map(s => s.split('x').map(Number));
   if (pts.length < 3) return null;
   return { w: Math.max(...pts.map(q => q[0])), d: Math.max(...pts.map(q => q[1])) };
@@ -2664,6 +2667,11 @@ function bblProject(k, p, lay) {
     wipe_tower_x: towers.map(t => f6(t ? t.x : 15)), wipe_tower_y: towers.map(t => f6(t ? t.y : 15)),
   });
   if (!towers.length) { c.wipe_tower_x = ['15']; c.wipe_tower_y = ['15']; }
+  // beads may sit in the P1S / X1C front-left corner, so the slicer must not flag them there
+  if (!USE_BED_EXCLUDE && c.bed_exclude_area?.length) {
+    c.bed_exclude_area = [];
+    c.different_settings_to_system[N + 1] = 'bed_exclude_area'; // last entry: the printer preset
+  }
   return JSON.stringify(c, null, 4);
 }
 function stlBinary(m) {
@@ -2960,7 +2968,13 @@ async function rebuild() {
   // size of a letter bead (extra beads have their own sizes); with extra beads only, the first one
   const mi = items.findIndex(i => i.body.idx.length), s = items[Math.max(0, mi)]?.size;
   $('empty').hidden = items.length > 0;
-  $('dims').textContent = items.length ? `${items.length} bead${items.length > 1 ? 's' : ''} · ${mi < 0 ? 'first bead' : 'letter beads'} ${s.w.toFixed(1)} × ${s.h.toFixed(1)} × ${s.t.toFixed(1)} mm` : 'Type a name';
+  // length of each threaded line: the beads' extent along the cord, touching, without the cord ends or knots
+  const along = p.holeAxis === 'y' ? b => b.y1 - b.y0 : b => b.x1 - b.x0, lens = new Map();
+  items.forEach((it, ti) => { const l = res.tokens?.[ti]?.line ?? 0; lens.set(l, (lens.get(l) || 0) + along((it.cord || it).bounds)); });
+  const strLen = [...lens.values()].map(v => Math.round(v)).join(' / ');
+  $('dims').textContent = items.length ? `${items.length} bead${items.length > 1 ? 's' : ''} · ${mi < 0 ? 'first bead' : 'letter beads'} ${s.w.toFixed(1)} × ${s.h.toFixed(1)} × ${s.t.toFixed(1)} mm`
+    + ` · ${lens.size > 1 ? 'strings' : 'string'} ${strLen} mm long` : 'Type a name';
+  $('dims').title = 'String length: the beads side by side along the cord, without the cord ends and knots' + (lens.size > 1 ? ', one per cord' : '');
   const tri = items.reduce((a, i) => a + (i.body.idx.length + i.letter.idx.length + i.accent.idx.length) / 3, 0);
   $('status').title = `${tri.toLocaleString()} triangles · built in ${(performance.now() - t0).toFixed(0)} ms`;
   status(say || (items.length ? 'Ready. Click a bead to change just that one.' : 'Ready.')); say = null;
