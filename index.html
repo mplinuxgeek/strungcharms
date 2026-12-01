@@ -186,16 +186,37 @@
   #beadPanel .row.wide { grid-template-columns: 100px 1fr; }
   .bpSize { display: flex; align-items: center; gap: 8px; } .bpSize input { flex: 1; min-width: 0; } .bpSize output { width: 3.2em; text-align: right; }
   #view canvas { touch-action: none; }
-  @media (max-width: 800px) { #modebtns { top: auto; bottom: 44px; } #warn { top: 46px; left: 12px; max-width: none; } #done { right: 12px; bottom: 92px; max-width: none; } }
+  @media (max-width: 800px) { #warn { top: 48px; left: 8px; right: 8px; max-width: none; } #done { left: 8px; right: 8px; bottom: 44px; max-width: none; max-height: calc(100% - 56px); overflow-y: auto; } }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } #colPop .grid button:hover { transform: none; } }
+  #moreBtn { display: none; }
+  /* phones: one short row (title, undo, Export, ☰), then the name; everything else opens from ☰ so the preview keeps its room */
   @media (max-width: 800px) {
-    #top { padding: 8px 10px 0; }
-    #top .bar { flex-wrap: wrap; gap: 8px; }
-    #topRight .row1 { flex-wrap: wrap; }
-    #top #nameWrap { flex: 1 1 100%; order: 3; }
+    #top { padding: 6px 8px 0; }
+    #top .bar { flex-wrap: wrap; gap: 6px; --bh: 36px; }
+    #topRight, #topRight .row1 { display: contents; }
+    #top h1 { order: 1; flex: 1 1 auto; font-size: 15px; }
+    #top .undo { order: 2; }
+    #expTop { order: 3; margin: 0; }
+    #expTop .check { display: none; } /* also under Printer & export */
+    #moreBtn { display: inline-flex; order: 4; height: var(--bh); width: 40px; padding: 0; align-items: center; justify-content: center; font-size: 18px; }
+    #top #nameWrap { flex: 1 1 100%; min-width: 0; order: 5; }
     #top .namehint { display: none; }
-    #quickSets { order: 4; grid-template-columns: repeat(3, 1fr); width: 100%; }
-    #panel { max-height: 50vh; }
+    #quickSets { order: 6; grid-template-columns: repeat(3, 1fr); width: 100%; }
+    #quickSets button { height: 32px; font-size: 13px; }
+    #wizBtn, #shot, #copyLink, #donate, #makerworld { order: 7; flex: 1 1 40%; margin: 0 !important; }
+    #topRight .terms { order: 8; width: 100%; min-width: 0; text-align: left; }
+    #top:not(.more) :is(#quickSets, #wizBtn, #shot, #copyLink, #donate, #makerworld, .terms) { display: none; }
+    #firstHint { flex-wrap: wrap; font-size: 12px; padding: 6px 8px; gap: 6px; }
+    #firstHint span { flex: 1 1 100%; }
+    #tabs { margin-top: 6px; }
+    #tabs button { padding: 8px 12px; }
+    #panel { max-height: 34vh; max-height: 34dvh; }
+    #view { min-height: 240px; }
+    #status { right: 110px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #modebtns { top: 8px; bottom: auto; }
+    #dims { top: auto; bottom: 42px; left: 8px; font-size: 11px; }
+    #beadPanel { bottom: 44px; width: calc(100% - 16px); max-height: calc(100% - 56px); overflow-y: auto; }
+    input, select, textarea { font-size: 16px; } /* smaller text makes iPhone zoom in on focus */
     .pane .sec { padding: 8px 10px 12px; }
     .row { grid-template-columns: 110px 1fr 56px 22px; }
     .row.wide { grid-template-columns: 110px 1fr; }
@@ -239,6 +260,7 @@ addEventListener('error', ev => {
       <a id="makerworld" href="https://makerworld.com/en/@user_4006107580" target="_blank" rel="noopener" title="Free ways to help: like, rate or boost my models on MakerWorld">Like &amp; boost on MakerWorld</a>
       <div id="expTop">
         <label class="check" title="Turns every bead over so the letter face prints on the bed and comes out smooth (not for raised letters)"><input type="checkbox" id="faceDownTop"> Print face down</label>
+        <button id="moreBtn" class="ghost" aria-expanded="false" aria-label="More: quick sets, setup wizard, screenshot, link and support" title="More">☰</button>
         <button id="exp3mfTop" title="Download the print file (3MF) to open in your slicer. Pick your printer under Printer &amp; export first.">Export 3MF</button>
       </div>
       </div><p class="terms">You may sell the beads you print. Do not upload the exported files (3MF or STL) to MakerWorld or any other model-sharing site that pays or rewards uploads, and do not share or sell the files for profit.</p></div>
@@ -1006,9 +1028,11 @@ function textToPaths(font, text, p) {
   let paths = contours.map(c => c.map(([x, y]) => ({ X: Math.round(x * k * S), Y: Math.round(-y * k * S) })));
   paths = union(paths);
   if (p.textBold) paths = offset(paths, p.textBold);
-  // center
+  // center: across by the outline; up and down by the outline, or (baseline) by the capital-letter band from the
+  // baseline to the cap height, so accents and descenders stick out and every letter on the cord sits on one line
   const b = bounds(paths);
-  const dx = Math.round(-(b.x0 + b.x1) / 2 * S), dy = Math.round(-(b.y0 + b.y1) / 2 * S);
+  const dx = Math.round(-(b.x0 + b.x1) / 2 * S);
+  const dy = p.baseline && p.sizeBy === 'cap' ? Math.round(-p.textHeight / 2 * S) : Math.round(-(b.y0 + b.y1) / 2 * S);
   return paths.map(pp => pp.map(q => ({ X: q.X + dx, Y: q.Y + dy })));
 }
 function flattenPath(path, seg) {
@@ -1456,11 +1480,13 @@ function toMesh(m) {
 }
 
 // glyph (clipper paths, centered) -> fitted to the bead face
-function fitGlyph(paths, p, bc) {
+// ref: the same letter without its accent; the width limit is checked on it, so É comes out the same size as E
+// (the accent may reach past the limit, as long as it stays on the flat face)
+function fitGlyph(paths, p, bc, ref) {
   if (!paths.length) return paths;
   const lim = p.diameter * p.fitPct / 200 * S;
   let mx = 0;
-  for (const pp of paths) for (const q of pp)
+  for (const pp of ref?.length ? ref : paths) for (const q of pp)
     mx = Math.max(mx, p.shape === 'square' || p.shape === 'cube' ? Math.max(Math.abs(q.X), Math.abs(q.Y)) : Math.hypot(q.X, q.Y));
   let k = mx > lim ? lim / mx : 1;
   const dy = p.letterY * S;
@@ -2164,6 +2190,9 @@ cv.addEventListener('pointerdown', ev => {
   drag = { g, moved: false, off: pt ? g.position.clone().sub(pt) : new THREE.Vector3() };
   cv.setPointerCapture(ev.pointerId);
 }, { capture: true });
+// touch: a tap's click comes after the bead editor has opened under the finger and would press whatever is there; the canvas
+// handles taps itself through pointer events, so the click is not needed
+cv.addEventListener('touchend', ev => { if (ev.cancelable) ev.preventDefault(); }, { passive: false });
 cv.addEventListener('pointermove', ev => {
   if (!drag) { cv.style.cursor = pickBead(ev) ? 'grab' : ''; return; }
   if (!drag.moved && Math.hypot(ev.clientX - downAt[0], ev.clientY - downAt[1]) < 5) return;
@@ -2192,6 +2221,10 @@ cv.addEventListener('pointerup', ev => {
   if (click && ev.button === 0) { selected = null; showSelection(); }
 });
 $('bpClose').onclick = () => { selected = null; showSelection(); };
+// phones: ☰ shows the quick sets and the other top-bar buttons; picking one closes it again
+const moreSet = on => { $('top').classList.toggle('more', on); $('moreBtn').setAttribute('aria-expanded', on); };
+$('moreBtn').onclick = () => moreSet(!$('top').classList.contains('more'));
+$('top').addEventListener('click', ev => { if (ev.target.closest('#quickSets button, #wizBtn, #shot, #copyLink, #donate, #makerworld')) moreSet(false); });
 addEventListener('pointerdown', ev => {
   const t = ev.target;
   if (selected == null || t === cv || modalOpen() || $('beadPanel').contains(t) || $('colPop').contains(t)) return;
@@ -2697,9 +2730,13 @@ async function buildItems(p, token) {
     if (t.type === 'char' && lacks(t.value)) missing.add(t.value);
     if (!beadCache.has(key) && t.type === 'decor') beadCache.set(key, buildDecor(t.value, p, t.label));
     if (!beadCache.has(key)) {
-      let paths = [];
+      let paths = [], baseRef = null;
       if (t.type === 'char') {
-        if (!missing.has(t.value)) paths = textToPaths(font, t.value, { sizeBy: 'cap', textHeight: capH, letterSpacing: 0, wordSpacing: 0, curveSeg: p.curveSeg, textBold: p.textBold });
+        const opt = { sizeBy: 'cap', textHeight: capH, letterSpacing: 0, wordSpacing: 0, curveSeg: p.curveSeg, textBold: p.textBold,
+          baseline: /[\p{L}\p{N}]/u.test(t.value) }; // letters and digits line up on the baseline (É, Ñ, Q, g); symbols are centred
+        if (!missing.has(t.value)) paths = textToPaths(font, t.value, opt);
+        const base = t.value.normalize('NFD')[0]; // É -> E
+        if (opt.baseline && base !== t.value && !lacks(base)) baseRef = textToPaths(font, base, opt);
       } else if (t.type === 'icon') {
         const ic = await loadIcon(t.value);
         if (!ic) warn.push(`Noto Emoji has no shape for ${t.value[1]}: that bead is left blank. Pick one from the Emoji tab.`);
@@ -2708,7 +2745,7 @@ async function buildItems(p, token) {
           paths = offset(offset(ic.paths.map(pp => pp.map(q => ({ X: Math.round(q.X * k), Y: Math.round(q.Y * k) }))), 0.03), -0.03);
         }
       }
-      paths = fitGlyph(paths, p, beadBody(p));
+      paths = fitGlyph(paths, p, beadBody(p), baseRef);
       beadCache.set(key, buildBead(paths, p, t.label));
       done++;
       if (slow && performance.now() - lastYield > 60) {
@@ -3139,7 +3176,10 @@ function readUrl() {
 addEventListener('hashchange', () => { const u = readUrl(); if (u) { writeParams({ ...defaults(), ...u }); onChange(); } });
 $('copyLink').onclick = async () => {
   writeUrl();
-  try { await navigator.clipboard.writeText(location.href); status('Link copied: it opens with this name and these settings.'); }
+  // ?shared marks a copied link: whoever opens it sees the design straight away, without the setup wizard
+  const q = new URLSearchParams(location.search); q.set('shared', '');
+  const link = location.origin + location.pathname + '?' + q.toString().replace(/shared=(?=&|$)/, 'shared') + location.hash;
+  try { await navigator.clipboard.writeText(link); status('Link copied: it opens with this name and these settings.'); }
   catch { status('Copy the address bar: it holds this name and these settings.'); }
 };
 function loadLocal() { try { return JSON.parse(localStorage.getItem(LS)); } catch { return null; } }
@@ -3179,7 +3219,7 @@ let manifoldErr = '';
 const manifoldReady = initManifold().catch(e => { console.error(e); M = null; status(manifoldErr = 'The 3D engine could not load. Check your internet connection, then reload the page. (' + e.message + ')', true); });
 rebuild();
 // the setup wizard opens on every visit until "Don't show again"
-{ let off = false; try { off = !!localStorage.getItem('strung.wizOff'); } catch {} if (!off) openWizard(true); }
+{ let off = new URLSearchParams(location.search).has('shared'); try { off ||= !!localStorage.getItem('strung.wizOff'); } catch {} if (!off) openWizard(true); } // a shared link opens on its design, not the wizard
 </script>
 </body>
 </html>
