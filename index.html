@@ -280,7 +280,7 @@ addEventListener('error', ev => {
             <option value="hexagon">Hexagon</option><option value="octagon">Octagon</option><option value="heart">Heart</option>
           </select></div>
         <div class="row wide"><label for="sizePreset" title="Sets Bead size to a common size">Quick size</label>
-          <select id="sizePreset"><option value="custom">Custom</option><option value="35">35 mm</option><option value="45">45 mm</option><option value="50">50 mm</option><option value="55">55 mm</option><option value="75">75 mm</option><option value="100">100 mm</option></select></div>
+          <select id="sizePreset"><option value="custom">Custom</option><option value="35">35 mm</option><option value="45">45 mm</option><option value="50">50 mm (2 in)</option><option value="75">75 mm</option><option value="100">100 mm</option></select></div>
         <div id="beadCtl"></div>
         <div class="row wide" id="edgeStyleRow"><label for="edgeStyle" title="How the rim of the bead is finished">Edge style</label>
           <select id="edgeStyle"><option value="printable" title="A 45° chamfer that runs into a radius">Soft bevel (prints cleanly)</option><option value="round">Rounded</option><option value="chamfer" title="A flat 45° chamfer">Flat bevel</option><option value="none">Sharp</option></select></div>
@@ -804,7 +804,7 @@ const PLATES = [
 /* ---------------- parameters ---------------- */
 // [id, label, min, max, step, default, container]
 const NUM = [
-  ['diameter', 'Bead size (mm)', 15, 120, 1, 55, 'beadCtl'],
+  ['diameter', 'Bead size (mm)', 15, 120, 1, 50, 'beadCtl'],
   ['thick', 'Thickness (mm)', 4, 40, 0.5, 16, 'beadCtl'],
   ['cornerR', 'Corner radius (mm)', 0, 30, 0.5, 8, 'beadCtl'],
   ['edgeSize', 'Edge size (mm)', 0, 10, 0.1, 3, 'edgeCtl'],
@@ -846,7 +846,7 @@ const TIPS = {
 };
 const clampNum = (el, def) => { const v = parseFloat(el.value); return isFinite(v) ? Math.min(el.max === '' ? Infinity : +el.max, Math.max(el.min === '' ? -Infinity : +el.min, v)) : def; };
 const OTHER_DEFAULTS = {
-  name: '[heart-bead]C[puck]H[puck]E[puck]E[puck]R[bow]', sizePreset: '55', shape: 'circle', edgeStyle: 'printable', bottomEdge: 'printable', cord: 'paracord2', holeAxis: 'x', holeShape: 'slot', teardrop: true, spacerPuck: false, bowRotate: true, gemRotate: false, decorArt: 'outline', splitPlates: true, faceDown: false,
+  name: '[heart-bead]C[puck]H[puck]E[puck]E[puck]R[bow]', sizePreset: '50', shape: 'circle', edgeStyle: 'printable', bottomEdge: 'printable', cord: 'paracord2', holeAxis: 'x', holeShape: 'slot', teardrop: true, spacerPuck: false, bowRotate: true, gemRotate: false, decorArt: 'outline', splitPlates: true, faceDown: false,
   font: 'Archivo Black', letterMode: 'inlay', upper: true, backLetter: false, blankSpace: false,
   beadColor: '#f4f1ea', letterColor: '#1c1c1f', beadExt: 1, letterExt: 2, accentColor: '#d64545', accentExt: 3,
   fmt: 'bambu', bblPrinter: 'auto', bedType: 'Textured PEI Plate', primeTower: true, colorMode: 'paint', plate: 'a1', plateW: 200, plateD: 200, batchCols: 6,
@@ -919,6 +919,9 @@ function writeParams(p) {
   lostFont = p.font === '__custom' && !customFont; // an uploaded font file is not stored: say so instead of silently swapping the font
   if (![...$('font').options].some(o => o.value === $('font').value)) $('font').value = OTHER_DEFAULTS.font;
   for (const k of ['sizePreset', 'cord', 'shape', 'edgeStyle', 'bottomEdge', 'holeAxis', 'holeShape', 'letterMode', 'decorArt', 'fmt', 'bblPrinter', 'bedType', 'colorMode', 'plate']) if ($(k).selectedIndex < 0) $(k).value = OTHER_DEFAULTS[k]; // unknown value in a link or file
+  // Quick size always matches the bead size (a link or file from when 55 mm was a quick size shows Custom)
+  const dv = String(parseFloat($('diameter').value));
+  $('sizePreset').value = [...$('sizePreset').options].some(o => o.value === dv) ? dv : 'custom';
   syncUi();
 }
 function syncUi() {
@@ -1846,7 +1849,7 @@ $('helpBtn').onclick = openHelp;
 const SPACER_PCT = ['heartPct', 'decorPct', 'starPct', 'extraPct'], SPACER_MM = ['puckD', 'barrelD', 'barrelL', 'cubeD', 'cubeT'];
 const WIZ = [
   { key: 'size', q: 'How big should the letter beads be?', opts: [
-    ['35', '35 mm', 'Small: bracelets and zips'], ['45', '45 mm', ''], ['50', '50 mm', ''], ['55', '55 mm', 'The usual bag charm size'], ['75', '75 mm', 'Large'], ['100', '100 mm', 'Extra large']] },
+    ['35', '35 mm', 'Small: bracelets and zips'], ['45', '45 mm', ''], ['50', '50 mm', 'The usual bag charm size (2 in)'], ['75', '75 mm', 'Large'], ['100', '100 mm', 'Extra large']] },
   { key: 'spacer', q: 'How big should the spacer beads be, next to the letter beads?', opts: [
     ['0.75', 'Small', 'About three quarters of the standard size'], ['1', 'Standard', 'The sizes StrungCharms starts with'], ['1.25', 'Large', 'A quarter bigger than standard']] },
   { key: 'cord', q: 'What will you thread the beads on?', opts: [
@@ -1860,7 +1863,7 @@ let wizAns = {}, wizAt = 0;
 function wizCurrent() {
   const p = readParams(), f = p.extraPct / defaultOf('extraPct');
   const near = (v, list) => list.reduce((a, b) => Math.abs(b - v) < Math.abs(a - v) ? b : a);
-  return { size: String(near(p.diameter, [35, 45, 50, 55, 75, 100])), spacer: String(near(f, [0.75, 1, 1.25])),
+  return { size: String(near(p.diameter, [35, 45, 50, 75, 100])), spacer: String(near(f, [0.75, 1, 1.25])),
     cord: p.holeShape === 'slot' ? 'paracord2' : 'paracord', sides: p.backLetter && p.letterMode !== 'raised' ? '2' : '1', dir: p.holeAxis === 'none' ? 'x' : p.holeAxis };
 }
 function wizShow() {
@@ -1933,7 +1936,7 @@ function wizApply() {
   if (histTimer) snap(); // keep a pending edit so undo returns to it
   const a = wizAns, setNum = (id, v) => { $(id).value = v; $(id + 'R').value = v; };
   $('sizePreset').value = a.size; onChange('sizePreset');
-  const f = parseFloat(a.spacer), k = parseFloat(a.size) / 55; // spacer bead sizes in mm follow the letter bead size
+  const f = parseFloat(a.spacer), k = parseFloat(a.size) / 55; // spacer bead sizes in mm follow the letter bead size (their defaults suit a 55 mm bead)
   for (const id of SPACER_PCT) setNum(id, Math.round(defaultOf(id) * f * 2) / 2);
   for (const id of SPACER_MM) setNum(id, Math.round(defaultOf(id) * f * k * 2) / 2);
   $('cord').value = a.cord; onChange('cord');
@@ -2711,7 +2714,8 @@ function download(blob, name) {
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 }
-const safeName = s => (s || 'beads').replace(/[^\w\-]+/g, '_').slice(0, 40) || 'beads';
+// file-name part: letters, digits and - only, single _ between words, none at the ends (they are joined with _)
+const safeName = s => (s || 'beads').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9-]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 40).replace(/_+$/, '') || 'beads';
 
 /* ---------------- build ---------------- */
 let built = null, customFont = null, pending = null, buildToken = 0, lostFont = false;
@@ -3214,6 +3218,8 @@ function urlState(p) {
     if (k === 'name' && !String(v).trim()) continue; // an empty name makes a blank link: leave it out
     q.set(k, typeof v === 'boolean' ? (v ? '1' : '0') : String(v));
   }
+  // the bead size always goes in, even at the default: links made while the default was 55 mm left it out (see readUrl)
+  if (!q.has('diameter') && q.toString()) q.set('diameter', String(p.diameter));
   return q.toString();
 }
 function writeUrl() {
@@ -3229,6 +3235,8 @@ function readUrl() {
     const def = d[k];
     p[k] = typeof def === 'boolean' ? v === '1' || v === 'true' : typeof def === 'number' ? (isFinite(parseFloat(v)) ? parseFloat(v) : def) : v;
   }
+  // a link without a bead size is from when the default was 55 mm: keep it at 55 mm
+  if (!q.has('diameter') && Object.keys(p).length) p.diameter = 55;
   return p;
 }
 addEventListener('hashchange', () => { const u = readUrl(); if (u) { writeParams({ ...defaults(), ...u }); onChange(); } });
