@@ -124,6 +124,7 @@ try {
       while (!beads.built || beads.built.p.name !== name || beads.built.p.holeAxis !== ${JSON.stringify(axis)} || !!beads.built.p.backLetter !== ${both}
         || beads.built.p.bblPrinter !== ${JSON.stringify(printer)}) await sleep(250);
       $('exp3mf').click();
+      $('projName').value = ''; $('projForm').requestSubmit(); // the project name box: none (this script names the files itself)
       return JSON.stringify({ beads: beads.built.items.length, warn: $('warn').textContent.trim() });
     })()`);
     const { beads, warn } = JSON.parse(info);

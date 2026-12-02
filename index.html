@@ -50,8 +50,11 @@
   button:disabled { opacity: 0.35; cursor: default; pointer-events: none; }
   :focus-visible { outline: 2px solid var(--accent2); outline-offset: 2px; }
   #tabs button:focus-visible { outline-offset: -2px; }
-  #shotDlg, #helpDlg { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 10px; padding: 14px; max-width: min(1200px, 94vw); }
-  #shotDlg::backdrop, #helpDlg::backdrop, #wizDlg::backdrop { background: #000a; }
+  #shotDlg, #helpDlg, #projDlg { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 10px; padding: 14px; max-width: min(1200px, 94vw); }
+  #shotDlg::backdrop, #helpDlg::backdrop, #wizDlg::backdrop, #projDlg::backdrop { background: #000a; }
+  #projDlg { width: min(420px, 94vw); } #projDlg h2 { margin: 0 0 4px; font-size: 16px; }
+  #projName { width: 100%; margin-top: 6px; } .projDate { display: flex; gap: 6px; align-items: center; margin-top: 8px; } #projFile { overflow-wrap: anywhere; }
+  #projDlg .btns { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; }
   #wizDlg { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 10px; padding: 16px; width: min(760px, 94vw); }
   #wizBody { display: grid; grid-template-columns: 1fr 320px; gap: 16px; align-items: start; }
   #wizSide { max-width: 320px; } #wizCap { margin: 6px 0 0; font-size: 12px; }
@@ -507,6 +510,19 @@ addEventListener('error', ev => {
   </main>
 </div>
 <div id="colPop" role="dialog" aria-label="Choose a colour" hidden><div class="grid"></div><div class="foot"><span class="name"></span><button class="ghost small" type="button" id="colCustom" title="Pick any colour">Custom…</button></div></div>
+<dialog id="projDlg" aria-labelledby="projTitle">
+  <form id="projForm" method="dialog">
+    <h2 id="projTitle">Project name</h2>
+    <p class="hint">Goes in the file name, e.g. an order number or customer. Leave empty for none.</p>
+    <input id="projName" type="text" maxlength="40" autocomplete="off" placeholder="order 13 Mia">
+    <label class="projDate"><input type="checkbox" id="projDate" checked> Add today's date</label>
+    <p class="hint" id="projFile"></p>
+    <div class="btns">
+      <button type="button" class="ghost" id="projCancel">Cancel</button>
+      <button type="submit" id="projOk">Export</button>
+    </div>
+  </form>
+</dialog>
 <dialog id="shotDlg" aria-label="Screenshot">
   <img id="shotImg" alt="Screenshot of the preview">
   <div class="btns">
@@ -2982,8 +2998,32 @@ async function rebuild() {
 
 /* ---------------- export buttons ---------------- */
 async function currentItems() { const p = readParams(); return { ...(await buildItems(p)), p }; }
-// file name from the letters only: no [tokens], no per-bead {colours}
-const fname = p => 'strungcharms_' + safeName(p.name.replace(/\[[^\]]*\]|\{[^}]*\}/g, '').trim() || 'name');
+// file name: strungcharms_<letters only: no [tokens], no per-bead {colours}>[_<project>][_<yyyymmdd>]
+const fname = (p, project, dated) => {
+  const d = new Date(), ymd = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
+  return ['strungcharms', safeName(p.name.replace(/\[[^\]]*\]|\{[^}]*\}/g, '').trim() || 'name'), project && safeName(project), dated && ymd].filter(Boolean).join('_');
+};
+// asks for a project name (and whether to add the date) before an export; resolves to { project, dated }, or null when cancelled.
+// The last name is offered again, since several exports usually belong to one order.
+function askProject(ext) {
+  const dlg = $('projDlg'), inp = $('projName'), date = $('projDate');
+  try { inp.value = localStorage.getItem('strung.project') || ''; } catch {}
+  date.checked = true; // the date is on unless turned off for this export
+  const preview = () => { $('projFile').textContent = fname(readParams(), inp.value.trim(), date.checked) + ext; };
+  inp.oninput = date.onchange = preview; preview();
+  dlg.showModal(); inp.select();
+  return new Promise(done => {
+    let ok = false; // set by Export; Cancel, Esc and closing leave it false
+    $('projCancel').onclick = () => dlg.close();
+    $('projForm').onsubmit = () => { ok = true; };
+    dlg.addEventListener('close', () => {
+      if (!ok) return done(null);
+      const v = inp.value.trim();
+      try { localStorage.setItem('strung.project', v); } catch {}
+      done({ project: v, dated: date.checked });
+    }, { once: true });
+  });
+}
 // an export that fails says so in the status line (and never leaves "Writing…" behind)
 const exporting = (what, fn) => async () => {
   try { await fn(); } catch (e) { console.error(e); status(`${what} export failed: ${e?.message || e}`, true); }
@@ -3012,16 +3052,19 @@ function exportDone(file, items, p, stl) {
 $('doneClose').onclick = () => $('done').hidden = true;
 const NOTHING = 'Nothing to export yet: type a name in the box at the top first.';
 $('exp3mf').onclick = exporting('3MF', async () => {
+  const ask = await askProject('.3mf'); if (!ask) return;
   if (!M) await manifoldReady;
   if (!M) throw new Error(manifoldErr);
   const { items, p } = await currentItems();
   if (!items.length) return status(NOTHING, true);
   status('Writing 3MF…');
-  await export3mf(items, p, fname(p));
+  const file = fname(p, ask.project, ask.dated);
+  await export3mf(items, p, file);
   status(`3MF exported (${items.length * Math.max(1, p.clones | 0)} beads).`);
-  exportDone(fname(p) + '.3mf', items, p);
+  exportDone(file + '.3mf', items, p);
 });
 $('expStl').onclick = exporting('STL', async () => {
+  const ask = await askProject('_stl.zip'); if (!ask) return;
   if (!M) await manifoldReady;
   if (!M) throw new Error(manifoldErr);
   const { items, p } = await currentItems();
@@ -3037,9 +3080,10 @@ $('expStl').onclick = exporting('STL', async () => {
     for (const m of ms) { pos.set(m.pos, po); for (let i = 0; i < m.idx.length; i++) idx[io + i] = m.idx[i] + po / 3; po += m.pos.length; io += m.idx.length; }
     zip.file(label.toLowerCase().replace(/\s+/g, '_') + '.stl', stlBinary({ pos, idx }));
   }
-  download(await zip.generateAsync({ type: 'blob', compression: 'DEFLATE' }), fname(p) + '_stl.zip');
+  const file = fname(p, ask.project, ask.dated) + '_stl.zip';
+  download(await zip.generateAsync({ type: 'blob', compression: 'DEFLATE' }), file);
   status('STLs exported.');
-  exportDone(fname(p) + '_stl.zip', items, p, true);
+  exportDone(file, items, p, true);
 });
 document.querySelectorAll('[data-ins]').forEach(b => b.onclick = () => {
   if (b.dataset.dragged) return;
