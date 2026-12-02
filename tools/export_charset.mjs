@@ -1,13 +1,19 @@
 #!/usr/bin/env node
-// Exports the full character set (A to Z, 0 to 9, symbols, a stock of emoji) plus one of every spacer bead as Bambu 3MF files,
-// in four variants (vertical / horizontal cord hole, letters on one side / both sides) for each Bambu printer.
-// Spacer beads go on their own plate; every other setting is the page default.
+// Exports sets of beads as Bambu 3MF files, in four variants (vertical / horizontal cord hole, letters on one side / both
+// sides) for each Bambu printer:
+//   charset: the full character set (A to Z, 0 to 9, symbols, a stock of emoji) plus one of every spacer bead, which go
+//            on their own plate; every other setting is the page default
+//   emoji:   a big set of emoji faces, hearts and more, with the settings of the share link in SETS below
 //
-//   node tools/export_charset.mjs [output dir] [--printer a1,p1s,x1c,p2s,h2s]
+//   node tools/export_charset.mjs [output dir] [--printer a1,p1s,x1c,p2s,h2s] [--set charset,emoji]
 //
-// Output dir defaults to ~/Downloads. Without --printer it exports for every printer below. One file per printer and
-// variant, e.g. strungcharms_p1s_vertical_double_sided.3mf: Bambu Handy and MakerWorld only print a file on the printer it
-// was set up for, so each printer needs its own upload. The A1 mini is left out: its 180 mm plate needs a different layout.
+// Output dir defaults to ~/Downloads. Without --printer it exports for every printer below, and without --set every set.
+// One file per set, printer and variant, e.g. strungcharms_p1s_vertical_double_sided.3mf (charset) or
+// strungcharms_emoji_p1s_vertical_double_sided.3mf: Bambu Handy and MakerWorld only print a file on the printer it was set
+// up for, so each printer needs its own upload. The A1 mini is left out: its 180 mm plate needs a different layout.
+//
+// To add a set, design it in StrungCharms, press Copy link, and put the part after # in SETS as its hash. The variant
+// (cord hole direction, sides) and printer are set by this script; everything else comes from the link.
 //
 // Needs Node 18+ and Google Chrome or Chromium (set CHROME=/path/to/chrome to pick one). No npm packages:
 // it serves this folder on a local port, opens index.html in headless Chrome and drives it over the DevTools protocol.
@@ -23,11 +29,6 @@ import { fileURLToPath } from 'node:url';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 // Bambu model (the page's #bblPrinter value) -> file name part
 const PRINTERS = { a1: 'a1', p1s: 'p1s', x1c: 'x1c', p2s: 'p2s', h2s: 'h2s' };
-const args = process.argv.slice(2), pi = args.indexOf('--printer');
-const printers = pi < 0 ? Object.keys(PRINTERS) : (args.splice(pi, 2)[1] || '').split(',').map(x => x.trim().toLowerCase()).filter(Boolean);
-const bad = printers.filter(x => !PRINTERS[x]);
-if (bad.length || !printers.length) { console.error(`Unknown printer ${bad.join(', ')}. Choose from: ${Object.keys(PRINTERS).join(', ')}`); process.exit(1); }
-const OUT = resolve(args[0] || join(homedir(), 'Downloads'));
 // one cord per line; one of every spacer bead is added as the last cord
 const LINES = ['ABCDEFGHIJKLM', 'NOPQRSTUVWXYZ', '0123456789', '!@#$?&*=-',
   '😀😁🤣🫠🥰😍🤩😘😋😛😜🤪😝🤗🤭',
@@ -35,6 +36,22 @@ const LINES = ['ABCDEFGHIJKLM', 'NOPQRSTUVWXYZ', '0123456789', '!@#$?&*=-',
   '🥳😎😮😲😳🥹😺😻🙈🙉🙊💔💯👌🤌',
   '✌🤞🫰🫵👊👏🙌🫶🤝🙏💪👀👁🫦👄',
   '🐵🐶🐕🦮🐱🦁🦄🐧🦉🦩🦜🐸🐲🐬🦈'];
+// set -> [file name prefix, share link hash (the settings), name to type over the link's (null keeps it), extra settings]
+// Every set is 50 mm beads, 14 mm thick (the page defaults). Each hash names them: a link without them opens at 55 mm and
+// 16 mm, the defaults when such links were made.
+const SETS = {
+  charset: ['', 'name=A&diameter=50&thick=14', LINES, { letterMode: 'inlay', splitPlates: true }],
+  emoji: ['emoji_', 'name=%F0%9F%98%80%F0%9F%98%83%F0%9F%98%84%F0%9F%98%81%F0%9F%98%86%F0%9F%98%85%F0%9F%A4%A3%F0%9F%98%82%F0%9F%99%82%F0%9F%AB%A0%F0%9F%98%89%F0%9F%98%8A%F0%9F%98%87%F0%9F%A5%B0%F0%9F%98%8D%0A%F0%9F%A4%A9%F0%9F%98%98%F0%9F%98%97%E2%98%BA%F0%9F%98%9A%F0%9F%98%99%F0%9F%A5%B2%F0%9F%98%8B%F0%9F%98%9B%F0%9F%98%9C%F0%9F%A4%AA%F0%9F%98%9D%F0%9F%A4%91%F0%9F%A4%97%F0%9F%A4%AD%0A%F0%9F%AB%A2%F0%9F%AB%A3%F0%9F%A4%AB%F0%9F%A4%94%F0%9F%AB%A1%F0%9F%A4%90%F0%9F%A4%A8%F0%9F%98%90%F0%9F%98%91%F0%9F%98%B6%F0%9F%AB%A5%F0%9F%98%8F%F0%9F%98%92%F0%9F%99%84%F0%9F%98%AC%0A%F0%9F%A4%A5%F0%9F%AB%A8%F0%9F%98%8C%F0%9F%98%94%F0%9F%98%AA%F0%9F%A4%A4%F0%9F%98%B4%F0%9F%98%B7%F0%9F%A4%92%F0%9F%A4%95%F0%9F%A4%A2%F0%9F%A4%AE%F0%9F%A4%A7%F0%9F%A5%B5%F0%9F%A5%B6%0A%F0%9F%A5%B4%F0%9F%98%B5%F0%9F%A4%AF%F0%9F%A4%A0%F0%9F%A5%B3%F0%9F%A5%B8%F0%9F%98%8E%F0%9F%A4%93%F0%9F%A7%90%F0%9F%98%95%F0%9F%AB%A4%F0%9F%98%9F%F0%9F%99%81%E2%98%B9%F0%9F%98%AE%0A%F0%9F%98%AF%F0%9F%98%B2%F0%9F%98%B3%F0%9F%A5%BA%F0%9F%A5%B9%F0%9F%98%A6%F0%9F%98%A7%F0%9F%98%A8%F0%9F%98%B0%F0%9F%98%A5%F0%9F%98%A2%F0%9F%98%AD%F0%9F%98%B1%F0%9F%98%96%F0%9F%98%A3%0A%F0%9F%98%9E%F0%9F%98%93%F0%9F%98%A9%F0%9F%98%AB%F0%9F%A5%B1%F0%9F%98%A4%F0%9F%98%A1%F0%9F%98%A0%F0%9F%A4%AC%F0%9F%98%88%F0%9F%91%BF%F0%9F%92%80%E2%98%A0%F0%9F%92%A9%F0%9F%A4%A1%0A%F0%9F%91%B9%F0%9F%91%BA%F0%9F%91%BB%F0%9F%91%BD%F0%9F%91%BE%F0%9F%A4%96%F0%9F%98%BA%F0%9F%98%B8%F0%9F%98%B9%F0%9F%98%BB%F0%9F%98%BC%F0%9F%98%BD%F0%9F%99%80%F0%9F%98%BF%F0%9F%98%BE%0A%F0%9F%92%98%F0%9F%92%9D%F0%9F%92%96%F0%9F%92%97%F0%9F%92%93%F0%9F%92%9E%F0%9F%92%95%F0%9F%92%94%F0%9F%A4%8D%F0%9F%92%8B%F0%9F%92%AF%F0%9F%92%A5%F0%9F%92%AB%F0%9F%92%A6%F0%9F%92%A8&font=Luckiest+Guy&backLetter=1&plate=p1&diameter=50&thick=14', null, {}],
+};
+const args = process.argv.slice(2);
+const listArg = (flag, all, what) => {
+  const i = args.indexOf(flag), list = i < 0 ? Object.keys(all) : (args.splice(i, 2)[1] || '').split(',').map(x => x.trim().toLowerCase()).filter(Boolean);
+  const bad = list.filter(x => !all[x]);
+  if (bad.length || !list.length) { console.error(`Unknown ${what} ${bad.join(', ')}. Choose from: ${Object.keys(all).join(', ')}`); process.exit(1); }
+  return list;
+};
+const printers = listArg('--printer', PRINTERS, 'printer'), sets = listArg('--set', SETS, 'set');
+const OUT = resolve(args[0] || join(homedir(), 'Downloads'));
 const VARIANTS = [ // [file name part, cord hole axis, letter on both faces]
   ['vertical_double_sided', 'y', true], ['vertical_single_sided', 'y', false],
   ['horizontal_double_sided', 'x', true], ['horizontal_single_sided', 'x', false],
@@ -99,26 +116,31 @@ try {
   const open = async url => { const done = new Promise(r => loaded = r); await send('Page.navigate', { url }, sessionId); await done; };
   await open(`http://127.0.0.1:${port}/?setup`);
   await run(`localStorage.clear(); localStorage.setItem('strung.wizOff', '1'); 1`);
-  await open(`http://127.0.0.1:${port}/#name=A`);
-  log('page opened');
   // the page's own download goes to the Chrome profile folder under a random name; it is copied out from there
   const dlDir = join(profile, 'downloads');
   await send('Browser.setDownloadBehavior', { behavior: 'allowAndName', downloadPath: dlDir, eventsEnabled: true });
-  await run(`new Promise((ok, fail) => { const t0 = Date.now(), t = setInterval(() => {
-    if (window.beads?.built) { clearInterval(t); ok(); }
-    else if (Date.now() - t0 > 90000) { clearInterval(t); fail(new Error('The page did not finish loading: ' + (document.getElementById('status')?.textContent || document.readyState))); }
-  }, 250); })`);
+
+  for (const setName of sets) {
+    const [prefix, hash, lines, extra] = SETS[setName];
+    // the query differs per set, so each set is a fresh page load that starts from its link
+    await open(`http://127.0.0.1:${port}/?set=${setName}#${hash}`);
+    log('page opened: ' + setName);
+    await run(`new Promise((ok, fail) => { const t0 = Date.now(), t = setInterval(() => {
+      if (window.beads?.built) { clearInterval(t); ok(); }
+      else if (Date.now() - t0 > 90000) { clearInterval(t); fail(new Error('The page did not finish loading: ' + (document.getElementById('status')?.textContent || document.readyState))); }
+    }, 250); })`);
 
   for (const printer of printers) for (const [variant, axis, both] of VARIANTS) {
-    const label = `${PRINTERS[printer]}_${variant}`;
+    const label = `${prefix}${PRINTERS[printer]}_${variant}`;
     const got = new Promise(r => downloaded = r);
     const info = await run(`(async () => {
       const $ = id => document.getElementById(id);
       const set = (id, v) => { const e = $(id); if (e.type === 'checkbox') e.checked = v; else e.value = v;
         e.dispatchEvent(new Event('input', { bubbles: true })); e.dispatchEvent(new Event('change', { bubbles: true })); };
-      const spacers = [...document.querySelectorAll('[data-ins]')].map(b => b.dataset.ins).join('');
-      const name = ${JSON.stringify(LINES)}.concat(spacers).join('\\n');
-      set('letterMode', 'inlay'); set('splitPlates', true); set('holeAxis', ${JSON.stringify(axis)}); set('backLetter', ${both}); set('bblPrinter', ${JSON.stringify(printer)}); set('name', name);
+      const lines = ${JSON.stringify(lines)}, spacers = [...document.querySelectorAll('[data-ins]')].map(b => b.dataset.ins).join('');
+      const name = lines ? lines.concat(spacers).join('\\n') : $('name').value;
+      for (const [id, v] of Object.entries(${JSON.stringify(extra)})) set(id, v);
+      set('holeAxis', ${JSON.stringify(axis)}); set('backLetter', ${both}); set('bblPrinter', ${JSON.stringify(printer)}); if (lines) set('name', name);
       const sleep = ms => new Promise(r => setTimeout(r, ms));
       await sleep(300);
       while (!beads.built || beads.built.p.name !== name || beads.built.p.holeAxis !== ${JSON.stringify(axis)} || !!beads.built.p.backLetter !== ${both}
@@ -133,6 +155,7 @@ try {
     const file = join(OUT, `strungcharms_${label}.3mf`);
     await copyFile(join(dlDir, dl.guid), file);
     console.log(`${file}: ${beads} beads${warn ? ' (warning: ' + warn + ')' : ''}`);
+  }
   }
 } catch (e) { console.error(e.message); process.exitCode = 1; }
 finally { await cleanup(); }

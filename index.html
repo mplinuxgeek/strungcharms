@@ -152,6 +152,8 @@
   .bpCols { display: flex; gap: 6px; align-items: center; }
   .hint { color: var(--muted); font-size: 12px; margin: 4px 0; }
   .check { display: flex; gap: 6px; align-items: center; color: var(--muted); }
+  .turnHead { margin: 8px 0 4px; color: var(--muted); }
+  .turnGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 2px 10px; margin-bottom: 6px; }
   /* progress bar over the preview while many new beads build (the page would otherwise look frozen) */
   #progress { position: absolute; left: 50%; top: 45%; transform: translate(-50%, -50%); z-index: 5; width: min(360px, calc(100% - 32px)); padding: 14px 16px; border-radius: 10px; background: #000c; border: 1px solid var(--line); font-size: 13px; }
   #progress .track { height: 8px; margin-top: 8px; border-radius: 4px; background: #fff2; overflow: hidden; }
@@ -253,7 +255,7 @@ addEventListener('error', ev => {
       <div id="quickSets" role="group" aria-label="Quick sets"><button class="ghost small" data-set="common" title="Replaces the name with a stock of the most used letters (30 beads): A A A A E E E L L L L I I I O O O R R R S S N N T T M M C H">Common letters</button><button class="ghost small" data-set="az" title="Replaces the name with A to Z (two cords: A to M and N to Z)">A to Z</button><button class="ghost small" data-set="digits" title="Replaces the name with 0 to 9">0 to 9</button><button class="ghost small" data-set="symbols" title="Replaces the name with the symbols ! @ # $ ? &amp; * = -">Symbols</button><button class="ghost small" data-set="spacers" title="Replaces the name with one of every spacer bead: puck, barrel, heart, bow, cube, star and the other shapes">Spacer beads</button><button class="ghost small" data-set="all" title="Replaces the name with A to Z, 0 to 9, the symbols and one of every spacer bead">Every bead</button><button class="ghost small" data-set="emoji" title="Replaces the name with 60 smileys and people emoji picked at random from the Emoji tab (four cords of 15, about four build plates). Press again for a different 60.">Random emoji</button><button class="ghost small" data-set="emo:Smileys and Emotion" title="Replaces the name with 60 emoji picked at random from Smileys and Emotion on the Emoji tab (four cords of 15, about four build plates). Press again for a different 60.">🎲 Smileys</button><button class="ghost small" data-set="emo:People and Body" title="Replaces the name with 60 emoji picked at random from People and Body on the Emoji tab (four cords of 15, about four build plates). Press again for a different 60.">🎲 People</button><button class="ghost small" data-set="emo:Animals and Nature" title="Replaces the name with 60 emoji picked at random from Animals and Nature on the Emoji tab (four cords of 15, about four build plates). Press again for a different 60.">🎲 Animals</button><button class="ghost small" data-set="emo:Food and Drink" title="Replaces the name with 60 emoji picked at random from Food and Drink on the Emoji tab (four cords of 15, about four build plates). Press again for a different 60.">🎲 Food</button><button class="ghost small" data-set="emo:Travel and Places" title="Replaces the name with 60 emoji picked at random from Travel and Places on the Emoji tab (four cords of 15, about four build plates). Press again for a different 60.">🎲 Travel</button><button class="ghost small" data-set="emo:Activities" title="Replaces the name with 60 emoji picked at random from Activities on the Emoji tab (four cords of 15, about four build plates). Press again for a different 60.">🎲 Activities</button><button class="ghost small" data-set="emo:Objects" title="Replaces the name with 60 emoji picked at random from Objects on the Emoji tab (four cords of 15, about four build plates). Press again for a different 60.">🎲 Objects</button><button class="ghost small" data-set="emo:Symbols" title="Replaces the name with 60 emoji picked at random from Symbols on the Emoji tab (four cords of 15, about four build plates). Press again for a different 60.">🎲 Symbols</button></div>
       <div class="hint namehint">One bead per letter, one cord per line. Spacer beads in brackets, e.g. <code>MIA [heart]</code> or <code>[star] SAM</code>.</div>
       <div id="topRight"><div class="row1">
-      <button id="wizBtn" class="ghost" title="Answer a few questions to set the bead size, spacer beads, cord, letter sides and direction" aria-haspopup="dialog">Setup wizard</button>
+      <button id="wizBtn" class="ghost" title="Answer a few questions to set the bead size, spacer beads, cord, letter sides, thickness and direction" aria-haspopup="dialog">Setup wizard</button>
       <div class="undo">
         <button id="undoBtn" class="ghost" title="Undo (Ctrl+Z)" aria-label="Undo" disabled>↶</button><button id="redoBtn" class="ghost" title="Redo (Ctrl+Shift+Z or Ctrl+Y)" aria-label="Redo" disabled>↷</button>
       </div>
@@ -380,8 +382,12 @@ addEventListener('error', ev => {
         <div class="row wide"><span></span><label class="check"><input type="checkbox" id="spacerPuck"> Puck spacer between every bead</label></div>
         <div class="row wide"><label for="decorArt" title="The lines on shapes like the balls, paw and gem. They print in the letter colour, in the letter style.">Markings</label>
           <select id="decorArt"><option value="outline">Outline</option><option value="solid">Solid</option><option value="none">None (plain shapes)</option></select></div>
-        <div class="row wide"><span></span><label class="check"><input type="checkbox" id="bowRotate" checked> Bows across the cord (rotated 90°)</label></div>
-        <div class="row wide"><span></span><label class="check"><input type="checkbox" id="gemRotate"> Emeralds across the cord (rotated 90°)</label></div>
+        <div class="turnHead" title="Ticked shapes are turned a quarter turn on the cord, so they sit across it. The cord hole stays where it is.">Turned 90° (across the cord)</div>
+        <div class="turnGrid" id="turnGrid">
+          <label class="check" title="The cord then only passes through the knot. The round bow turns with it."><input type="checkbox" id="bowRotate" checked> Bow</label>
+          <label class="check"><input type="checkbox" id="gemRotate"> Emerald</label>
+        </div>
+        <input type="hidden" id="turn">
         <details class="adv" id="advExtras"><summary>Advanced: spacer bead sizes</summary><div id="extraCtl"></div></details>
       </div>
     </section>
@@ -805,7 +811,7 @@ const PLATES = [
 // [id, label, min, max, step, default, container]
 const NUM = [
   ['diameter', 'Bead size (mm)', 15, 120, 1, 50, 'beadCtl'],
-  ['thick', 'Thickness (mm)', 4, 40, 0.5, 16, 'beadCtl'],
+  ['thick', 'Thickness (mm)', 4, 40, 0.5, 14, 'beadCtl'],
   ['cornerR', 'Corner radius (mm)', 0, 30, 0.5, 8, 'beadCtl'],
   ['edgeSize', 'Edge size (mm)', 0, 10, 0.1, 3, 'edgeCtl'],
   ['holeD', 'Hole diameter (mm)', 1, 20, 0.1, 5, 'holeCtl'],
@@ -846,7 +852,7 @@ const TIPS = {
 };
 const clampNum = (el, def) => { const v = parseFloat(el.value); return isFinite(v) ? Math.min(el.max === '' ? Infinity : +el.max, Math.max(el.min === '' ? -Infinity : +el.min, v)) : def; };
 const OTHER_DEFAULTS = {
-  name: '[heart-bead]C[puck]H[puck]E[puck]E[puck]R[bow]', sizePreset: '50', shape: 'circle', edgeStyle: 'printable', bottomEdge: 'printable', cord: 'paracord2', holeAxis: 'x', holeShape: 'slot', teardrop: true, spacerPuck: false, bowRotate: true, gemRotate: false, decorArt: 'outline', splitPlates: true, faceDown: false,
+  name: '[heart-bead]C[puck]H[puck]E[puck]E[puck]R[bow]', sizePreset: '50', shape: 'circle', edgeStyle: 'printable', bottomEdge: 'printable', cord: 'paracord2', holeAxis: 'x', holeShape: 'slot', teardrop: true, spacerPuck: false, bowRotate: true, gemRotate: false, turn: '', decorArt: 'outline', splitPlates: true, faceDown: false,
   font: 'Archivo Black', letterMode: 'inlay', upper: true, backLetter: false, blankSpace: false,
   beadColor: '#f4f1ea', letterColor: '#1c1c1f', beadExt: 1, letterExt: 2, accentColor: '#d64545', accentExt: 3,
   fmt: 'bambu', bblPrinter: 'auto', bedType: 'Textured PEI Plate', primeTower: true, colorMode: 'paint', plate: 'a1', plateW: 200, plateD: 200, batchCols: 6,
@@ -926,6 +932,7 @@ function writeParams(p) {
 }
 function syncUi() {
   const p = readParams();
+  document.querySelectorAll('[data-turn]').forEach(c => { c.checked = turned(p, c.dataset.turn); });
   const cube = p.shape === 'cube';
   $('cornerRRow').style.display = p.shape === 'square' || cube ? '' : 'none';
   $('cornerRRow').querySelector('label').textContent = cube ? 'Corner & edge radius (mm)' : 'Corner radius (mm)';
@@ -1141,6 +1148,11 @@ const emeraldPts = (hw, hh, c) => [[-hw + c, hh], [hw - c, hh], [hw, hh - c], [h
 const EMERALD = [[0.5, 0.34, 0.1], [0.4, 0.24, 0.07], [0.3, 0.14, 0.04]]; // outline, step ring, table (the ring and table are the thumbnail's facet lines)
 const EMERALD_CROWN = 0.2; // how far in the table starts, as a fraction of the width
 const PAW_TOES = [[-0.33, 0.06], [-0.13, 0.27], [0.13, 0.27], [0.33, 0.06]];
+// spacer beads that can be turned 90° with the turn setting (a comma list of these kinds); the bow, round bow and emerald
+// have their own settings (bowRotate, gemRotate), and the puck, barrel and cube look the same either way
+const TURN_KINDS = { heartbead: 'Heart', starbead: 'Star', ...Object.fromEntries(Object.entries(SHAPES).filter(([k]) => k !== 'roundbow' && k !== 'emerald')) };
+const turned = (p, kind) => !!TURN_KINDS[kind] && (',' + (p.turn || '') + ',').includes(',' + kind + ',');
+const rotBack = paths => paths.map(path => path.map(({ X, Y }) => ({ X: Y, Y: -X }))); // clipper paths turned -90°
 // convex parts of a SHAPES bead, W wide, centred on the cord hole. Coordinates below are fractions of W.
 // Parts overlap generously so the edge rounding of each part does not cut grooves into the face.
 function decorParts(kind, p) {
@@ -1215,7 +1227,13 @@ function decorParts(kind, p) {
   }
 }
 // markings on an extra bead as clipper paths (cut, inlaid or raised like a letter), solid or as outlines; null for a plain shape (puck, cloud) or with markings off
+// a turned bead's markings are drawn upright on the bead turned back, then turned with it
 function decorDetail(kind, p, bc) {
+  if (!turned(p, kind)) return decorDetailUpright(kind, p, bc);
+  const d = decorDetailUpright(kind, p, { ...bc, outline: rotBack(bc.outline), inner: bc.inner && rotBack(bc.inner) });
+  return d && rot90(d);
+}
+function decorDetailUpright(kind, p, bc) {
   if (p.decorArt === 'none') return null;
   const W = shapeW(p, kind), axisY = p.holeAxis === 'y', lw = Math.max(1.2, 0.028 * W);
   const disc = (x, y, r) => circle(x * W, y * W, r * W, 48);
@@ -1330,6 +1348,7 @@ function decorDetail(kind, p, bc) {
 }
 // convex parts making up a bead outline; kind: main | puck | heartbead | bow | cube | starbead | any of SHAPES
 function shapeParts(p, kind = 'main') {
+  if (turned(p, kind)) { const r = shapeParts({ ...p, turn: '' }, kind); return { ...r, parts: r.parts.map(rot90) }; }
   if (kind === 'puck') return { parts: [circle(0, 0, p.puckD / 2, Math.max(64, Math.round(p.puckD * 3)))], pole: false };
   // barrel: built the way it prints, standing on end, so its outline is a circle and its "thickness" is its length
   if (kind === 'barrel') return { parts: [circle(0, 0, p.barrelD / 2, Math.max(64, Math.round(p.barrelD * 3)))], pole: false };
@@ -1372,7 +1391,7 @@ function freeBodies() {
   bodyCaches.clear();
 }
 function beadBody(p, kind = 'main') {
-  const key = JSON.stringify([kind, p.diameter, p.thick, p.shape, p.cornerR, p.edgeStyle, p.bottomEdge, faceDown(p), p.edgeSize, p.holeAxis, p.holeShape, p.holeD, p.holeW, p.teardrop, p.puckD, p.barrelD, p.barrelL, p.cubeD, p.cubeT, p.heartPct, p.decorPct, p.starPct, p.extraPct, p.bowRotate, p.gemRotate]);
+  const key = JSON.stringify([kind, p.diameter, p.thick, p.shape, p.cornerR, p.edgeStyle, p.bottomEdge, faceDown(p), p.edgeSize, p.holeAxis, p.holeShape, p.holeD, p.holeW, p.teardrop, p.puckD, p.barrelD, p.barrelL, p.cubeD, p.cubeT, p.heartPct, p.decorPct, p.starPct, p.extraPct, p.bowRotate, p.gemRotate, p.turn]);
   if (bodyCaches.has(key)) return bodyCaches.get(key);
   const T = beadT(p, kind), cube = isCube(p, kind), barrel = kind === 'barrel';
   let { parts, pole } = shapeParts(p, kind);
@@ -1856,20 +1875,33 @@ const WIZ = [
     ['paracord', 'Single paracord', 'One 550 paracord (4 mm), round hole'], ['paracord2', 'Double paracord', 'Two 550 paracords side by side, slot hole']] },
   { key: 'sides', q: 'Letters on one side or both?', opts: [
     ['1', 'Single-sided', 'Letter on the top face only'], ['2', 'Double-sided', 'Letter on the top and bottom faces, so it reads from both sides (inlay or engraved letters)']] },
+  { key: 'thick', q: 'How thick should the beads be?', opts: [
+    ['12', '12 mm', 'Light'], ['14', '14 mm', ''], ['16', '16 mm', ''], ['18', '18 mm', 'Sturdy'], ['20', '20 mm', 'Extra sturdy']] },
   { key: 'dir', q: 'Which way does the name run?', opts: [
     ['x', 'Horizontal', 'The cord runs side to side and the name reads across'], ['y', 'Vertical', 'The cord runs top to bottom and the name hangs down, letters upright']] },
 ];
 let wizAns = {}, wizAt = 0;
-function wizCurrent() {
-  const p = readParams(), f = p.extraPct / defaultOf('extraPct');
+// the answers that match settings p (the current ones, or the defaults to mark the default answers)
+function wizCurrent(p = readParams()) {
+  const f = p.extraPct / defaultOf('extraPct');
   const near = (v, list) => list.reduce((a, b) => Math.abs(b - v) < Math.abs(a - v) ? b : a);
   return { size: String(near(p.diameter, [35, 45, 50, 75, 100])), spacer: String(near(f, [0.75, 1, 1.25])),
-    cord: p.holeShape === 'slot' ? 'paracord2' : 'paracord', sides: p.backLetter && p.letterMode !== 'raised' ? '2' : '1', dir: p.holeAxis === 'none' ? 'x' : p.holeAxis };
+    cord: p.holeShape === 'slot' ? 'paracord2' : 'paracord', sides: p.backLetter && p.letterMode !== 'raised' ? '2' : '1',
+    thick: String(near(p.thick, [12, 14, 16, 18, 20])), dir: p.holeAxis === 'none' ? 'x' : p.holeAxis };
+}
+// the thinnest safe thickness (to 0.5 mm) for answers a: a thinner answer is raised to it
+function wizMinThick(a) {
+  const p = readParams(), cord = CORDS[a.cord];
+  return Math.ceil(minThick({ ...p, holeD: cord.d, holeW: cord.w || p.holeW, holeShape: cord.shape || 'round', backLetter: a.sides === '2', holeAxis: a.dir }) * 2) / 2;
 }
 function wizShow() {
   const st = WIZ[wizAt];
   $('wizStep').textContent = `Step ${wizAt + 1} of ${WIZ.length}`;
-  $('wizQ').innerHTML = `<legend>${st.q}</legend>` + st.opts.map(([v, t, d]) =>
+  // the default answer goes first and says so
+  const def = wizCurrent(defaults())[st.key], min = st.key === 'thick' ? wizMinThick(wizAns) : 0;
+  const opts = [...st.opts.filter(o => o[0] === def), ...st.opts.filter(o => o[0] !== def)].map(([v, t, d]) => [v, v === def ? t + ' (default)' : t,
+    +v < min ? `Thinner than this cord and letter allow: ${min} mm is used` : d]);
+  $('wizQ').innerHTML = `<legend>${st.q}</legend>` + opts.map(([v, t, d]) =>
     `<label class="opt"><input type="radio" name="wiz" value="${v}"${wizAns[st.key] === v ? ' checked' : ''}><span>${t}${d ? `<small>${d}</small>` : ''}</span></label>`).join('');
   $('wizBack').disabled = wizAt === 0;
   $('wizNext').textContent = wizAt === WIZ.length - 1 ? 'Apply' : 'Next';
@@ -1919,7 +1951,7 @@ function wizDraw() {
   });
   // cut across the cord: bead width and thickness, the letter layer on one or both faces, the hole with the cord in it
   const q = { ...p, holeD: cord.d, holeW: cord.w || p.holeW, holeShape: cord.shape || 'round', backLetter: two, holeAxis: a.dir };
-  const T = Math.max(p.thick, Math.ceil(minThick(q) * 2) / 2), c = 150 / D, bx = W / 2, by = 338, bw = D * c, bt = T * c;
+  const T = Math.max(+a.thick, Math.ceil(minThick(q) * 2) / 2), c = 150 / D, bx = W / 2, by = 338, bw = D * c, bt = T * c;
   g.fillStyle = p.beadColor; g.beginPath(); g.roundRect(bx - bw / 2, by - bt / 2, bw, bt, Math.min(bt / 2, 3)); g.fill();
   const lw = bw * 0.55, lt = Math.max(3, p.depth * c), lm = p.letterMode === 'raised' && !two;
   g.fillStyle = p.letterColor;
@@ -1943,6 +1975,7 @@ function wizApply() {
   $('backLetter').checked = a.sides === '2';
   if (a.sides === '2' && $('letterMode').value === 'raised') $('letterMode').value = 'inlay'; // raised letters cannot go on the bed side
   $('holeAxis').value = a.dir;
+  setNum('thick', Math.max(+a.thick, wizMinThick(a)));
   say = 'Setup wizard applied. Undo (Ctrl+Z) brings the previous settings back.';
   onChange(); snap();
 }
@@ -2120,7 +2153,7 @@ function updateThumbs(p) {
   if (!newColTouched) $('newSpacerCol').value = p.accentColor;
   if (!newEmoTouched) { $('newEmoBody').value = p.beadColor; $('newEmoLetter').value = p.letterColor; }
   rs.setProperty('--c-new', $('newSpacerCol').value); // picker beads show the colour they will be added in
-  const key = JSON.stringify([p.diameter, p.thick, p.shape, p.cornerR, p.edgeStyle, p.edgeSize, p.puckD, p.barrelD, p.barrelL, p.cubeD, p.cubeT, p.heartPct, p.decorPct, p.starPct, p.extraPct, p.bowRotate, p.gemRotate, p.decorArt, p.holeAxis, p.holeShape, p.holeD, p.holeW]);
+  const key = JSON.stringify([p.diameter, p.thick, p.shape, p.cornerR, p.edgeStyle, p.edgeSize, p.puckD, p.barrelD, p.barrelL, p.cubeD, p.cubeT, p.heartPct, p.decorPct, p.starPct, p.extraPct, p.bowRotate, p.gemRotate, p.turn, p.decorArt, p.holeAxis, p.holeShape, p.holeD, p.holeW]);
   if (key === thumbKey) return;
   thumbKey = key;
   document.querySelectorAll('[data-ins], [data-bp]').forEach(b => {
@@ -2737,7 +2770,7 @@ async function buildItems(p, token) {
   const font = await getFont(p);
   const { tokens, warn, trailing } = tokenize(p.name, p);
   const gkey = JSON.stringify([p.font, p.diameter, p.thick, p.shape, p.cornerR, p.edgeStyle, p.bottomEdge, faceDown(p), p.edgeSize, p.holeAxis, p.holeShape, p.holeD, p.holeW, p.teardrop,
-    p.puckD, p.barrelD, p.barrelL, p.cubeD, p.cubeT, p.heartPct, p.decorPct, p.starPct, p.extraPct, p.bowRotate, p.gemRotate, p.decorArt, p.letterPct, p.fitPct, p.depth, p.raise, p.textBold, p.letterY, p.letterMode, p.backLetter, p.curveSeg]);
+    p.puckD, p.barrelD, p.barrelL, p.cubeD, p.cubeT, p.heartPct, p.decorPct, p.starPct, p.extraPct, p.bowRotate, p.gemRotate, p.turn, p.decorArt, p.letterPct, p.fitPct, p.depth, p.raise, p.textBold, p.letterY, p.letterMode, p.backLetter, p.curveSeg]);
   if (beadCache.gkey !== gkey) { beadCache.clear(); freeBodies(); beadCache.gkey = gkey; }
   const items = [];
   // characters the font has no shape for (emoji, other scripts) would print as an empty box: leave those beads blank and say so
@@ -3208,6 +3241,8 @@ $('fontFile').onchange = async e => {
 /* ---------------- settings persistence ---------------- */
 const LS = 'strung.v1'; // storage keys keep the old project name, so saved settings carry over
 function saveLocal() { try { localStorage.setItem(LS, JSON.stringify(readParams())); } catch {} writeUrl(); }
+// defaults that have changed since links were first shared; a link leaves out a setting at its default, so an old link means these
+const OLD_LINK_DEFAULTS = { diameter: 55, thick: 16 };
 // share link: every setting that differs from the defaults goes in the URL after #, e.g. #name=MIA%0ALEO&diameter=45
 function urlState(p) {
   const d = defaults(), q = new URLSearchParams();
@@ -3218,8 +3253,8 @@ function urlState(p) {
     if (k === 'name' && !String(v).trim()) continue; // an empty name makes a blank link: leave it out
     q.set(k, typeof v === 'boolean' ? (v ? '1' : '0') : String(v));
   }
-  // the bead size always goes in, even at the default: links made while the default was 55 mm left it out (see readUrl)
-  if (!q.has('diameter') && q.toString()) q.set('diameter', String(p.diameter));
+  // the bead size and thickness always go in, even at the default: links made while the defaults were 55 mm and 16 mm left them out (see readUrl)
+  if (q.toString()) for (const k of Object.keys(OLD_LINK_DEFAULTS)) if (!q.has(k)) q.set(k, String(p[k]));
   return q.toString();
 }
 function writeUrl() {
@@ -3235,8 +3270,8 @@ function readUrl() {
     const def = d[k];
     p[k] = typeof def === 'boolean' ? v === '1' || v === 'true' : typeof def === 'number' ? (isFinite(parseFloat(v)) ? parseFloat(v) : def) : v;
   }
-  // a link without a bead size is from when the default was 55 mm: keep it at 55 mm
-  if (!q.has('diameter') && Object.keys(p).length) p.diameter = 55;
+  // a link without a bead size or thickness is from when the defaults were 55 mm and 16 mm: keep those
+  if (Object.keys(p).length) for (const [k, v] of Object.entries(OLD_LINK_DEFAULTS)) if (!q.has(k)) p[k] = v;
   return p;
 }
 addEventListener('hashchange', () => { const u = readUrl(); if (u) { writeParams({ ...defaults(), ...u }); onChange(); } });
@@ -3275,6 +3310,16 @@ $('resetCfg').onclick = () => { if (histTimer) snap(); writeParams(defaults()); 
 window.beads = { get built() { return built; }, export3mf, readParams, editBeads, moveBead, get hist() { return [hi, hist.length]; } };
 
 /* ---------------- init ---------------- */
+// a "turned 90°" box for each spacer bead that can turn; together they fill the hidden turn setting
+for (const [k, label] of Object.entries(TURN_KINDS)) {
+  const l = document.createElement('label'); l.className = 'check';
+  l.innerHTML = `<input type="checkbox" data-turn="${k}"> ${label}`; $('turnGrid').append(l);
+}
+$('turnGrid').addEventListener('change', e => {
+  if (!e.target.dataset.turn) return; // the bow and emerald boxes are settings of their own
+  $('turn').value = [...document.querySelectorAll('[data-turn]:checked')].map(c => c.dataset.turn).join(',');
+  onChange('turn');
+});
 buildControls();
 for (const id of Object.keys(OTHER_DEFAULTS)) if ($(id) && !$(id + 'R')) $(id).addEventListener('input', () => onChange(id));
 // a shared link wins over the settings remembered in this browser
