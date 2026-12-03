@@ -3392,7 +3392,9 @@ const LS = 'strung.v1'; // storage keys keep the old project name, so saved sett
 function saveLocal() { try { localStorage.setItem(LS, JSON.stringify(readParams())); } catch {} writeUrl(); }
 // defaults that have changed since links were first shared; a link leaves out a setting at its default, so an old link means these
 const OLD_LINK_DEFAULTS = { diameter: 55, thick: 16 };
-// share link: every setting that differs from the defaults goes in the URL after #, e.g. #name=MIA%0ALEO&diameter=45
+// share link: every setting that differs from the defaults goes in the URL after #, e.g. #name=MIA%0ALEO/diameter=45.
+// Settings are split with / rather than &: MakerWorld writes & in a pasted link as &amp; and cuts the link there.
+// A value never holds a bare / (it is written %2F), and links split with & still open.
 function urlState(p) {
   const d = defaults(), q = new URLSearchParams();
   for (const [k, def] of Object.entries(d)) {
@@ -3404,7 +3406,7 @@ function urlState(p) {
   }
   // the bead size and thickness always go in, even at the default: links made while the defaults were 55 mm and 16 mm left them out (see readUrl)
   if (q.toString()) for (const k of Object.keys(OLD_LINK_DEFAULTS)) if (!q.has(k)) q.set(k, String(p[k]));
-  return q.toString();
+  return q.toString().replace(/&/g, '/');
 }
 function writeUrl() {
   const s = urlState(readParams());
@@ -3413,7 +3415,7 @@ function writeUrl() {
 function readUrl() {
   const h = location.hash.slice(1);
   if (!h) return null;
-  const d = defaults(), q = new URLSearchParams(h), p = {};
+  const d = defaults(), q = new URLSearchParams(h.replace(/\//g, '&')), p = {};
   for (const [k, v] of q) {
     if (!(k in d) || (k === 'name' && !v.trim())) continue;
     const def = d[k];
