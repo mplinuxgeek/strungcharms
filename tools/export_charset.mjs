@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Exports sets of beads as Bambu 3MF files, in four variants (vertical / horizontal cord hole, letters on one side / both
-// sides) for each Bambu printer:
+// sides) for each Bambu printer. Single-sided plates print face down (the letter face on the bed, so it comes out smooth);
+// double-sided ones print face up. Letter beads are always 50 mm across and 14 mm thick; the script stops if a set is not.
 //   charset: the full character set (A to Z, 0 to 9, symbols, a stock of emoji) plus one of every spacer bead, which go
 //            on their own plate; every other setting is the page default
 //   emoji:   a big set of emoji faces, hearts and more, with the settings of the share link in SETS below
@@ -140,11 +141,15 @@ try {
       const lines = ${JSON.stringify(lines)}, spacers = [...document.querySelectorAll('[data-ins]')].map(b => b.dataset.ins).join('');
       const name = lines ? lines.concat(spacers).join('\\n') : $('name').value;
       for (const [id, v] of Object.entries(${JSON.stringify(extra)})) set(id, v);
-      set('holeAxis', ${JSON.stringify(axis)}); set('backLetter', ${both}); set('bblPrinter', ${JSON.stringify(printer)}); if (lines) set('name', name);
+      set('holeAxis', ${JSON.stringify(axis)}); set('backLetter', ${both}); set('faceDown', ${!both}); set('bblPrinter', ${JSON.stringify(printer)});
+      if (lines) set('name', name);
       const sleep = ms => new Promise(r => setTimeout(r, ms));
       await sleep(300);
       while (!beads.built || beads.built.p.name !== name || beads.built.p.holeAxis !== ${JSON.stringify(axis)} || !!beads.built.p.backLetter !== ${both}
-        || beads.built.p.bblPrinter !== ${JSON.stringify(printer)}) await sleep(250);
+        || beads.built.p.bblPrinter !== ${JSON.stringify(printer)} || !!beads.built.p.faceDown !== ${!both}) await sleep(250);
+      const p = beads.built.p;
+      if (p.diameter !== 50 || p.thick !== 14) throw new Error('Letter beads are ' + p.diameter + ' x ' + p.thick + ' mm, not 50 x 14 mm');
+      if (${!both} && p.letterMode === 'raised') throw new Error('Raised letters cannot print face down');
       $('exp3mf').click();
       $('projName').value = ''; $('projForm').requestSubmit(); // the project name box: none (this script names the files itself)
       return JSON.stringify({ beads: beads.built.items.length, warn: $('warn').textContent.trim() });
