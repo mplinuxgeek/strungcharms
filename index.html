@@ -374,7 +374,7 @@ addEventListener('error', ev => {
           <button class="ghost small" data-ins="[soccer-bead]">Soccer ball</button>
           <button class="ghost small" data-ins="[baseball-bead]">Baseball</button><button class="ghost small" data-ins="[softball-bead]">Softball</button>
           <button class="ghost small" data-ins="[smiley-bead]">Smiley</button> <button class="ghost small" data-ins="[duck-bead]">Duck</button> <button class="ghost small" data-ins="[roundbow-bead]">Round bow</button>
-          <button class="ghost small" data-ins="[bear-bead]">Bear</button> <button class="ghost small" data-ins="[cat-bead]">Cat</button> <button class="ghost small" data-ins="[bunny-bead]">Bunny</button> <button class="ghost small" data-ins="[ladybug-bead]">Ladybug</button> <button class="ghost small" data-ins="[cupcake-bead]">Cupcake</button> <button class="ghost small" data-ins="[fire-bead]">Fire</button> <button class="ghost small" data-ins="[bulldog-bead]">Bulldog</button>
+          <button class="ghost small" data-ins="[bear-bead]">Bear</button> <button class="ghost small" data-ins="[cat-bead]">Cat</button> <button class="ghost small" data-ins="[bunny-bead]">Bunny</button> <button class="ghost small" data-ins="[ladybug-bead]">Ladybug</button> <button class="ghost small" data-ins="[cupcake-bead]">Cupcake</button> <button class="ghost small" data-ins="[fire-bead]">Fire</button> <button class="ghost small" data-ins="[bulldog-bead]">Bulldog</button> <button class="ghost small" data-ins="[ibis-bead]">Ibis</button>
         </div>
         <div class="hint" title="You can also type them: [puck], [barrel], [heart-bead] (or ♥), [bow], [cube], [star-bead] (or ★), [flower-bead], [soccer-bead] and so on.">Click a bead to add it where the cursor is in the name box, or drag it onto the cord in the preview. It shows up in the name as a word in brackets, like <code>[puck]</code>. A barrel prints standing up, with the cord through its length.</div>
         <div class="row wide"><label for="newSpacerCol" title="Spacer beads you add from here get this colour. The Colours tab sets the colour of spacer beads without their own.">Colour for new beads</label><span class="bpCols">
@@ -494,7 +494,7 @@ addEventListener('error', ev => {
         <button class="ghost small" data-bp="[soccer-bead]">Soccer ball</button>
         <button class="ghost small" data-bp="[baseball-bead]">Baseball</button><button class="ghost small" data-bp="[softball-bead]">Softball</button>
         <button class="ghost small" data-bp="[smiley-bead]">Smiley</button> <button class="ghost small" data-bp="[duck-bead]">Duck</button> <button class="ghost small" data-bp="[roundbow-bead]">Round bow</button>
-        <button class="ghost small" data-bp="[bear-bead]">Bear</button> <button class="ghost small" data-bp="[cat-bead]">Cat</button> <button class="ghost small" data-bp="[bunny-bead]">Bunny</button> <button class="ghost small" data-bp="[ladybug-bead]">Ladybug</button> <button class="ghost small" data-bp="[cupcake-bead]">Cupcake</button> <button class="ghost small" data-bp="[fire-bead]">Fire</button> <button class="ghost small" data-bp="[bulldog-bead]">Bulldog</button>
+        <button class="ghost small" data-bp="[bear-bead]">Bear</button> <button class="ghost small" data-bp="[cat-bead]">Cat</button> <button class="ghost small" data-bp="[bunny-bead]">Bunny</button> <button class="ghost small" data-bp="[ladybug-bead]">Ladybug</button> <button class="ghost small" data-bp="[cupcake-bead]">Cupcake</button> <button class="ghost small" data-bp="[fire-bead]">Fire</button> <button class="ghost small" data-bp="[bulldog-bead]">Bulldog</button> <button class="ghost small" data-bp="[ibis-bead]">Ibis</button>
         <button class="ghost small" data-bp="[blank]">Blank</button>
       </div>
       <div class="row wide"><label for="bpIcon">Icon</label><select id="bpIcon"><option value="">Choose icon…</option></select></div>
@@ -1138,15 +1138,25 @@ function starParts(W) {
 // more extra bead shapes: kind -> label. Typed as [flower-bead], [soccer-bead], …
 const SHAPES = { flower: 'Flower', cloud: 'Cloud', butterfly: 'Butterfly', gem: 'Gem', paw: 'Paw', crown: 'Crown', football: 'Football', basketball: 'Basketball', soccer: 'Soccer ball', baseball: 'Baseball', softball: 'Softball',
   smiley: 'Smiley', duck: 'Duck', roundbow: 'Round bow', emerald: 'Emerald',
-  bear: 'Bear', cat: 'Cat', bunny: 'Bunny', ladybug: 'Ladybug', cupcake: 'Cupcake', fire: 'Fire', bulldog: 'Bulldog' };
+  bear: 'Bear', cat: 'Cat', bunny: 'Bunny', ladybug: 'Ladybug', cupcake: 'Cupcake', fire: 'Fire', bulldog: 'Bulldog', ibis: 'Ibis' };
 const holeSpan = p => p.holeAxis === 'none' ? 0 : p.holeShape === 'slot' ? Math.max(p.holeW, p.holeD) : p.holeD;
-const shapeW = (p, kind) => p.diameter * (kind === 'roundbow' ? p.decorPct : p.extraPct * (kind === 'softball' ? 4 / 3 : 1)) / 100; // the round bow sizes with the bow; a softball is 4/3 of a baseball (12 in round against 9 in)
+const shapeW = (p, kind) => p.diameter * (kind === 'roundbow' ? p.decorPct : p.extraPct * (kind === 'softball' ? 4 / 3 : kind === 'ibis' ? 1.3 : 1)) / 100; // the round bow sizes with the bow; a softball is 4/3 of a baseball (12 in round against 9 in)
 const rot90 = paths => paths.map(path => path.map(({ X, Y }) => ({ X: -Y, Y: X }))); // clipper paths turned 90°
 const GEM = [[-0.3, 0.36], [0.3, 0.36], [0.5, 0.13], [0, -0.42], [-0.5, 0.13]];
 // emerald cut: a rectangle with cut corners, hw × hh half-size, corners cut by c (fractions of W); long side along the cord
 const emeraldPts = (hw, hh, c) => [[-hw + c, hh], [hw - c, hh], [hw, hh - c], [hw, -hh + c], [hw - c, -hh], [-hw + c, -hh], [-hw, -hh + c], [-hw, hh - c]];
 const EMERALD = [[0.5, 0.34, 0.1], [0.4, 0.24, 0.07], [0.3, 0.14, 0.04]]; // outline, step ring, table (the ring and table are the thumbnail's facet lines)
 const EMERALD_CROWN = 0.2; // how far in the table starts, as a fraction of the width
+// ibis drawing traced from the artwork, in px (the bird is 840 px wide), y up, origin on the cord hole
+const IBIS_PX = 840;
+const IBIS_SIL = '168,436,180,436,193,434,207,429,216,423,229,411,242,393,298,354,315,340,341,314,369,277,386,246,401,206,405,187,405,178,403,174,399,172,394,172,390,175,367,224,350,252,330,277,310,297,293,311,255,336,219,352,210,354,199,354,189,351,182,346,173,332,169,320,166,300,166,293,174,270,179,234,178,211,174,188,168,168,160,149,119,70,86,-17,71,-44,60,-60,51,-71,31,-91,8,-107,-27,-123,-42,-135,-51,-148,-95,-229,-96,-240,-93,-271,-77,-343,-70,-362,-65,-368,-52,-377,13,-399,18,-404,18,-410,13,-413,4,-413,-93,-399,-128,-400,-166,-400,-171,-395,-169,-389,-121,-376,-116,-372,-114,-363,-115,-349,-121,-316,-142,-216,-145,-185,-151,-171,-159,-164,-171,-159,-191,-155,-213,-155,-238,-161,-288,-181,-317,-189,-330,-191,-353,-191,-381,-186,-395,-195,-406,-196,-411,-192,-413,-184,-412,-166,-421,-167,-429,-166,-432,-164,-434,-160,-434,-154,-431,-145,-416,-125,-425,-122,-430,-117,-431,-112,-428,-102,-417,-86,-400,-67,-384,-54,-378,-46,-363,-36,-360,-31,-353,-25,-316,0,-277,18,-261,38,-233,66,-210,84,-172,108,-131,127,-66,150,-1,165,34,169,61,171,76,175,90,183,100,193,106,203,111,220,113,235,114,249,114,276,118,291,112,322,109,346,108,365,111,386,119,404,132,420,148,431';
+const IBIS_ART = ['168,436,181,436,193,434,206,429,216,423,229,411,242,393,252,385,277,369,297,355,315,340,341,314,361,289,371,274,387,244,393,230,401,206,405,187,405,178,403,174,399,172,394,172,390,175,367,224,350,252,331,276,310,297,293,311,273,325,256,335,234,346,219,352,210,354,199,354,189,351,182,346,176,338,173,332,169,320,166,301,166,293,169,287,174,270,178,247,179,238,179,235,178,211,174,188,168,168,161,151,152,133,137,106,119,70,108,43,96,7,86,-17,71,-44,60,-60,51,-71,31,-91,22,-98,9,-106,-27,-123,-37,-130,-42,-135,-51,-148,-95,-229,-96,-241,-96,-244,-95,-257,-93,-271,-85,-310,-77,-343,-73,-356,-70,-362,-65,-368,-52,-377,14,-400,18,-404,18,-410,14,-413,4,-413,-53,-405,-92,-399,-99,-399,-123,-400,-127,-400,-166,-400,-169,-398,-171,-395,-171,-392,-169,-389,-165,-387,-138,-381,-121,-376,-117,-373,-114,-364,-115,-349,-121,-316,-142,-216,-144,-198,-145,-185,-146,-180,-151,-171,-159,-164,-171,-159,-191,-155,-214,-155,-241,-162,-288,-181,-317,-189,-329,-191,-354,-191,-366,-189,-381,-186,-394,-195,-398,-196,-406,-196,-411,-192,-413,-184,-411,-165,-420,-167,-423,-167,-431,-165,-434,-161,-434,-155,-431,-145,-417,-127,-415,-124,-425,-122,-430,-117,-431,-112,-428,-102,-417,-86,-400,-67,-393,-61,-382,-53,-381,-52,-383,-51,-378,-46,-372,-41,-362,-36,-361,-35,-362,-33,-361,-32,-353,-25,-317,-1,-291,12,-278,17,-261,38,-248,52,-233,66,-210,84,-173,107,-131,127,-94,141,-66,150,-27,160,-1,165,33,169,53,170,61,171,76,175,90,183,100,193,106,204,111,220,113,234,114,248,114,277,118,291,112,322,109,345,108,366,108,369,109,376,111,386,113,392,119,404,124,411,132,420,149,431,161,435',
+  '198,401,195,399,193,396,192,392,193,389,197,385,204,385,208,389,209,392,209,395,205,400,202,401',
+  '133,275,130,273,130,266,130,242,128,224,125,209,121,197,115,186,108,177,99,169,93,165,83,160,64,155,57,154,37,153,25,152,-14,146,-52,137,-99,122,-136,107,-168,91,-196,74,-215,60,-230,47,-241,36,-257,17,-272,-6,-272,-32,-274,-54,-280,-83,-290,-108,-291,-110,-292,-110,-293,-109,-294,-110,-298,-120,-311,-140,-334,-168,-341,-174,-341,-175,-332,-175,-307,-170,-287,-163,-253,-149,-228,-141,-207,-138,-187,-139,-171,-142,-159,-146,-146,-153,-137,-162,-132,-171,-128,-188,-127,-204,-125,-214,-122,-216,-116,-216,-106,-213,-74,-156,-66,-141,-55,-125,-48,-118,-37,-110,-24,-103,4,-90,15,-83,22,-77,38,-61,47,-50,65,-22,73,-6,81,13,93,49,102,72,120,109,134,134,148,162,154,178,160,201,162,214,162,243,159,261,156,274,154,275',
+  '36,3,40,3,44,0,46,-5,45,-8,32,-26,12,-46,-7,-61,-31,-76,-55,-88,-72,-95,-93,-102,-113,-107,-140,-112,-167,-115,-179,-116,-183,-116,-235,-116,-238,-116,-252,-115,-257,-113,-259,-110,-259,-105,-258,-102,-254,-100,-237,-100,-233,-100,-187,-100,-183,-100,-159,-98,-131,-94,-111,-90,-93,-85,-76,-79,-47,-66,-17,-48,1,-34,20,-15,32,0',
+  '-365,-169,-366,-172,-363,-173,-363,-171'];
+// ibis rings ('x,y,x,y,…' in px) -> [[x, y]] in mm for a bird W mm wide
+const ibisPts = (str, W) => { const v = str.split(',').map(Number), k = W / IBIS_PX, o = []; for (let i = 0; i < v.length; i += 2) o.push([v[i] * k, v[i + 1] * k]); return o; };
 const PAW_TOES = [[-0.33, 0.06], [-0.13, 0.27], [0.13, 0.27], [0.33, 0.06]];
 // spacer beads that can be turned 90° with the turn setting (a comma list of these kinds); the bow, round bow and emerald
 // have their own settings (bowRotate, gemRotate), and the puck, barrel and cube look the same either way
@@ -1223,6 +1233,18 @@ function decorParts(kind, p) {
       return [part(c(-0.11, 0.08, 0.27), c(0.11, 0.08, 0.27)), part(c(-0.22, -0.1, 0.16), c(0.22, -0.1, 0.16)),
         part(c(-0.25, -0.12, 0.1), c(0.25, -0.12, 0.1), c(-0.22, -0.27, 0.1), c(0.22, -0.27, 0.1)),
         ...[-1, 1].map(s => part(c(s * 0.42, 0.31, 0.05), c(s * 0.41, 0.2, 0.05), c(s * 0.22, 0.36, 0.04), c(s * 0.32, 0.22, 0.05)))];
+    case 'ibis': { // the drawing's outline grown by a margin, so the thin beak, neck and legs print solid; narrow gaps (between
+      // the beak and the neck, between the legs) fill in. Not convex: shapeParts marks it to be built in layers.
+      const g = 0.055 * W, cl = 0.03 * W;
+      const out = offset(offset(union(toClip(ibisPts(IBIS_SIL, W))), g + cl), -cl);
+      if (p.holeAxis === 'none') return [out];
+      // a band round the cord hole where the body is thinner than the hole and its walls; it ends inside the outline
+      const r = need * W, L = 2 * W, strip = toClip(axisY ? [[-0.05, -L], [0.05, -L], [0.05, L], [-0.05, L]] : [[-L, -0.05], [L, -0.05], [L, 0.05], [-L, 0.05]]);
+      const b = bounds(boolOp(C.ClipType.ctIntersection, out, strip)), [a0, a1] = axisY ? [b.y0, b.y1] : [b.x0, b.x1];
+      const m = (a0 + a1) / 2, h = Math.max(0, (a1 - a0) / 2 - r), at = t => axisY ? [0, t] : [t, 0];
+      const band = toClip(hull2d([...circPts(...at(m - h), r, 48), ...circPts(...at(m + h), r, 48)]));
+      return [union([...out, ...band])];
+    }
     default: return [circle(0, 0, W / 2, Math.max(96, Math.round(W * 3)))]; // basketball, soccer, baseball, softball, smiley
   }
 }
@@ -1301,6 +1323,11 @@ function decorDetailUpright(kind, p, bc) {
       line([-0.07, 0.088], [0.07, 0.088]), disc(-0.045, -0.015, 0.035), disc(0.045, -0.015, 0.035), disc(0, -0.045, 0.035), disc(0, -0.01, 0.04), // muzzle top, nose
       line([0, -0.088], [0, -0.15]), line([-0.175, -0.3], [-0.15, -0.23], [-0.09, -0.17], [0, -0.155], [0.09, -0.17], [0.15, -0.23], [0.175, -0.3])]; break; // frowning mouth
     case 'emerald': return null; // its facets are real slopes (see beadBody), not markings
+    case 'ibis': { // the drawing's black lines and fills as they are (never hollowed), widened to the thinnest line that prints
+      const art = union(IBIS_ART.map(r => toClip(ibisPts(r, W))[0]), C.PolyFillType.pftEvenOdd), sw = 14 * W / IBIS_PX; // its lines are about 14 px wide
+      const a = lw > sw ? offset(art, (lw - sw) / 2) : art;
+      return face ? boolOp(C.ClipType.ctIntersection, a, face) : a;
+    }
     case 'roundbow': d = [disc(0, 0.02, 0.09), ...[-1, 1].map(s => line([s * 0.16, 0.06], [s * 0.3, 0.16]))];
       if (p.bowRotate) d = d.map(rot90);
       break;
@@ -1354,7 +1381,7 @@ function shapeParts(p, kind = 'main') {
   if (kind === 'barrel') return { parts: [circle(0, 0, p.barrelD / 2, Math.max(64, Math.round(p.barrelD * 3)))], pole: false };
   if (kind === 'heartbead') return { parts: heartParts(p.diameter * p.heartPct / 100), pole: true };
   if (kind === 'bow') return { parts: bowParts(p.diameter * p.decorPct / 100, holeSpan(p), p.bowRotate), pole: false };
-  if (SHAPES[kind]) return { parts: decorParts(kind, p), pole: false };
+  if (SHAPES[kind]) return { parts: decorParts(kind, p), pole: false, layered: kind === 'ibis' };
   if (kind === 'cube') return { parts: [shapeOutline({ ...p, shape: 'cube', diameter: p.cubeD })], pole: false };
   if (kind === 'starbead') return { parts: starParts(p.diameter * p.starPct / 100), pole: false };
   if (p.shape === 'heart') return { parts: heartParts(p.diameter), pole: true };
@@ -1394,7 +1421,7 @@ function beadBody(p, kind = 'main') {
   const key = JSON.stringify([kind, p.diameter, p.thick, p.shape, p.cornerR, p.edgeStyle, p.bottomEdge, faceDown(p), p.edgeSize, p.holeAxis, p.holeShape, p.holeD, p.holeW, p.teardrop, p.puckD, p.barrelD, p.barrelL, p.cubeD, p.cubeT, p.heartPct, p.decorPct, p.starPct, p.extraPct, p.bowRotate, p.gemRotate, p.turn]);
   if (bodyCaches.has(key)) return bodyCaches.get(key);
   const T = beadT(p, kind), cube = isCube(p, kind), barrel = kind === 'barrel';
-  let { parts, pole } = shapeParts(p, kind);
+  let { parts, pole, layered } = shapeParts(p, kind);
   let outline = union(parts.flat());
   if (pole) {
     // centre on the point deepest inside the shape (where the letter and hole go)
@@ -1439,7 +1466,7 @@ function beadBody(p, kind = 'main') {
   const top = gw > 0 ? [[gw, 0], [gw * 0.45, ch * 0.45], [0, ch]] : edgeProfile(edgeStyle, e);
   const [lo, hi] = faceDown(p) ? [top, bedProf] : [bedProf, top];
   const prof = [...lo, ...hi.map(([inset, h]) => [inset, T - h])];
-  const hulls = parts.map(part => {
+  const hulls = layered ? [layeredSolid(outline, prof)] : parts.map(part => {
     const pts = [];
     for (const [inset, z] of prof) {
       const o = inset > 0.001 ? offset(part, -inset) : part;
@@ -1456,6 +1483,22 @@ function beadBody(p, kind = 'main') {
   const bc = { key, hull, body, hole, outline, inner, bounds: ob, T };
   bodyCaches.set(key, bc);
   return bc;
+}
+// a shape that is not convex (the ibis) cannot be built from hulls: it is stacked slabs, each inset by the edge profile
+// at whichever of its ends is further in. The steps are about one print layer high.
+function layeredSolid(outline, prof) {
+  const pr = [...prof].sort((a, b) => a[1] - b[1]), slabs = [];
+  for (let i = 0; i + 1 < pr.length; i++) {
+    const [a, z0] = pr[i], [b, z1] = pr[i + 1];
+    if (z1 - z0 < 1e-4) continue;
+    const inset = Math.max(a, b), o = inset > 0.001 ? offset(outline, -inset) : outline;
+    if (!o.length) continue;
+    const lo = slabs.length ? z0 - 0.01 : z0; // a little overlap, so the union has no touching faces
+    const cs = new M.CrossSection(toPolys(o), 'NonZero'), ex = cs.extrude(z1 - lo); cs.delete();
+    slabs.push(ex.translate([0, 0, lo])); ex.delete();
+  }
+  if (slabs.length === 1) return slabs[0];
+  const m = M.Manifold.union(slabs); for (const sl of slabs) sl.delete(); return m;
 }
 // barrel: the cord runs through its length, which is vertical on the plate, so the hole is a plain vertical bore.
 // Doubled cord: the two cords sit side by side across the cord direction once the barrel lies on the cord.
