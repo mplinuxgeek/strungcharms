@@ -1901,7 +1901,9 @@ function fitView(mode = 'persp', force = false) {
   camera.lookAt(c);
 }
 // screenshot: snap to the default view, then render the model cropped to its width. A single cord would give a thin
-// strip, so the picture is four times as tall as the model (up to 4:3), with the model centred.
+// strip, so the picture is four times as tall as the model (up to 4:3), with the model centred. A tall model (a cord
+// hanging down) is framed upright instead, at least 3 wide to 4 high. The longer side is 2400 px: sizing by width alone
+// made a hanging cord tens of thousands of pixels tall, more than the browser can draw.
 function screenshot() {
   const box = new THREE.Box3().setFromObject(modelGroup); if (box.isEmpty()) return status('Nothing to take a picture of yet: type a name in the box at the top first.', true);
   clearTimeout(isoTimer); isoAnim = null;
@@ -1921,8 +1923,8 @@ function screenshot() {
   });
   const aspect = view.clientWidth / Math.max(1, view.clientHeight);
   const cw = (x1 - x0) * 1.06, ch = (y1 - y0) / aspect; // both in units of half the view width
-  const hh = Math.min(ch * 4, Math.max(ch * 1.08, cw * 0.75));
-  const W = 2400, k = W / cw, H = Math.round(hh * k), fullW = 2 * k, fullH = fullW / aspect;
+  const hh = Math.min(ch * 4, Math.max(ch * 1.08, cw * 0.75)), ww = Math.max(cw, hh * 0.75);
+  const k = 2400 / Math.max(ww, hh), W = Math.round(ww * k), H = Math.round(hh * k), fullW = 2 * k, fullH = fullW / aspect;
   const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
   camera.setViewOffset(fullW, fullH, (cx + 1) / 2 * fullW - W / 2, (1 - cy) / 2 * fullH - H / 2, W, H);
   renderer.setPixelRatio(1); renderer.setSize(W, H, false);
