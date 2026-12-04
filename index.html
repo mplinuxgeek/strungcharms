@@ -31,6 +31,19 @@
   #top .namehint { line-height: var(--bh); }
   #nameWrap #name { min-height: var(--bh); }
   #top h1 { margin: 0; white-space: nowrap; }
+  /* the name in the top left, as letter beads on a cord; it links to a fresh start */
+  #home { display: block; text-decoration: none; border-radius: 6px; }
+  #home:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .beadlogo { --d: 18px; position: relative; display: flex; align-items: center; }
+  .beadlogo .w { display: flex; align-items: center; }
+  .beadlogo::before, .beadlogo .w::before { content: ""; position: absolute; left: -6px; right: -6px; top: 50%; height: 2px; margin-top: -1px; background: #c8463c; border-radius: 1px; }
+  .beadlogo i { position: relative; width: var(--d); height: var(--d); margin-right: 1px; border-radius: 50%; background: #efebe5; color: #1b1d24;
+    font: 900 calc(var(--d) * 0.6)/var(--d) system-ui, -apple-system, "Segoe UI", sans-serif; font-style: normal; text-align: center;
+    box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.18), 0 1px 2px rgba(0, 0, 0, 0.35); transition: transform 0.15s; }
+  .beadlogo i.sp { width: calc(var(--d) * 0.45); height: calc(var(--d) * 0.7); margin: 0 3px 0 2px; border-radius: 3px; background: #ec008c; }
+  #home:hover .beadlogo i { transform: translateY(-1px); }
+  #home:hover .beadlogo i:nth-child(odd) { transform: translateY(1px); }
+  .beadlogo .w::before { display: none; }
   #top #nameWrap { flex: 0 1 720px; min-width: 260px; position: relative; }
   #nameWrap #name { width: 100%; padding-right: 34px; }
   #nameClear { position: absolute; top: 5px; right: 5px; width: 24px; height: 24px; padding: 0; border-radius: 50%; font-size: 16px; line-height: 1; }
@@ -201,6 +214,11 @@
     #top .bar { flex-wrap: wrap; gap: 6px; --bh: 36px; }
     #topRight, #topRight .row1 { display: contents; }
     #top h1 { order: 1; flex: 1 1 auto; font-size: 15px; }
+    /* a phone has room for six beads across: one cord per word, one above the other */
+    .beadlogo { --d: 15px; flex-direction: column; align-items: flex-start; gap: 2px; margin-left: 6px; }
+    .beadlogo::before, .beadlogo i.sp { display: none; }
+    .beadlogo .w { position: relative; }
+    .beadlogo .w::before { display: block; }
     #top .undo { order: 2; }
     #expTop { order: 3; margin: 0; }
     #expTop .check { display: none; } /* also under Printer & export */
@@ -251,7 +269,7 @@ addEventListener('error', ev => {
 <div id="app">
   <header id="top">
     <div class="bar">
-      <h1>StrungCharms</h1>
+      <h1><a id="home" href="./?new" title="Start again: a blank page with the default settings (clears this name and its settings)" aria-label="StrungCharms: start again with the default settings"><span class="beadlogo" aria-hidden="true"><span class="w"><i>S</i><i>T</i><i>R</i><i>U</i><i>N</i><i>G</i></span><i class="sp"></i><span class="w"><i>C</i><i>H</i><i>A</i><i>R</i><i>M</i><i>S</i></span></span></a></h1>
       <div id="nameWrap"><textarea id="name" rows="1" maxlength="2000" spellcheck="false" aria-label="Name" title="One bead per letter. Enter starts the next cord. Spacer beads go in brackets, like [heart]." placeholder="Type a name… (Enter = next cord)">[heart-bead]C[puck]H[puck]E[puck]E[puck]R[bow]</textarea><button id="nameClear" class="ghost" type="button" title="Clear the name" aria-label="Clear the name">×</button></div>
       <div id="quickSets" role="group" aria-label="Quick sets"><button class="ghost small" data-set="common" title="Replaces the name with a stock of the most used letters (30 beads): A A A A E E E L L L L I I I O O O R R R S S N N T T M M C H">Common letters</button><button class="ghost small" data-set="az" title="Replaces the name with A to Z (two cords: A to M and N to Z)">A to Z</button><button class="ghost small" data-set="digits" title="Replaces the name with 0 to 9">0 to 9</button><button class="ghost small" data-set="symbols" title="Replaces the name with the symbols ! @ # $ ? &amp; * = -">Symbols</button><button class="ghost small" data-set="spacers" title="Replaces the name with one of every spacer bead: puck, barrel, heart, bow, cube, star and the other shapes">Spacer beads</button><button class="ghost small" data-set="all" title="Replaces the name with A to Z, 0 to 9, the symbols and one of every spacer bead">Every bead</button><button class="ghost small" data-set="emoji" title="Replaces the name with 60 smileys and people emoji picked at random from the Emoji tab (four cords of 15, about four build plates). Press again for a different 60.">Random emoji</button><button class="ghost small" data-set="emo:Smileys and Emotion" title="Replaces the name with 60 emoji picked at random from Smileys and Emotion on the Emoji tab (four cords of 15, about four build plates). Press again for a different 60.">🎲 Smileys</button><button class="ghost small" data-set="emo:People and Body" title="Replaces the name with 60 emoji picked at random from People and Body on the Emoji tab (four cords of 15, about four build plates). Press again for a different 60.">🎲 People</button><button class="ghost small" data-set="emo:Animals and Nature" title="Replaces the name with 60 emoji picked at random from Animals and Nature on the Emoji tab (four cords of 15, about four build plates). Press again for a different 60.">🎲 Animals</button><button class="ghost small" data-set="emo:Food and Drink" title="Replaces the name with 60 emoji picked at random from Food and Drink on the Emoji tab (four cords of 15, about four build plates). Press again for a different 60.">🎲 Food</button><button class="ghost small" data-set="emo:Travel and Places" title="Replaces the name with 60 emoji picked at random from Travel and Places on the Emoji tab (four cords of 15, about four build plates). Press again for a different 60.">🎲 Travel</button><button class="ghost small" data-set="emo:Activities" title="Replaces the name with 60 emoji picked at random from Activities on the Emoji tab (four cords of 15, about four build plates). Press again for a different 60.">🎲 Activities</button><button class="ghost small" data-set="emo:Objects" title="Replaces the name with 60 emoji picked at random from Objects on the Emoji tab (four cords of 15, about four build plates). Press again for a different 60.">🎲 Objects</button><button class="ghost small" data-set="emo:Symbols" title="Replaces the name with 60 emoji picked at random from Symbols on the Emoji tab (four cords of 15, about four build plates). Press again for a different 60.">🎲 Symbols</button></div>
       <div class="hint namehint">One bead per letter, one cord per line. Spacer beads in brackets, e.g. <code>MIA [heart]</code> or <code>[star] SAM</code>.</div>
@@ -3476,6 +3494,12 @@ $('turnGrid').addEventListener('change', e => {
 buildControls();
 for (const id of Object.keys(OTHER_DEFAULTS)) if ($(id) && !$(id + 'R')) $(id).addEventListener('input', () => onChange(id));
 // a shared link wins over the settings remembered in this browser
+// ?new (the name in the top left): start again with the default settings, forgetting the saved design
+if (new URLSearchParams(location.search).has('new')) {
+  try { localStorage.removeItem(LS); } catch {}
+  try { history.replaceState(null, '', location.pathname); } catch {}
+}
+$('home').href = location.pathname + '?new'; // the page's own path: a local server may need /index.html where the site uses /
 { const u = readUrl(); writeParams({ ...defaults(), ...(u || loadLocal() || {}) }); }
 snap();
 resize();
