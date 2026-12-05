@@ -45,7 +45,8 @@
   #home:hover .beadlogo i:nth-child(odd) { transform: translateY(1px); }
   .beadlogo .w::before { display: none; }
   #top #nameWrap { flex: 0 1 720px; min-width: 260px; position: relative; }
-  #nameWrap #name { width: 100%; padding-right: 34px; }
+  #nameWrap #name { width: 100%; padding-right: 112px; }
+  #textBeadBtn { position: absolute; top: 5px; right: 34px; height: 24px; padding: 0 8px; border-radius: 12px; font-size: 12px; line-height: 1; white-space: nowrap; }
   #nameClear { position: absolute; top: 5px; right: 5px; width: 24px; height: 24px; padding: 0; border-radius: 50%; font-size: 16px; line-height: 1; }
   /* quick sets: a grid of small buttons, 5 to a row (letters and beads first, then the random emoji by group) */
   #quickSets { display: grid; grid-template-columns: repeat(5, auto); gap: 3px; white-space: nowrap; }
@@ -68,6 +69,15 @@
   #projDlg { width: min(420px, 94vw); } #projDlg h2 { margin: 0 0 4px; font-size: 16px; }
   #projName { width: 100%; margin-top: 6px; } .projDate { display: flex; gap: 6px; align-items: center; margin-top: 8px; } #projFile { overflow-wrap: anywhere; }
   #projDlg .btns { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; }
+  #textDlg { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 10px; padding: 14px; width: min(440px, 94vw); }
+  #textDlg::backdrop { background: #000a; }
+  #textDlg h2 { margin: 0 0 4px; font-size: 16px; }
+  #textDlg .tbody { display: flex; gap: 14px; align-items: center; margin-top: 8px; }
+  #textIn { flex: 1; min-width: 0; font-size: 18px; resize: none; text-align: center; }
+  #textPrev { flex: 0 0 96px; height: 96px; border-radius: 50%; background: var(--line); display: flex; align-items: center; justify-content: center;
+    font-weight: 700; line-height: 1.15; text-align: center; white-space: pre; overflow: hidden; }
+  #textDlg .btns { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; }
+  .rowtext { display: flex; gap: 6px; min-width: 0; } .rowtext input { flex: 1; min-width: 0; }
   #wizDlg { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 10px; padding: 16px; width: min(760px, 94vw); }
   #wizBody { display: grid; grid-template-columns: 1fr 320px; gap: 16px; align-items: start; }
   #wizSide { max-width: 320px; } #wizCap { margin: 6px 0 0; font-size: 12px; }
@@ -116,6 +126,10 @@
   #tabs button:hover { color: var(--text); background: #ffffff0a; }
   #tabs button.on { color: var(--accent2); border-bottom-color: var(--accent2); background: var(--panel2); }
   #tabs .hide { margin-left: auto; padding: 7px 10px; }
+  #tabs .tabsep { width: 1px; margin: 8px 6px; background: var(--line); flex: none; }
+  .pane h3.sub { margin: 14px 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); break-after: avoid; }
+  .pane h3.sub.first { margin-top: 2px; }
+  .pane .grp { break-inside: avoid; }
   #app.collapsed #tabs .hide { visibility: hidden; }
   #panel { background: var(--panel2); border-bottom: 1px solid var(--line); max-height: 42vh; overflow-y: auto; }
   #app.collapsed #panel { display: none; }
@@ -270,9 +284,9 @@ addEventListener('error', ev => {
   <header id="top">
     <div class="bar">
       <h1><a id="home" href="./?new" title="Start again: a blank page with the default settings (clears this name and its settings)" aria-label="StrungCharms: start again with the default settings"><span class="beadlogo" aria-hidden="true"><span class="w"><i>S</i><i>T</i><i>R</i><i>U</i><i>N</i><i>G</i></span><i class="sp"></i><span class="w"><i>C</i><i>H</i><i>A</i><i>R</i><i>M</i><i>S</i></span></span></a></h1>
-      <div id="nameWrap"><textarea id="name" rows="1" maxlength="2000" spellcheck="false" aria-label="Name" title="One bead per letter. Enter starts the next cord. Spacer beads go in brackets, like [heart]." placeholder="Type a name… (Enter = next cord)">[heart-bead]C[puck]H[puck]E[puck]E[puck]R[bow]</textarea><button id="nameClear" class="ghost" type="button" title="Clear the name" aria-label="Clear the name">×</button></div>
+      <div id="nameWrap"><textarea id="name" rows="1" maxlength="2000" spellcheck="false" aria-label="Name" title="One bead per letter. Enter starts the next cord. Spacer beads go in brackets, like [heart]. Several characters on one bead go in angle brackets, like &lt;2027&gt;; \n inside starts a new row, like &lt;20\n27&gt;." placeholder="Type a name… (Enter = next cord)">[heart-bead]C[puck]H[puck]E[puck]E[puck]R[bow]</textarea><button id="textBeadBtn" class="ghost" type="button" title="Add one bead with several letters or numbers on it, like 2027, in one or more rows" aria-haspopup="dialog">+ Text bead</button><button id="nameClear" class="ghost" type="button" title="Clear the name" aria-label="Clear the name">×</button></div>
       <div id="quickSets" role="group" aria-label="Quick sets"><button class="ghost small" data-set="common" title="Replaces the name with a stock of the most used letters (30 beads): A A A A E E E L L L L I I I O O O R R R S S N N T T M M C H">Common letters</button><button class="ghost small" data-set="az" title="Replaces the name with A to Z (two cords: A to M and N to Z)">A to Z</button><button class="ghost small" data-set="digits" title="Replaces the name with 0 to 9">0 to 9</button><button class="ghost small" data-set="symbols" title="Replaces the name with the symbols ! @ # $ ? &amp; * = -">Symbols</button><button class="ghost small" data-set="spacers" title="Replaces the name with one of every spacer bead: puck, barrel, heart, bow, cube, star and the other shapes">Spacer beads</button><button class="ghost small" data-set="all" title="Replaces the name with A to Z, 0 to 9, the symbols and one of every spacer bead">Every bead</button><button class="ghost small" data-set="emoji" title="Replaces the name with 60 smileys and people emoji picked at random from the Emoji tab (four cords of 15, about four build plates). Press again for a different 60.">Random emoji</button><button class="ghost small" data-set="emo:Smileys and Emotion" title="Replaces the name with 60 emoji picked at random from Smileys and Emotion on the Emoji tab (four cords of 15, about four build plates). Press again for a different 60.">🎲 Smileys</button><button class="ghost small" data-set="emo:People and Body" title="Replaces the name with 60 emoji picked at random from People and Body on the Emoji tab (four cords of 15, about four build plates). Press again for a different 60.">🎲 People</button><button class="ghost small" data-set="emo:Animals and Nature" title="Replaces the name with 60 emoji picked at random from Animals and Nature on the Emoji tab (four cords of 15, about four build plates). Press again for a different 60.">🎲 Animals</button><button class="ghost small" data-set="emo:Food and Drink" title="Replaces the name with 60 emoji picked at random from Food and Drink on the Emoji tab (four cords of 15, about four build plates). Press again for a different 60.">🎲 Food</button><button class="ghost small" data-set="emo:Travel and Places" title="Replaces the name with 60 emoji picked at random from Travel and Places on the Emoji tab (four cords of 15, about four build plates). Press again for a different 60.">🎲 Travel</button><button class="ghost small" data-set="emo:Activities" title="Replaces the name with 60 emoji picked at random from Activities on the Emoji tab (four cords of 15, about four build plates). Press again for a different 60.">🎲 Activities</button><button class="ghost small" data-set="emo:Objects" title="Replaces the name with 60 emoji picked at random from Objects on the Emoji tab (four cords of 15, about four build plates). Press again for a different 60.">🎲 Objects</button><button class="ghost small" data-set="emo:Symbols" title="Replaces the name with 60 emoji picked at random from Symbols on the Emoji tab (four cords of 15, about four build plates). Press again for a different 60.">🎲 Symbols</button></div>
-      <div class="hint namehint">One bead per letter, one cord per line. Spacer beads in brackets, e.g. <code>MIA [heart]</code> or <code>[star] SAM</code>.</div>
+      <div class="hint namehint">One bead per letter, one cord per line. Spacer beads in brackets, e.g. <code>MIA [heart]</code> or <code>[star] SAM</code>. Several characters on one bead: <b>+ Text bead</b>, or type <code>&lt;2027&gt;</code>, in rows <code>&lt;20\n27&gt;</code>.</div>
       <div id="topRight"><div class="row1">
       <button id="wizBtn" class="ghost" title="Answer a few questions to set the bead size, spacer beads, cord, letter sides, thickness and direction" aria-haspopup="dialog">Setup wizard</button>
       <div class="undo">
@@ -290,11 +304,12 @@ addEventListener('error', ev => {
       </div><p class="terms">You may sell the beads you print. Do not upload the exported files (3MF or STL) to MakerWorld or any other model-sharing site that pays or rewards uploads, and do not share or sell the files for profit.</p></div>
     </div>
     <div id="firstHint" class="hint" role="note" hidden><span><b>Start here:</b> type a name in the box above. Each letter becomes a bead; the words in brackets, like <code>[puck]</code>, are spacer beads you can delete. Then go through the tabs from left to right and finish with <b>Export 3MF</b>.</span><button class="ghost small" id="firstHintWiz">Setup wizard</button><button class="ghost small" id="firstHintOk">Got it</button></div>
-    <nav id="tabs" aria-label="Settings"><div role="tablist" aria-label="Settings sections"><button data-tab="extras" role="tab">Spacer beads</button><button data-tab="emoji" role="tab">Emoji</button><button data-tab="bead" role="tab">Bead</button><button data-tab="hole" role="tab">Cord hole</button><button data-tab="letter" role="tab">Letter</button><button data-tab="colours" role="tab">Colours</button><button data-tab="export" role="tab">Printer &amp; export</button><button data-tab="settings" role="tab">Settings</button></div><button id="tabHide" class="hide" title="Hide settings (click a tab to reopen)" aria-label="Hide settings">▴</button></nav>
+    <nav id="tabs" aria-label="Settings"><div role="tablist" aria-label="Settings sections"><button data-tab="extras" role="tab" title="Add spacer beads to the name">Spacer beads</button><button data-tab="emoji" role="tab" title="Add emoji beads to the name">Emoji</button><span class="tabsep" aria-hidden="true"></span><button data-tab="bead" role="tab" title="Shape, size and thickness of the beads, and the cord they go on">Bead &amp; cord</button><button data-tab="letter" role="tab" title="Font and letter style">Letter</button><button data-tab="colours" role="tab" title="Colours and filament slots">Colours</button><span class="tabsep" aria-hidden="true"></span><button data-tab="export" role="tab" title="Printer, export, and saving your design">Printer &amp; export</button></div><button id="tabHide" class="hide" title="Hide settings (click a tab to reopen)" aria-label="Hide settings">▴</button></nav>
   </header>
   <div id="panel">
     <section class="pane" data-tab="bead" role="tabpanel" hidden>
       <div class="sec">
+        <h3 class="sub first">Bead</h3>
         <div class="row wide"><label for="shape">Shape</label>
           <select id="shape">
             <option value="circle">Round</option><option value="square">Rounded square</option><option value="cube">Cube (rounded)</option>
@@ -312,10 +327,8 @@ addEventListener('error', ev => {
             <select id="bottomEdge"><option value="printable">Soft bevel (prints cleanly)</option><option value="same">Same as Edge style</option></select></div>
           <div id="edgeCtl"></div>
         </details>
-      </div>
-    </section>
-    <section class="pane" data-tab="hole" role="tabpanel" hidden>
-      <div class="sec">
+        <div class="grp">
+        <h3 class="sub">Cord hole</h3>
         <div class="hint">Pick your cord and the hole is sized to fit, with a little room. Cord not listed? Set Hole diameter about 1 mm wider than the cord.</div>
         <div class="row wide"><label for="cord">Cord / string</label>
           <select id="cord">
@@ -341,12 +354,11 @@ addEventListener('error', ev => {
             <select id="holeShape"><option value="round">Round</option><option value="slot">Slot: two cords side by side</option></select></div>
           <div class="row wide"><span></span><label class="check" title="A teardrop hole: the top of the hole comes to a point, so the printer never has to print across thin air. Leave it on unless you print with supports."><input type="checkbox" id="teardrop" checked> Pointed top on the hole, so it prints without supports</label></div>
         </details>
+        </div>
       </div>
     </section>
     <section class="pane" data-tab="letter" role="tabpanel" hidden>
       <div class="sec">
-        <div class="row wide"><label for="font">Font</label><select id="font"></select></div>
-        <div class="row wide"><label for="fontFile" title="Use a font file from your computer (.ttf, .otf or .woff). It is not kept between visits.">Your own font</label><input id="fontFile" type="file" accept=".ttf,.otf,.woff"></div>
         <div class="row wide"><label for="letterMode">Style</label>
           <select id="letterMode">
             <option value="inlay">Inlay: flush with the face, second colour</option>
@@ -354,6 +366,12 @@ addEventListener('error', ev => {
             <option value="engrave">Engraved: cut into the face, one colour</option>
           </select></div>
         <div class="hint">Inlay and Raised print the letter in a second filament, so they suit a multi-colour printer (AMS or similar). One filament only? Choose Engraved.</div>
+        <div class="row wide" id="letterEdgeRow"><label for="letterEdge" title="Straight: the letter's sides go straight up and down. Angled: they slope, so a raised letter is wider at its foot and an engraved one narrows to its floor, like a carved sign.">Letter sides</label>
+          <select id="letterEdge"><option value="straight">Straight up and down</option><option value="angled">Angled (sloped)</option></select></div>
+        <div class="row wide" id="moatRow"><span></span><label class="check" title="Cuts a channel around the letter, below the face, with its floor in its own colour (set under Colours). For example a white bead, a black outline and a pink letter."><input type="checkbox" id="moat"> Outline: a sunken outline around the letter, in its own colour</label></div>
+        <div id="moatCtl"></div>
+        <div class="row wide"><label for="font">Font</label><select id="font"></select></div>
+        <div class="row wide"><label for="fontFile" title="Use a font file from your computer (.ttf, .otf or .woff). It is not kept between visits.">Your own font</label><input id="fontFile" type="file" accept=".ttf,.otf,.woff"></div>
         <div id="letterCtl"></div>
         <div class="row wide"><span></span><label class="check"><input type="checkbox" id="upper" checked> UPPERCASE letters</label></div>
         <div class="row wide"><span></span><label class="check" title="Puts the letter on the bottom face as well, so the bead reads from both sides. Inlay and Engraved only; raised letters stay on the top."><input type="checkbox" id="backLetter"> Double-sided: letter on the top and bottom (inlay / engraved)</label></div>
@@ -377,6 +395,7 @@ addEventListener('error', ev => {
         <div class="btns">
           <button class="ghost small" data-ins="[puck]">Puck</button>
           <button class="ghost small" data-ins="[barrel]">Barrel</button>
+          <button class="ghost small" data-ins="[donut]">Donut</button>
           <button class="ghost small" data-ins="[heart-bead]">Heart</button>
           <button class="ghost small" data-ins="[bow]">Bow</button>
           <button class="ghost small" data-ins="[cube]">Cube</button>
@@ -395,7 +414,7 @@ addEventListener('error', ev => {
           <button class="ghost small" data-ins="[smiley-bead]">Smiley</button> <button class="ghost small" data-ins="[duck-bead]">Duck</button> <button class="ghost small" data-ins="[roundbow-bead]">Round bow</button>
           <button class="ghost small" data-ins="[bear-bead]">Bear</button> <button class="ghost small" data-ins="[cat-bead]">Cat</button> <button class="ghost small" data-ins="[bunny-bead]">Bunny</button> <button class="ghost small" data-ins="[ladybug-bead]">Ladybug</button> <button class="ghost small" data-ins="[cupcake-bead]">Cupcake</button> <button class="ghost small" data-ins="[fire-bead]">Fire</button> <button class="ghost small" data-ins="[bulldog-bead]">Bulldog</button> <button class="ghost small" data-ins="[ibis-bead]">Ibis</button> <button class="ghost small" data-ins="[plover-bead]">Plover</button>
         </div>
-        <div class="hint" title="You can also type them: [puck], [barrel], [heart-bead] (or ♥), [bow], [cube], [star-bead] (or ★), [flower-bead], [soccer-bead] and so on.">Click a bead to add it where the cursor is in the name box, or drag it onto the cord in the preview. It shows up in the name as a word in brackets, like <code>[puck]</code>. A barrel prints standing up, with the cord through its length.</div>
+        <div class="hint" title="You can also type them: [puck], [barrel], [heart-bead] (or ♥), [bow], [cube], [star-bead] (or ★), [flower-bead], [soccer-bead] and so on.">Click a bead to add it where the cursor is in the name box, or drag it onto the cord in the preview. It shows up in the name as a word in brackets, like <code>[puck]</code>. A barrel or donut prints standing up, with the cord through its length.</div>
         <div class="row wide"><label for="newSpacerCol" title="Spacer beads you add from here get this colour. The Colours tab sets the colour of spacer beads without their own.">Colour for new beads</label><span class="bpCols">
           <input type="color" id="newSpacerCol" value="#d64545"><button class="ghost small" id="spacerColAll" title="Give every spacer bead on the cords this colour">Apply to all spacer beads</button></span></div>
         <div class="row wide"><span></span><label class="check"><input type="checkbox" id="spacerPuck"> Puck spacer between every bead</label></div>
@@ -414,6 +433,7 @@ addEventListener('error', ev => {
       <div class="sec">
         <div><div class="row"><label for="beadColor">Bead</label><input type="color" id="beadColor" value="#f4f1ea"><input type="number" id="beadExt" min="1" max="16" value="1" title="Filament slot this colour prints from (AMS slot / extruder number)" aria-label="Bead filament slot"></div></div>
         <div><div class="row"><label for="letterColor">Letter</label><input type="color" id="letterColor" value="#1c1c1f"><input type="number" id="letterExt" min="1" max="16" value="2" title="Filament slot this colour prints from (AMS slot / extruder number)" aria-label="Letter filament slot"></div></div>
+        <div id="moatColorRow"><div class="row"><label for="moatColor">Outline</label><input type="color" id="moatColor" value="#1c1c1f"><input type="number" id="moatExt" min="1" max="16" value="4" title="Filament slot this colour prints from (AMS slot / extruder number)" aria-label="Outline filament slot"></div></div>
         <div><div class="row"><label for="accentColor">Spacer beads</label><input type="color" id="accentColor" value="#d64545"><input type="number" id="accentExt" min="1" max="16" value="3" title="Filament slot this colour prints from (AMS slot / extruder number)" aria-label="Spacer beads filament slot"></div></div>
         <div class="hint">Click a colour to choose from common filament colours. The number beside each colour is its filament slot: load that colour in that slot of your printer (AMS slot 1, 2, 3…). Click a bead in the preview to give that one bead its own colours; a new colour takes the next free slot.</div>
         <div class="hint">One filament only? Choose Engraved under Letter and set every slot to 1. Beads of another colour then go on their own plate, so you can change filament between plates.</div>
@@ -447,6 +467,7 @@ addEventListener('error', ev => {
           <div class="row wide"><label for="colorMode" title="Pre-painted: each bead is one solid with the letter already painted in the letter filament, ready to slice. Separate parts: bead and letter are two parts of one object, each with its own filament.">Colours in the file</label>
             <select id="colorMode"><option value="paint">Pre-painted: one piece per bead</option><option value="parts">Separate part per colour</option></select></div>
           <div class="row wide"><span></span><label class="check" title="Spacer beads in another colour get a plate of their own, so each plate needs fewer filament changes"><input type="checkbox" id="splitPlates" checked> Spacer beads on their own plate when their colour differs from the letter beads</label></div>
+          <div id="qualCtl"></div>
           <div class="row wide bblRow"><span></span><label class="check" title="The prime tower is a small block a multi-colour printer prints beside the beads to clean the nozzle after each colour change"><input type="checkbox" id="primeTower" checked> Leave room for the prime tower on multi-colour plates</label></div>
         </details>
         <div style="break-inside: avoid"><!-- keeps the face-down option under the buttons, in the same column -->
@@ -458,11 +479,8 @@ addEventListener('error', ev => {
         </div>
         <ol class="hint"><li>Pick your printer and slicer above, then press Export 3MF.</li><li>Open the downloaded file in your slicer.</li><li>Load the filament colours in the slots shown under Colours, then slice and print.</li></ol>
         <div class="hint">The file always holds the build plate, whichever preview is showing: beads in name order, left to right, top to bottom.</div>
-      </div>
-    </section>
-    <section class="pane" data-tab="settings" role="tabpanel" hidden>
-      <div class="sec">
-        <div id="qualCtl"></div>
+        <div class="grp">
+        <h3 class="sub">Your design</h3>
         <div class="btns">
           <button class="ghost" id="saveCfg">Save settings file</button>
           <button class="ghost" id="loadCfgBtn">Load settings file</button>
@@ -470,6 +488,7 @@ addEventListener('error', ev => {
           <input type="file" id="loadCfg" accept=".json" hidden>
         </div>
         <div class="hint">Your design is remembered in this browser, so it is still here after a reload. Save a settings file to keep several designs, or to move one to another computer.</div>
+        </div>
       </div>
     </section>
   </div>
@@ -487,7 +506,7 @@ addEventListener('error', ev => {
     </div>
     <div id="beadPanel" role="group" aria-labelledby="bpTitle" hidden>
       <div class="head"><b id="bpTitle">Bead</b><button class="ghost small" id="bpClose" title="Close (Esc)" aria-label="Close bead editor">×</button></div>
-      <div class="row wide"><label for="bpText" title="A letter, or an spacer bead in brackets like [puck]">Letter or [bead]</label><input id="bpText" type="text" maxlength="40"></div>
+      <div class="row wide"><label for="bpText" title="A letter, a spacer bead in brackets like [puck], or several characters in angle brackets like &lt;2027&gt; (\n starts a new row: &lt;20\n27&gt;)">Letter or [bead]</label><span class="rowtext"><input id="bpText" type="text" maxlength="40"><button class="ghost small" id="bpTextBtn" type="button" title="Put several letters or numbers on this bead, in one or more rows" aria-haspopup="dialog">Text…</button></span></div>
       <div class="row wide"><label for="bpBody">Colour</label><span class="bpCols">
         <input type="color" id="bpBody" title="Bead colour (this bead only)"><input type="color" id="bpLetter" title="Letter / marking colour (this bead only)" aria-label="Letter / marking colour (this bead only)">
         <button class="ghost small" id="bpColReset" title="Back to the colours from the Colours tab">Reset</button></span></div>
@@ -505,6 +524,7 @@ addEventListener('error', ev => {
       <div class="btns">
         <button class="ghost small" data-bp="[puck]">Puck</button>
         <button class="ghost small" data-bp="[barrel]">Barrel</button>
+        <button class="ghost small" data-bp="[donut]">Donut</button>
         <button class="ghost small" data-bp="[heart-bead]">Heart</button>
         <button class="ghost small" data-bp="[bow]">Bow</button>
         <button class="ghost small" data-bp="[cube]">Cube</button>
@@ -556,6 +576,21 @@ addEventListener('error', ev => {
     </div>
   </form>
 </dialog>
+<dialog id="textDlg" aria-labelledby="textTitle">
+  <form id="textForm" method="dialog">
+    <h2 id="textTitle">Text bead</h2>
+    <p class="hint">Type the letters or numbers for one bead. Press Enter to start a new row (up to 3 rows). The text shrinks to fit the bead.</p>
+    <div class="tbody">
+      <textarea id="textIn" rows="3" maxlength="40" spellcheck="false" aria-label="Text on the bead" placeholder="2027"></textarea>
+      <div id="textPrev" aria-hidden="true"></div>
+    </div>
+    <p class="hint" id="textNote"></p>
+    <div class="btns">
+      <button type="button" class="ghost" id="textCancel">Cancel</button>
+      <button type="submit" id="textOk">Add bead</button>
+    </div>
+  </form>
+</dialog>
 <dialog id="shotDlg" aria-label="Screenshot">
   <img id="shotImg" alt="Screenshot of the preview">
   <div class="btns">
@@ -583,7 +618,7 @@ addEventListener('error', ev => {
   <h3>How it works</h3>
   <ol>
     <li>Type a name in the box at the top. Each letter becomes a bead.</li>
-    <li>Go through the tabs: bead shape and size, the cord you will use, letter font, spacer beads, colours.</li>
+    <li>Add spacer beads and emoji from their tabs, then go through Bead &amp; cord, Letter and Colours.</li>
     <li>Under Printer &amp; export, pick your printer and slicer, then press Export 3MF.</li>
     <li>Open the downloaded file in your slicer, load the filament colours, slice and print.</li>
     <li>Thread the beads on the cord and knot both ends.</li>
@@ -592,6 +627,7 @@ addEventListener('error', ev => {
   <dl>
     <dt><kbd>Enter</kbd></dt><dd>Start the next cord</dd>
     <dt><kbd>[heart]</kbd></dt><dd>Extra and icon beads go in brackets</dd>
+    <dt><kbd>&lt;20\n27&gt;</kbd></dt><dd>Several characters on one bead; <kbd>\n</kbd> starts a new row. Or press <b>+ Text bead</b> beside the name box (or <b>Text…</b> in the bead editor) and type them, with Enter for a new row</dd>
   </dl>
   <h3>Anywhere</h3>
   <dl>
@@ -846,6 +882,8 @@ const NUM = [
   ['puckD', 'Puck size (mm)', 10, 80, 1, 25, 'extraCtl'],
   ['barrelD', 'Barrel diameter (mm)', 8, 60, 0.5, 22, 'extraCtl'],
   ['barrelL', 'Barrel length (mm)', 8, 100, 0.5, 21.5, 'extraCtl'],
+  ['donutD', 'Donut diameter (mm)', 8, 60, 0.5, 26, 'extraCtl'],
+  ['donutL', 'Donut length (mm)', 3, 40, 0.5, 10, 'extraCtl'],
   ['cubeD', 'Cube size (mm)', 10, 80, 0.5, 30, 'extraCtl'],
   ['cubeT', 'Cube thickness (mm)', 6, 80, 0.5, 14, 'extraCtl'],
   ['heartPct', 'Heart bead size (% of bead)', 25, 150, 0.5, 53, 'extraCtl'],
@@ -858,13 +896,16 @@ const NUM = [
   ['raise', 'Raised height (mm)', 0.4, 5, 0.1, 1.2, 'letterCtl'],
   ['textBold', 'Bolder / thinner letter (mm)', -0.5, 2, 0.05, 0, 'letterCtl'],
   ['letterY', 'Move letter up/down (mm)', -15, 15, 0.1, 0, 'letterCtl'],
+  ['edgeAngle', 'Side slope (° from upright)', 10, 60, 1, 45, 'letterCtl'],
+  ['moatW', 'Outline width (mm)', 0.4, 4, 0.1, 1.2, 'moatCtl'],
+  ['moatDepth', 'Outline depth (mm)', 0.2, 3, 0.1, 0.6, 'moatCtl'],
   ['clones', 'Number of sets', 1, 50, 1, 1, 'plateCtl'],
   ['plateMargin', 'Gap to plate edge (mm)', 0, 30, 0.5, 5, 'plateCtl'],
   ['batchGap', 'Gap between beads (mm)', 1, 20, 0.5, 4, 'plateCtl'],
   ['curveSeg', 'Letter smoothness', 2, 24, 1, 8, 'qualCtl'],
 ];
 // rarely needed sliders sit in the Advanced group of their tab instead of their container
-const ADV = { edgeSize: 'advBead', holeW: 'advHole', fitPct: 'advLetter', depth: 'advLetter', raise: 'advLetter', textBold: 'advLetter', letterY: 'advLetter', plateMargin: 'advExport', batchGap: 'advExport' };
+const ADV = { edgeAngle: 'advLetter', edgeSize: 'advBead', holeW: 'advHole', fitPct: 'advLetter', depth: 'advLetter', raise: 'advLetter', textBold: 'advLetter', letterY: 'advLetter', plateMargin: 'advExport', batchGap: 'advExport' };
 // what a slider is for, as a tooltip on its row (the technical term stays here)
 const TIPS = {
   diameter: 'Width of each letter bead', thick: 'How thick each bead is, front to back. Thicker beads are sturdier around the cord hole.',
@@ -873,6 +914,8 @@ const TIPS = {
   letterPct: 'Height of a capital letter, as a share of the bead size', fitPct: 'Wide letters like W and M are shrunk to fit inside this share of the bead',
   depth: 'How deep the letter goes into the face (inlay / engrave depth)', raise: 'How far a raised letter stands up from the face',
   textBold: 'Makes thin fonts bolder so they print well; below 0 makes letters thinner', letterY: 'Nudges the letter up or down on the bead',
+  edgeAngle: 'How far angled letter sides lean from upright. 45° prints cleanly; lower is closer to straight.',
+  moatW: 'Width of the outline around the letter', moatDepth: 'How far the outline sits below the face',
   clones: 'One set is every bead in the name, once. Print several sets to make the same name more than once.',
   plateMargin: 'Space kept free along the edges of the build plate', batchGap: 'Space between neighbouring beads on the build plate',
   curveSeg: 'Curve segments: how many straight pieces each curve of a letter is made of. Higher is smoother but slower.',
@@ -880,8 +923,8 @@ const TIPS = {
 const clampNum = (el, def) => { const v = parseFloat(el.value); return isFinite(v) ? Math.min(el.max === '' ? Infinity : +el.max, Math.max(el.min === '' ? -Infinity : +el.min, v)) : def; };
 const OTHER_DEFAULTS = {
   name: '[heart-bead]C[puck]H[puck]E[puck]E[puck]R[bow]', sizePreset: '50', shape: 'circle', edgeStyle: 'printable', bottomEdge: 'printable', cord: 'paracord2', holeAxis: 'x', holeShape: 'slot', teardrop: true, spacerPuck: false, bowRotate: true, gemRotate: false, turn: '', decorArt: 'outline', splitPlates: true, faceDown: false,
-  font: 'Archivo Black', letterMode: 'inlay', upper: true, backLetter: false, blankSpace: false,
-  beadColor: '#f4f1ea', letterColor: '#1c1c1f', beadExt: 1, letterExt: 2, accentColor: '#d64545', accentExt: 3,
+  font: 'Archivo Black', letterMode: 'inlay', letterEdge: 'straight', moat: false, upper: true, backLetter: false, blankSpace: false,
+  beadColor: '#f4f1ea', letterColor: '#1c1c1f', beadExt: 1, letterExt: 2, accentColor: '#d64545', accentExt: 3, moatColor: '#1c1c1f', moatExt: 4,
   fmt: 'bambu', bblPrinter: 'auto', bedType: 'Textured PEI Plate', primeTower: true, colorMode: 'paint', plate: 'a1', plateW: 200, plateD: 200, batchCols: 6,
 };
 // recommended hole for each cord: cord + clearance (d = diameter or slot height, w = slot width)
@@ -951,7 +994,7 @@ function writeParams(p) {
   }
   lostFont = p.font === '__custom' && !customFont; // an uploaded font file is not stored: say so instead of silently swapping the font
   if (![...$('font').options].some(o => o.value === $('font').value)) $('font').value = OTHER_DEFAULTS.font;
-  for (const k of ['sizePreset', 'cord', 'shape', 'edgeStyle', 'bottomEdge', 'holeAxis', 'holeShape', 'letterMode', 'decorArt', 'fmt', 'bblPrinter', 'bedType', 'colorMode', 'plate']) if ($(k).selectedIndex < 0) $(k).value = OTHER_DEFAULTS[k]; // unknown value in a link or file
+  for (const k of ['sizePreset', 'cord', 'shape', 'edgeStyle', 'bottomEdge', 'holeAxis', 'holeShape', 'letterMode', 'letterEdge', 'decorArt', 'fmt', 'bblPrinter', 'bedType', 'colorMode', 'plate']) if ($(k).selectedIndex < 0) $(k).value = OTHER_DEFAULTS[k]; // unknown value in a link or file
   // Quick size always matches the bead size (a link or file from when 55 mm was a quick size shows Custom)
   const dv = String(parseFloat($('diameter').value));
   $('sizePreset').value = [...$('sizePreset').options].some(o => o.value === dv) ? dv : 'custom';
@@ -968,6 +1011,11 @@ function syncUi() {
   $('edgeSizeRow').style.display = cube || (p.edgeStyle === 'none' && p.bottomEdge !== 'printable') ? 'none' : '';
   $('raiseRow').style.display = p.letterMode === 'raised' ? '' : 'none';
   $('depthRow').style.display = p.letterMode === 'raised' ? 'none' : '';
+  const angled = p.letterEdge === 'angled' && p.letterMode !== 'inlay', moat = hasMoat(p);
+  $('letterEdgeRow').style.display = p.letterMode === 'inlay' ? 'none' : '';
+  $('edgeAngleRow').style.display = angled ? '' : 'none';
+  $('moatRow').style.display = p.letterMode === 'engrave' ? 'none' : '';
+  $('moatWRow').style.display = $('moatDepthRow').style.display = $('moatColorRow').style.display = moat ? '' : 'none';
   $('customPlate').style.display = p.plate === 'custom' ? '' : 'none';
   $('holeWRow').style.display = p.holeShape === 'slot' ? '' : 'none';
   document.querySelectorAll('.bblRow').forEach(el => el.style.display = p.fmt === 'bambu' ? '' : 'none');
@@ -1118,11 +1166,16 @@ async function initManifold() {
 }
 // face down: the letter face prints on the bed (smooth face). Raised letters cannot sit on the bed.
 const faceDown = p => !!p.faceDown && p.letterMode !== 'raised';
+// moat: a channel around the letter, cut below the face; its floor is a layer this thick in the moat colour
+const MOAT_FLOOR = 0.6;
+const hasMoat = p => !!p.moat && p.letterMode !== 'engrave';
+// how far the letter work reaches below one face
+const faceDepth = p => Math.max(p.letterMode === 'raised' ? 0 : p.depth, hasMoat(p) ? p.moatDepth + MOAT_FLOOR : 0);
 const WALL = 1.6; // min plastic around the hole (mm)
 function minThick(p) {
-  if (p.holeAxis === 'none') return p.letterMode === 'raised' ? 2 : p.depth * (p.backLetter ? 2 : 1) + 1.5;
+  if (p.holeAxis === 'none') return p.letterMode === 'raised' && !hasMoat(p) ? 2 : faceDepth(p) * (p.backLetter ? 2 : 1) + 1.5;
   const holeTop = p.teardrop ? p.holeD / 2 * 1.2 : p.holeD / 2; // teardrop tip is clipped, adds a little
-  const face = p.letterMode === 'raised' ? 0 : p.depth;
+  const face = faceDepth(p);
   return 2 * (holeTop + WALL + face);
 }
 const toPolys = paths => paths.map(pp => pp.map(q => [q.X / S, q.Y / S]));
@@ -1167,6 +1220,8 @@ const SHAPES = { flower: 'Flower', cloud: 'Cloud', butterfly: 'Butterfly', gem: 
   smiley: 'Smiley', duck: 'Duck', roundbow: 'Round bow', emerald: 'Emerald',
   bear: 'Bear', cat: 'Cat', bunny: 'Bunny', ladybug: 'Ladybug', cupcake: 'Cupcake', fire: 'Fire', bulldog: 'Bulldog', ibis: 'Ibis', plover: 'Plover' };
 const holeSpan = p => p.holeAxis === 'none' ? 0 : p.holeShape === 'slot' ? Math.max(p.holeW, p.holeD) : p.holeD;
+// the donut's round hole: as wide as the cord hole's widest way, so a doubled cord (the slot) fits through it side by side
+const donutID = p => Math.max(holeSpan(p), p.holeD);
 const shapeW = (p, kind) => p.diameter * (kind === 'roundbow' ? p.decorPct : p.extraPct * (kind === 'softball' ? 4 / 3 : TRACED[kind]?.k || 1)) / 100; // the round bow sizes with the bow; a softball is 4/3 of a baseball (12 in round against 9 in)
 const rot90 = paths => paths.map(path => path.map(({ X, Y }) => ({ X: -Y, Y: X }))); // clipper paths turned 90°
 // a bead's own turn and mirror (from the bead editor): mirrored left to right first, then turned rot° anticlockwise.
@@ -1181,7 +1236,7 @@ function xfPaths(paths, rot, mirror, inv = false) {
   });
 }
 // spacer beads whose whole shape turns and mirrors; on a letter bead only the letter does. Round and faceted ones do not.
-const XF_KINDS = kind => kind !== 'main' && !['puck', 'barrel', 'emerald'].includes(kind);
+const XF_KINDS = kind => kind !== 'main' && !['puck', 'barrel', 'donut', 'emerald'].includes(kind);
 const beadXf = (p, kind) => XF_KINDS(kind) && (p.beadRot || p.beadMirror);
 const GEM = [[-0.3, 0.36], [0.3, 0.36], [0.5, 0.13], [0, -0.42], [-0.5, 0.13]];
 // emerald cut: a rectangle with cut corners, hw × hh half-size, corners cut by c (fractions of W); long side along the cord
@@ -1443,6 +1498,8 @@ function shapeParts(p, kind = 'main') {
   if (kind === 'puck') return { parts: [circle(0, 0, p.puckD / 2, Math.max(64, Math.round(p.puckD * 3)))], pole: false };
   // barrel: built the way it prints, standing on end, so its outline is a circle and its "thickness" is its length
   if (kind === 'barrel') return { parts: [circle(0, 0, p.barrelD / 2, Math.max(64, Math.round(p.barrelD * 3)))], pole: false };
+  // donut: a short barrel, built and printed the same way, with a round cross-section and a round hole
+  if (kind === 'donut') return { parts: [circle(0, 0, p.donutD / 2, Math.max(64, Math.round(p.donutD * 3)))], pole: false };
   if (kind === 'heartbead') return { parts: heartParts(p.diameter * p.heartPct / 100), pole: true };
   if (kind === 'bow') return { parts: bowParts(p.diameter * p.decorPct / 100, holeSpan(p), p.bowRotate), pole: false };
   if (SHAPES[kind]) return { parts: decorParts(kind, p), pole: false, layered: !!TRACED[kind] };
@@ -1454,7 +1511,7 @@ function shapeParts(p, kind = 'main') {
 // cube beads (letter beads with the cube shape, or a plain [cube]) are as tall as they are wide; pucks, hearts and bows keep the thickness setting.
 // A plain [cube] has its own size and thickness (Cube size, Cube thickness), so it does not dwarf the other extra beads.
 const isCube = (p, kind) => kind === 'cube' || (kind === 'main' && p.shape === 'cube');
-const beadT = (p, kind = 'main') => kind === 'barrel' ? p.barrelL : kind === 'cube' ? p.cubeT : isCube(p, kind) ? p.diameter : p.thick;
+const beadT = (p, kind = 'main') => kind === 'barrel' ? p.barrelL : kind === 'donut' ? p.donutL : kind === 'cube' ? p.cubeT : isCube(p, kind) ? p.diameter : p.thick;
 function shapeOutline(p) {
   const R = p.diameter / 2;
   const poly = (n, a0) => {
@@ -1482,7 +1539,7 @@ function freeBodies() {
   bodyCaches.clear();
 }
 function beadBody(p, kind = 'main') {
-  const key = JSON.stringify([kind, p.diameter, p.thick, p.shape, p.cornerR, p.edgeStyle, p.bottomEdge, faceDown(p), p.edgeSize, p.holeAxis, p.holeShape, p.holeD, p.holeW, p.teardrop, p.puckD, p.barrelD, p.barrelL, p.cubeD, p.cubeT, p.heartPct, p.decorPct, p.starPct, p.extraPct, p.bowRotate, p.gemRotate, p.turn, p.beadRot || 0, !!p.beadMirror]);
+  const key = JSON.stringify([kind, p.diameter, p.thick, p.shape, p.cornerR, p.edgeStyle, p.bottomEdge, faceDown(p), p.edgeSize, p.holeAxis, p.holeShape, p.holeD, p.holeW, p.teardrop, p.puckD, p.barrelD, p.barrelL, p.donutD, p.donutL, p.cubeD, p.cubeT, p.heartPct, p.decorPct, p.starPct, p.extraPct, p.bowRotate, p.gemRotate, p.turn, p.beadRot || 0, !!p.beadMirror]);
   if (bodyCaches.has(key)) return bodyCaches.get(key);
   const T = beadT(p, kind), cube = isCube(p, kind), barrel = kind === 'barrel';
   let { parts, pole, layered } = shapeParts(p, kind);
@@ -1520,6 +1577,36 @@ function beadBody(p, kind = 'main') {
     for (let i = 0; i <= 8; i++) { const th = i / 8 * Math.PI / 2; out.push([r - r * Math.sin(th), r - r * Math.cos(th)]); }
     return out;
   };
+  if (kind === 'donut') {
+    // a ring turned about its axis, with an elliptical cross-section that fills the wall and the length, so the
+    // outside, the ends and the hole are one smooth curve. The hole is round and as wide as the cord hole at its
+    // narrowest (both cords of a doubled cord fit side by side), and flares out at both ends. Underneath, where the
+    // curve would overhang more than 45°, 45° lines run from it to the bed, as on a teardrop hole; the bottom is cut
+    // flat just high enough that those lines are at most 0.6 mm long. The ellipse is made taller by what the cut takes
+    // off, so the bead is still the donut length. tools/donut_spacer.scad builds the same shape, with settings to try.
+    const R = p.donutD / 2, Ri = donutID(p) / 2, a = Math.max(0.1, (R - Ri) / 2), cx = Ri + a, max45 = 0.6;
+    // for a half-height b: where the 45° tangent touches the ellipse (xt, yt from the centre), and the cut needed
+    const tangent = b => { const s = Math.hypot(a, b); return [a * a / s, -b * b / s]; };
+    const cutFor = b => Math.max(0, tangent(b)[1] + b - max45 * Math.SQRT1_2);
+    let L = T;
+    for (let i = 0; i < 60; i++) L = T + cutFor(L / 2);
+    const b = L / 2, cut = cutFor(b), [xt, yt] = tangent(b), yc = -b + cut, local = [];
+    if (yc < yt) {
+      // flat on the bed, a 45° line up to the tangent point, round over the top, and the 45° line back down
+      const f = xt - (yt - yc), t0 = Math.atan2(yt / b, xt / a), n = 64;
+      local.push([-f, yc], [f, yc]);
+      for (let i = 0; i <= n; i++) { const t = t0 + (Math.PI - 2 * t0) * i / n; local.push([a * Math.cos(t), b * Math.sin(t)]); }
+    } else {
+      // the cut is above the tangent points: just the ellipse cut flat
+      const t0 = Math.asin(Math.max(-1, yc / b)), n = 64;
+      for (let i = 0; i <= n; i++) { const t = t0 + (Math.PI - 2 * t0) * i / n; local.push([a * Math.cos(t), b * Math.sin(t)]); }
+    }
+    const pts = local.map(([x, y]) => [cx + x, y - yc]);
+    const cs = new M.CrossSection([pts], 'NonZero'), body = cs.revolve(Math.max(64, Math.round(p.donutD * 3))); cs.delete();
+    const bc = { key, hull: body, body, hole: null, outline, inner: [], bounds: ob, T };
+    bodyCaches.set(key, bc);
+    return bc;
+  }
   // the "bottom edge" is the edge on the bed: when printing face down that is the letter face (z = T)
   const bedProf = barrel || p.bottomEdge === 'printable' ? edgeProfile('printable', eMax) : edgeProfile(edgeStyle, e);
   // emerald: the top rises in two sloped steps (facets) from the girdle to a flat table, like a cut stone
@@ -1548,21 +1635,74 @@ function beadBody(p, kind = 'main') {
   bodyCaches.set(key, bc);
   return bc;
 }
-// a shape that is not convex (a traced bird) cannot be built from hulls: it is stacked slabs, each inset by the edge profile
-// at whichever of its ends is further in. The steps are about one print layer high.
+// a shape that is not convex (a traced bird) cannot be built from hulls: it is stacked slabs, each the outline inset by
+// the edge profile at the slab's middle height. The edge bands use slabs about 0.1 mm high (half a print layer or less),
+// so the chamfer and rounding print as smoothly as on the other beads; the middle is one straight-sided slab.
+// The slabs are written straight into one mesh (walls, plus the flat ring between each slab and the next), because
+// joining 30-odd slabs with booleans takes seconds.
 function layeredSolid(outline, prof) {
-  const pr = [...prof].sort((a, b) => a[1] - b[1]), slabs = [];
-  for (let i = 0; i + 1 < pr.length; i++) {
-    const [a, z0] = pr[i], [b, z1] = pr[i + 1];
-    if (z1 - z0 < 1e-4) continue;
-    const inset = Math.max(a, b), o = inset > 0.001 ? offset(outline, -inset) : outline;
-    if (!o.length) continue;
-    const lo = slabs.length ? z0 - 0.01 : z0; // a little overlap, so the union has no touching faces
-    const cs = new M.CrossSection(toPolys(o), 'NonZero'), ex = cs.extrude(z1 - lo); cs.delete();
-    slabs.push(ex.translate([0, 0, lo])); ex.delete();
+  const pr = [...prof].sort((a, b) => a[1] - b[1]), T = pr[pr.length - 1][1];
+  const insetAt = z => {
+    for (let i = 0; i + 1 < pr.length; i++) {
+      const [a, z0] = pr[i], [b, z1] = pr[i + 1];
+      if (z <= z1) return z1 - z0 < 1e-6 ? Math.max(a, b) : a + (b - a) * (z - z0) / (z1 - z0);
+    }
+    return pr[pr.length - 1][0];
+  };
+  const flat = pr.filter(q => q[0] <= 0.001).map(q => q[1]);
+  const zA = flat.length ? Math.min(...flat) : T / 2, zB = flat.length ? Math.max(...flat) : T / 2;
+  // slabs as [bottom z, top z, inset]; neighbours whose insets barely differ are merged, so no ring is a sliver
+  const slabs = [];
+  const add = (z0, z1) => {
+    const inset = Math.max(0, insetAt((z0 + z1) / 2)), last = slabs[slabs.length - 1];
+    if (last && Math.abs(last[2] - inset) < 0.02 && z1 - last[0] < 0.6) { last[1] = z1; last[2] = Math.max(last[2], inset); } else slabs.push([z0, z1, inset]);
+  };
+  const band = (from, to) => { const n = Math.max(1, Math.ceil((to - from) / 0.1)); for (let i = 0; i < n; i++) add(from + (to - from) * i / n, from + (to - from) * (i + 1) / n); };
+  if (zA > 1e-4) band(0, zA);
+  if (zB - zA > 1e-4) slabs.push([zA, zB, 0]);
+  if (T - zB > 1e-4) band(zB, T);
+  const levels = slabs.map(([z0, z1, inset]) => ({ z0, z1, polys: toPolys(inset > 0.001 ? offset(outline, -inset) : outline) })).filter(l => l.polys.length);
+  try { return slabMesh(levels); } catch (err) {
+    console.warn('slab mesh failed, joining slabs instead', err);
+    const parts = levels.map((l, i) => {
+      const lo = i ? l.z0 - 0.01 : l.z0, cs = new M.CrossSection(l.polys, 'NonZero'), ex = cs.extrude(l.z1 - lo); cs.delete();
+      const m = ex.translate([0, 0, lo]); ex.delete(); return m;
+    });
+    const m = M.Manifold.union(parts); for (const q of parts) q.delete(); return m;
   }
-  if (slabs.length === 1) return slabs[0];
-  const m = M.Manifold.union(slabs); for (const sl of slabs) sl.delete(); return m;
+}
+// one closed mesh from stacked slabs ({z0, z1, polys}): each slab's walls, the bottom and top faces, and between two
+// slabs the flat ring where one sticks out past the other (a slab is always wholly inside or around the next)
+function slabMesh(levels) {
+  const area = poly => { let a = 0; for (let i = 0; i < poly.length; i++) { const [x0, y0] = poly[i], [x1, y1] = poly[(i + 1) % poly.length]; a += x0 * y1 - x1 * y0; } return a / 2; };
+  const tot = polys => polys.reduce((s, q) => s + area(q), 0);
+  const verts = [], tris = [];
+  const ring = (polys, z) => polys.map(poly => poly.map(([x, y]) => { verts.push(x, y, z); return verts.length / 3 - 1; }));
+  // flat face over the region of `polys` (outer paths anticlockwise), facing up or down, on vertex ids `ids`
+  const face = (polys, ids, up) => {
+    const flatIds = ids.flat();
+    for (const [a, b, c] of M.triangulate(polys, 1e-6)) tris.push(...(up ? [flatIds[a], flatIds[b], flatIds[c]] : [flatIds[a], flatIds[c], flatIds[b]]));
+  };
+  const rev = polys => polys.map(q => [...q].reverse());
+  let prevTop = null, prevPolys = null;
+  for (const [k, l] of levels.entries()) {
+    if (tot(l.polys) < 0) l.polys = rev(l.polys);
+    const bot = ring(l.polys, l.z0), top = ring(l.polys, l.z1);
+    for (const [pi, poly] of l.polys.entries()) for (let i = 0; i < poly.length; i++) {
+      const j = (i + 1) % poly.length, a0 = bot[pi][i], a1 = bot[pi][j], b0 = top[pi][i], b1 = top[pi][j];
+      tris.push(a0, a1, b1, a0, b1, b0);
+    }
+    if (!k) face(l.polys, bot, false);
+    else if (tot(l.polys) > tot(prevPolys)) face([...l.polys, ...rev(prevPolys)], [...bot, ...prevTop.map(r => [...r].reverse())], false); // this slab sticks out below
+    else face([...prevPolys, ...rev(l.polys)], [...prevTop, ...bot.map(r => [...r].reverse())], true); // the slab below sticks out
+    prevTop = top; prevPolys = l.polys;
+  }
+  face(prevPolys, prevTop, true);
+  const mesh = new M.Mesh({ numProp: 3, vertProperties: new Float32Array(verts), triVerts: new Uint32Array(tris) });
+  mesh.merge();
+  const m = new M.Manifold(mesh), st = m.status();
+  if (st !== 'NoError' && st?.value !== 0 && st !== 0) { m.delete(); throw new Error('slab mesh: ' + (st?.constructor?.name || st)); }
+  return m;
 }
 // barrel: the cord runs through its length, which is vertical on the plate, so the hole is a plain vertical bore.
 // Doubled cord: the two cords sit side by side across the cord direction once the barrel lies on the cord.
@@ -1667,63 +1807,103 @@ function buildDecor(kind, p, label) {
   if (detail?.length) return buildBead(detail, p, label, kind);
   const it = { name: label, body: EMPTY, letter: EMPTY, accent: toMesh(bc.body), painted: null,
     size: { w: bc.bounds.x1 - bc.bounds.x0, h: bc.bounds.y1 - bc.bounds.y0, t: bc.T }, bounds: bc.bounds, holeZ: bc.T / 2, warnings: [] };
-  if (kind === 'barrel') it.cord = lyingView(it, p);
+  if (kind === 'barrel' || kind === 'donut') it.cord = lyingView(it, p);
   return it;
+}
+// solid from z0 to z1 whose outline is `paths` grown by g0 at z0 and g1 at z1 (sloped sides), in slabs about 0.1 mm
+// tall; each slab takes the outline of its upper end, so the top is exact. Null if nothing is left.
+function taperSolid(paths, z0, z1, g0, g1) {
+  const n = Math.max(1, Math.min(40, Math.ceil((z1 - z0) / 0.1))), parts = [];
+  for (let i = 0; i < n; i++) {
+    const za = z0 + (z1 - z0) * i / n, zb = z0 + (z1 - z0) * (i + 1) / n, g = g0 + (g1 - g0) * (i + 1) / n;
+    const polys = toPolys(offset(paths, g));
+    if (!polys.length) continue;
+    const cs = new M.CrossSection(polys, 'NonZero'), lo = i ? za - 0.005 : za, ex = cs.extrude(zb - lo); cs.delete();
+    parts.push(ex.translate([0, 0, lo])); ex.delete();
+  }
+  if (!parts.length) return null;
+  const m = M.Manifold.union(parts); for (const q of parts) q.delete();
+  return m;
 }
 // kind other than main: an extra bead with markings; its body prints in the accent filament
 function buildBead(paths, p, label, kind = 'main') {
   const bc = beadBody(p, kind), T = bc.T, bin = [];
-  const keep = x => (bin.push(x), x);
-  let body = bc.body, letter = null;
+  const keep = x => (x && bin.push(x), x);
+  let body = bc.body, letter = null, moat = null;
+  const add = (a, b) => !b ? a : a ? keep(a.add(b)) : b;
+  const slope = p.letterEdge === 'angled' && p.letterMode !== 'inlay' ? Math.tan(p.edgeAngle * Math.PI / 180) : 0;
+  const withMoat = hasMoat(p) && kind === 'main';
+  // the letter work on one face, built on the top face (z = T); the bottom face's is turned over onto z = 0
+  const face = (pp, under) => {
+    const turn = m => under ? keep(keep(m.mirror([0, 0, 1])).translate([0, 0, T])) : m;
+    const slab = (paths, z0, z1) => { const cs = keep(new M.CrossSection(toPolys(paths), 'NonZero')); return keep(keep(cs.extrude(z1 - z0)).translate([0, 0, z0])); };
+    const d = p.depth;
+    let cut = null, let_ = null, ring = null;
+    if (withMoat) {
+      // channel around the letter, kept on the flat face; its floor prints in the moat colour
+      // a raised letter with sloped sides: the moat goes around its wider foot
+      const foot = p.letterMode === 'raised' && slope ? offset(pp, p.raise * slope) : pp;
+      const md = p.moatDepth, zf = T - md - MOAT_FLOOR, out = offset(foot, p.moatW), around = diff(out, foot);
+      const r = diff(around, diff(around, bc.inner));
+      if (r.length) {
+        cut = slab(r, zf, T + 1);
+        ring = keep(slab(r, zf, T - md).intersect(bc.hull));
+      }
+      // the letter reaches down to the moat floor, so the channel's inner walls show the letter colour
+      const zl = Math.min(T - d, zf);
+      cut = add(cut, slab(foot, zl, T + 1));
+      if (p.letterMode === 'raised') let_ = add(keep(slab(foot, zl, T + 0.005).intersect(bc.hull)), slope ? keep(taperSolid(pp, T, T + p.raise, p.raise * slope, 0)) : slab(pp, T, T + p.raise));
+      else let_ = keep(slab(pp, zl, T).intersect(bc.hull));
+    } else if (p.letterMode === 'raised') {
+      let_ = slope ? keep(taperSolid(pp, T, T + p.raise, p.raise * slope, 0)) : slab(pp, T, T + p.raise);
+    } else {
+      // engraved with sloped sides: the opening on the face is the letter, narrowing to the floor
+      cut = slope && p.letterMode === 'engrave' ? add(keep(taperSolid(pp, T - d, T, -d * slope, 0)), slab(pp, T - 0.005, T + 1)) : slab(pp, T - d, T + 1);
+      if (p.letterMode === 'inlay') let_ = keep(slab(pp, T - d, T).intersect(bc.hull));
+    }
+    if (cut) body = keep(body.subtract(turn(cut)));
+    if (let_) letter = add(letter, turn(let_));
+    if (ring) moat = add(moat, turn(ring));
+  };
   try {
     if (paths.length) {
-      const cs = keep(new M.CrossSection(toPolys(paths), 'NonZero'));
-      if (p.letterMode === 'raised') {
-        letter = keep(keep(cs.extrude(p.raise)).translate([0, 0, T]));
-      } else {
-        const d = p.depth;
-        body = keep(body.subtract(keep(keep(cs.extrude(d + 1)).translate([0, 0, T - d]))));
-        if (p.letterMode === 'inlay') letter = keep(keep(keep(cs.extrude(d)).translate([0, 0, T - d])).intersect(bc.hull));
-        if (p.backLetter) {
-          // mirrored so it reads correctly after flipping the bead around the cord axis
-          const mir = p.holeAxis === 'y' ? paths.map(pp => pp.map(q => ({ X: -q.X, Y: q.Y })))
-                                         : paths.map(pp => pp.map(q => ({ X: q.X, Y: -q.Y })));
-          const cb = keep(new M.CrossSection(toPolys(mir), 'NonZero'));
-          body = keep(body.subtract(keep(keep(cb.extrude(d + 1)).translate([0, 0, -1]))));
-          if (p.letterMode === 'inlay') {
-            const lb = keep(keep(cb.extrude(d)).intersect(bc.hull));
-            letter = letter ? keep(letter.add(lb)) : lb;
-          }
-        }
-      }
+      face(paths, false);
+      // mirrored so it reads correctly after flipping the bead around the cord axis
+      if (p.backLetter && p.letterMode !== 'raised')
+        face(p.holeAxis === 'y' ? paths.map(pp => pp.map(q => ({ X: -q.X, Y: q.Y }))) : paths.map(pp => pp.map(q => ({ X: q.X, Y: -q.Y }))), true);
       if (letter && bc.hole) letter = keep(letter.subtract(bc.hole));
+      if (moat && bc.hole) moat = keep(moat.subtract(bc.hole));
+      if (moat && moat.isEmpty()) moat = null;
     }
-    // single solid with per-triangle paint flag (1 = letter surface), for pre-painted 3MF
+    // single solid with per-triangle paint flag (1 = letter surface, 2 = moat), for pre-painted 3MF
     let painted = null;
-    if (letter) {
-      const bo = keep(body.asOriginal()), lo = keep(letter.asOriginal()), lid = lo.originalID();
-      const u = keep(bo.add(lo)), g = u.getMesh();
+    if (letter || moat) {
+      const bo = keep(body.asOriginal()), lo = letter && keep(letter.asOriginal()), mo = moat && keep(moat.asOriginal());
+      const lid = lo?.originalID(), mid = mo?.originalID();
+      const u = keep(M.Manifold.union([bo, lo, mo].filter(Boolean))), g = u.getMesh();
       const mesh = toMesh(u), paint = new Uint8Array(mesh.idx.length / 3);
-      for (let r = 0; r < g.runOriginalID.length; r++)
-        if (g.runOriginalID[r] === lid) paint.fill(1, g.runIndex[r] / 3, g.runIndex[r + 1] / 3);
+      for (let r = 0; r < g.runOriginalID.length; r++) {
+        const f = g.runOriginalID[r] === lid ? 1 : g.runOriginalID[r] === mid ? 2 : 0;
+        if (f) paint.fill(f, g.runIndex[r] / 3, g.runIndex[r + 1] / 3);
+      }
       painted = { ...mesh, paint };
     }
     const bm = toMesh(body), extra = kind !== 'main';
-    return { name: label, body: extra ? EMPTY : bm, letter: toMesh(letter), accent: extra ? bm : EMPTY, painted,
+    return { name: label, body: extra ? EMPTY : bm, letter: toMesh(letter), moat: toMesh(moat), accent: extra ? bm : EMPTY, painted,
       size: { w: bc.bounds.x1 - bc.bounds.x0, h: bc.bounds.y1 - bc.bounds.y0, t: T + (p.letterMode === 'raised' && letter ? p.raise : 0) },
       bounds: bc.bounds, holeZ: T / 2, warnings: [] };
   } finally { for (const o of bin) o.delete(); }
 }
 
 /* name -> tokens: {type:'char'|'icon'|'blank'|'decor', value, label} */
-const DECOR = { blank: ['blank', 'Blank'], puck: ['puck', 'Puck'], barrel: ['barrel', 'Barrel'], 'heart-bead': ['heartbead', 'Heart bead'], heartbead: ['heartbead', 'Heart bead'], bow: ['bow', 'Bow'], cube: ['cube', 'Cube'], 'star-bead': ['starbead', 'Star bead'], starbead: ['starbead', 'Star bead'] };
+const DECOR = { blank: ['blank', 'Blank'], puck: ['puck', 'Puck'], barrel: ['barrel', 'Barrel'], donut: ['donut', 'Donut'], 'heart-bead': ['heartbead', 'Heart bead'], heartbead: ['heartbead', 'Heart bead'], bow: ['bow', 'Bow'], cube: ['cube', 'Cube'], 'star-bead': ['starbead', 'Star bead'], starbead: ['starbead', 'Star bead'] };
 for (const [k, l] of Object.entries(SHAPES)) DECOR[k + '-bead'] = DECOR[k + 'bead'] = [k, l];
 DECOR['soccerball-bead'] = DECOR.soccer;
 // every bead token keeps its source text (src) and the non-bead text before it (gap), so the name can be rewritten after edits
 // per-bead colours and size, written after the bead in the name: A{#ff0000} (bead), A{#ff0000,#ffffff} (bead, letter),
 // A{,#ffffff} (letter), A{,,80%} (size, % of the normal size; the thickness and cord hole stay the same),
 // A{,,,r45} (turned 45° anticlockwise, in steps of 45°), A{,,,m} (mirrored left to right), A{,,,r90m} (both: mirrored, then turned),
-// A{,,,v} / A{,,,h} (this bead's cord hole runs top to bottom / side to side, whatever the Cord hole tab says; e.g. A{,,,r45v})
+// A{,,,v} / A{,,,h} (this bead's cord hole runs top to bottom / side to side, whatever the Bead & cord tab says; e.g. A{,,,r45v})
 const HEX = /^#[0-9a-f]{6}$/i, SIZE = /^\d{1,3}%$/, XF = /^(?:r(\d{1,3}))?(m?)([hv]?)$/i;
 const clampSize = v => Math.max(50, Math.min(200, Math.round(v)));
 function parseMod(mod) {
@@ -1745,7 +1925,8 @@ function tokenize(name, p) {
   let gap = '', line = 0, joined = false;
   // each line of the name is its own cord; the newline is kept in the gap before the next bead so edits keep it
   const add = tk => { joined = false; tk.src = tk.src ?? ''; tk.mod = ''; tk.gap = gap; tk.line = line; gap = ''; out.push(tk); };
-  const re = /\[([^\]]*)\]|(\s)|(\{[#0-9a-fA-FrRmMhHvV,%]*\})|(.)/gsu;
+  // <…> is one bead with several characters, \n inside it starts a new row: <'27>, <2027>, <20\n27>
+  const re = /\[([^\]]*)\]|(\s)|(\{[#0-9a-fA-FrRmMhHvV,%]*\})|<([^<>\n]*)>|(.)/gsu;
   for (const m of name.matchAll(re)) {
     if (m[3] !== undefined) { // colour modifier: belongs to the bead right before it
       const last = out[out.length - 1];
@@ -1760,15 +1941,19 @@ function tokenize(name, p) {
       if (d) { add(d[0] === 'blank' ? { type: 'blank', label: 'Blank', src: m[0] } : { type: 'decor', value: d[0], label: d[1], src: m[0] }); continue; }
       const e = findIcon(m[1]);
       if (e) add({ type: 'icon', value: e, label: e[1], src: m[0] }); else { warn.push(`No bead or icon is called [${m[1]}]: check the spelling, or pick one under Spacer beads.`); gap += m[0]; }
+    } else if (m[4] !== undefined) {
+      let v = m[4].replace(/\\n/g, '\n').replace(/^\n+|\n+$/g, '');
+      if (p.upper) v = v.toUpperCase();
+      if (v.trim()) add({ type: 'char', value: v, label: v.replace(/\n/g, ' '), src: m[0], multi: true }); else gap += m[0];
     } else if (m[2] === '\n') { gap += m[0]; if (out.length && out[out.length - 1].line === line) line++; }
     else if (m[2] === '\r') gap += m[0];
     else if (m[2]) { if (p.blankSpace) add({ type: 'blank', label: 'Blank', src: m[0] }); else gap += m[0]; }
-    else if (/[\u2665\u2764]/.test(m[4])) add({ type: 'decor', value: 'heartbead', label: 'Heart bead', src: m[0] });
-    else if (/[\u2605\u2606]/.test(m[4])) add({ type: 'decor', value: 'starbead', label: 'Star bead', src: m[0] });
+    else if (/[\u2665\u2764]/.test(m[5])) add({ type: 'decor', value: 'heartbead', label: 'Heart bead', src: m[0] });
+    else if (/[\u2605\u2606]/.test(m[5])) add({ type: 'decor', value: 'starbead', label: 'Star bead', src: m[0] });
     // emoji variation selectors, joiners and skin tones are not beads; an emoji joined on with a joiner (👨‍👩‍👧) stays part of the bead before it, which shows the first emoji
-    else if (/[\uFE0E\uFE0F\u200D\u{1F3FB}-\u{1F3FF}]/u.test(m[4])) { if (out.length && !gap) out[out.length - 1].src += m[0]; else gap += m[0]; joined = m[4] === '\u200D' && out.length && !gap; }
-    else if (isEmoji(m[4])) { if (joined) out[out.length - 1].src += m[0]; else add({ type: 'icon', value: ['emoji:' + m[4], m[4], null, 'Emoji'], label: 'Emoji ' + m[4], src: m[0] }); joined = false; }
-    else { const ch = p.upper ? m[4].toUpperCase() : m[4]; add({ type: 'char', value: ch, label: ch, src: m[0] }); }
+    else if (/[\uFE0E\uFE0F\u200D\u{1F3FB}-\u{1F3FF}]/u.test(m[5])) { if (out.length && !gap) out[out.length - 1].src += m[0]; else gap += m[0]; joined = m[5] === '\u200D' && out.length && !gap; }
+    else if (isEmoji(m[5])) { if (joined) out[out.length - 1].src += m[0]; else add({ type: 'icon', value: ['emoji:' + m[5], m[5], null, 'Emoji'], label: 'Emoji ' + m[5], src: m[0] }); joined = false; }
+    else { const ch = p.upper ? m[5].toUpperCase() : m[5]; add({ type: 'char', value: ch, label: ch, src: m[0] }); }
   }
   let k = 0;
   for (const tk of out) tk.ri = k++;
@@ -1804,6 +1989,7 @@ const modelGroup = new THREE.Group(); scene.add(modelGroup);
 const matBody = new THREE.MeshStandardMaterial({ color: 0xf4f1ea, roughness: 0.55 });
 const matLetter = new THREE.MeshStandardMaterial({ color: 0x1c1c1f, roughness: 0.5 });
 const matAccent = new THREE.MeshStandardMaterial({ color: 0xd64545, roughness: 0.55 });
+const matMoat = new THREE.MeshStandardMaterial({ color: 0x1c1c1f, roughness: 0.6 });
 const matCord = new THREE.MeshStandardMaterial({ color: 0xc0392b, roughness: 0.8 });
 function meshGeo(m) {
   const g = new THREE.BufferGeometry();
@@ -2012,7 +2198,7 @@ const openHelp = () => { $('helpDlg').showModal(); $('helpDlg').scrollTop = 0; }
 $('helpBtn').onclick = openHelp;
 
 /* ---------------- quick setup: one question per step, starting from the current settings ---------------- */
-const SPACER_PCT = ['heartPct', 'decorPct', 'starPct', 'extraPct'], SPACER_MM = ['puckD', 'barrelD', 'barrelL', 'cubeD', 'cubeT'];
+const SPACER_PCT = ['heartPct', 'decorPct', 'starPct', 'extraPct'], SPACER_MM = ['puckD', 'barrelD', 'barrelL', 'donutD', 'donutL', 'cubeD', 'cubeT'];
 const WIZ = [
   { key: 'size', q: 'How big should the letter beads be?', opts: [
     ['35', '35 mm', 'Small: bracelets and zips'], ['45', '45 mm', ''], ['50', '50 mm', 'The usual bag charm size (2 in)'], ['75', '75 mm', 'Large'], ['100', '100 mm', 'Extra large']] },
@@ -2285,6 +2471,10 @@ function thumbSvg(tok, p) {
     const r = Math.min(p.edgeSize, p.barrelD / 4, p.barrelL / 2 - 0.05), a = (p.barrelL / 2 - r) * S, c = (p.barrelD / 2 - r) * S;
     const [hx, hy] = p.holeAxis === 'y' ? [c, a] : [a, c];
     outline = offset([[{ X: -hx, Y: -hy }, { X: hx, Y: -hy }, { X: hx, Y: hy }, { X: -hx, Y: hy }].map(q => ({ X: Math.round(q.X), Y: Math.round(q.Y) }))], r);
+  } else if (kind === 'donut') {
+    // seen end on, so the hole shows
+    const n = Math.max(64, Math.round(p.donutD * 3));
+    outline = diff(circle(0, 0, p.donutD / 2, n), circle(0, 0, Math.min(donutID(p), p.donutD - 2) / 2, n));
   } else outline = union(shapeParts(p, kind).parts.flat());
   const b = bounds(outline);
   const e = Math.max(0, Math.min(kind === 'cube' ? p.cornerR : p.edgeSize, Math.min(b.x1 - b.x0, b.y1 - b.y0) / 4, SHAPES[kind] ? shapeW(p, kind) * 0.05 : Infinity));
@@ -2306,7 +2496,7 @@ function updateThumbs(p) {
   if (!newColTouched) $('newSpacerCol').value = p.accentColor;
   if (!newEmoTouched) { $('newEmoBody').value = p.beadColor; $('newEmoLetter').value = p.letterColor; }
   rs.setProperty('--c-new', $('newSpacerCol').value); // picker beads show the colour they will be added in
-  const key = JSON.stringify([p.diameter, p.thick, p.shape, p.cornerR, p.edgeStyle, p.edgeSize, p.puckD, p.barrelD, p.barrelL, p.cubeD, p.cubeT, p.heartPct, p.decorPct, p.starPct, p.extraPct, p.bowRotate, p.gemRotate, p.turn, p.decorArt, p.holeAxis, p.holeShape, p.holeD, p.holeW]);
+  const key = JSON.stringify([p.diameter, p.thick, p.shape, p.cornerR, p.edgeStyle, p.edgeSize, p.puckD, p.barrelD, p.barrelL, p.donutD, p.donutL, p.cubeD, p.cubeT, p.heartPct, p.decorPct, p.starPct, p.extraPct, p.bowRotate, p.gemRotate, p.turn, p.decorArt, p.holeAxis, p.holeShape, p.holeD, p.holeW]);
   if (key === thumbKey) return;
   thumbKey = key;
   document.querySelectorAll('[data-ins], [data-bp]').forEach(b => {
@@ -2445,7 +2635,7 @@ const setBeadCol = (which, v) => editBeads(s => { const b = s[selected], c = par
 $('bpBody').onchange = ev => setBeadCol('body', ev.target.value);
 $('bpLetter').onchange = ev => setBeadCol('letter', ev.target.value);
 $('bpColReset').onclick = () => editBeads(s => { const b = s[selected], c = parseMod(b.mod); b.mod = fmtMod(c && { size: c.size, rot: c.rot, mirror: c.mirror, axis: c.axis }); return selected; });
-// cord hole direction of one bead, or of every bead on its cord; the same as the Cord hole tab leaves nothing in the name
+// cord hole direction of one bead, or of every bead on its cord; the same as the Bead & cord tab leaves nothing in the name
 const setAxis = (b, v) => { const c = parseMod(b.mod) || {}; c.axis = v === built.p.holeAxis ? undefined : v; b.mod = fmtMod(c); };
 $('bpAxis').onchange = () => editBeads(s => { setAxis(s[selected], $('bpAxis').value); return selected; });
 $('bpAxisCord').onclick = () => editBeads(s => { const l = s[selected].line, v = $('bpAxis').value; for (const b of s) if (b.line === l) setAxis(b, v); return selected; });
@@ -2475,16 +2665,16 @@ addEventListener('keydown', ev => {
 
 /* ---------------- layout, plate, export (shared with keychain generator) ---------------- */
 // part key, display name, extruder param, colour param
-const PARTS = [['body', 'Bead', 'beadExt', 'beadColor'], ['letter', 'Letter', 'letterExt', 'letterColor'], ['accent', 'Spacer bead', 'accentExt', 'accentColor']];
+const PARTS = [['body', 'Bead', 'beadExt', 'beadColor'], ['letter', 'Letter', 'letterExt', 'letterColor'], ['accent', 'Spacer bead', 'accentExt', 'accentColor'], ['moat', 'Outline', 'moatExt', 'moatColor']];
 // colour and filament slot of one part of a bead. A bead's own colour reuses the slot of a matching colour from the
 // Colours tab; any other colour gets the next free slot (extraSlots, in name order).
-const partRole = key => key === 'letter' ? 1 : key === 'accent' ? 2 : 0;
-const ownColor = (it, key) => key === 'letter' ? it.col?.letter : it.col?.body;
-const globalPart = (hex, p) => PARTS.findIndex(d => String(p[d[3]]).toLowerCase() === hex);
+const partRole = key => key === 'letter' ? 1 : key === 'accent' ? 2 : key === 'moat' ? 3 : 0;
+const ownColor = (it, key) => key === 'moat' ? null : key === 'letter' ? it.col?.letter : it.col?.body; // the moat always uses its Colours tab colour
+const globalPart = (hex, p) => PARTS.findIndex(d => (d[0] !== 'moat' || hasMoat(p)) && String(p[d[3]]).toLowerCase() === hex);
 let extraSlots = new Map();
 function assignSlots(items, p) {
   extraSlots = new Map();
-  const taken = new Set([p.beadExt, p.letterExt, p.accentExt]);
+  const taken = new Set([p.beadExt, p.letterExt, p.accentExt, ...(hasMoat(p) ? [p.moatExt] : [])]);
   let n = 1;
   for (const it of items) for (const c of [it.col?.body, it.col?.letter]) {
     if (!c || extraSlots.has(c) || globalPart(c, p) >= 0) continue;
@@ -2498,12 +2688,12 @@ function partExt(it, key, p) {
   const g = globalPart(c, p);
   return g >= 0 ? p[PARTS[g][2]] : extraSlots.get(c) ?? 1;
 }
-// index into the 3MF base materials: the three PARTS, then one per extra colour
+// index into the 3MF base materials: the PARTS, then one per extra colour
 function partMat(it, key, p) {
   const c = ownColor(it, key);
   if (!c) return partRole(key);
   const g = globalPart(c, p);
-  return g >= 0 ? g : 3 + [...extraSlots.keys()].indexOf(c);
+  return g >= 0 ? g : PARTS.length + [...extraSlots.keys()].indexOf(c);
 }
 const baseKey = it => isExtra(it) ? 'accent' : 'body';
 function plateSize(p) {
@@ -2530,7 +2720,7 @@ function flipped(it) {
     return { ...m, pos };
   };
   const b = it.bounds;
-  const out = { ...it, body: f(it.body), letter: f(it.letter), accent: f(it.accent), painted: it.painted && f(it.painted),
+  const out = { ...it, body: f(it.body), letter: f(it.letter), moat: it.moat && f(it.moat), accent: f(it.accent), painted: it.painted && f(it.painted),
     bounds: { ...b, x0: -b.x1, x1: -b.x0 } };
   flipCache.set(it, out);
   return out;
@@ -2548,7 +2738,9 @@ const bblCfg = k => ({ ...BBL_PROFILES.base.cfg, ...BBL_PROFILES.printers[k].cfg
 // filament slots an item prints with
 function itemExts(it, p) {
   const base = partExt(it, baseKey(it), p);
-  return it.letter.idx.length ? [base, partExt(it, 'letter', p)] : [base];
+  const out = it.letter.idx.length ? [base, partExt(it, 'letter', p)] : [base];
+  if (it.moat?.idx.length) out.push(partExt(it, 'moat', p));
+  return out;
 }
 // a plate printing more than one filament gets a prime tower in its back-left corner; beads keep clear of that corner only
 const TOWER_D = 34, TOWER_BRIM = 3; // tower depth allowance (it grows with the number of colours) and Bambu's brim around it
@@ -2715,8 +2907,9 @@ function meshXml(m, ox = 0, oy = 0, paintAttr = null, paintExt = 0) {
   for (let i = 0; i < P.length; i += 3) parts.push(`<vertex x="${f6(P[i] + ox)}" y="${f6(P[i + 1] + oy)}" z="${f6(P[i + 2])}"/>`);
   parts.push('</vertices><triangles>');
   const I = m.idx;
-  const pa = paintAttr && m.paint ? ` ${paintAttr}="${paintCode(paintExt)}"` : '';
-  for (let i = 0; i < I.length; i += 3) parts.push(`<triangle v1="${I[i]}" v2="${I[i + 1]}" v3="${I[i + 2]}"${pa && m.paint[i / 3] ? pa : ''}/>`);
+  // paintExt: the filament for paint flag 1, or a list for flags 1, 2, …
+  const pa = paintAttr && m.paint ? ['', ...[].concat(paintExt).map(e => ` ${paintAttr}="${paintCode(e)}"`)] : null;
+  for (let i = 0; i < I.length; i += 3) parts.push(`<triangle v1="${I[i]}" v2="${I[i + 1]}" v3="${I[i + 2]}"${pa ? pa[m.paint[i / 3]] ?? '' : ''}/>`);
   parts.push('</triangles></mesh>');
   return parts.join('');
 }
@@ -2748,10 +2941,10 @@ async function export3mf(items, p, filename) {
   const cfg = ['<?xml version="1.0" encoding="UTF-8"?>\n<config>'];
   for (const pl of placed) {
     const item = pl.item;
-    const parts = PARTS.map(d => ({ key: d[0], label: d[1], ext: partExt(item, d[0], p), pindex: partMat(item, d[0], p), mesh: item[d[0]] })).filter(x => x.mesh.idx.length);
+    const parts = PARTS.map(d => ({ key: d[0], label: d[1], ext: partExt(item, d[0], p), pindex: partMat(item, d[0], p), mesh: item[d[0]] || EMPTY })).filter(x => x.mesh.idx.length);
     if (p.colorMode === 'paint' && item.painted) {
-      const baseExt = partExt(item, baseKey(item), p), basePi = partMat(item, baseKey(item), p), paintExt = partExt(item, 'letter', p);
-      // one solid per bead; letter triangles painted with the letter filament, the rest uses the object filament
+      const baseExt = partExt(item, baseKey(item), p), basePi = partMat(item, baseKey(item), p), paintExt = [partExt(item, 'letter', p), partExt(item, 'moat', p)];
+      // one solid per bead; letter (and moat) triangles painted with their filament, the rest uses the object filament
       const m = { ...xfMesh(item.painted, pl), paint: item.painted.paint };
       if (p.fmt === 'prusa') {
         const id = nextId++;
@@ -2937,11 +3130,12 @@ async function buildItems(p, token) {
   const font = await getFont(p);
   const { tokens, warn, trailing } = tokenize(p.name, p);
   const gkey = JSON.stringify([p.font, p.diameter, p.thick, p.shape, p.cornerR, p.edgeStyle, p.bottomEdge, faceDown(p), p.edgeSize, p.holeAxis, p.holeShape, p.holeD, p.holeW, p.teardrop,
-    p.puckD, p.barrelD, p.barrelL, p.cubeD, p.cubeT, p.heartPct, p.decorPct, p.starPct, p.extraPct, p.bowRotate, p.gemRotate, p.turn, p.decorArt, p.letterPct, p.fitPct, p.depth, p.raise, p.textBold, p.letterY, p.letterMode, p.backLetter, p.curveSeg]);
+    p.puckD, p.barrelD, p.barrelL, p.donutD, p.donutL, p.cubeD, p.cubeT, p.heartPct, p.decorPct, p.starPct, p.extraPct, p.bowRotate, p.gemRotate, p.turn, p.decorArt, p.letterPct, p.fitPct, p.depth, p.raise, p.textBold, p.letterY, p.letterMode, p.backLetter, p.curveSeg,
+    p.letterEdge, p.edgeAngle, p.moat, p.moatW, p.moatDepth]);
   if (beadCache.gkey !== gkey) { beadCache.clear(); freeBodies(); beadCache.gkey = gkey; }
   const items = [];
   // characters the font has no shape for (emoji, other scripts) would print as an empty box: leave those beads blank and say so
-  const lacks = ch => [...ch].some(c => !font.charToGlyphIndex(c)), missing = new Set();
+  const lacks = ch => [...ch].some(c => c !== '\n' && !font.charToGlyphIndex(c)), missing = new Set();
   const base = p;
   // a bead whose cord hole runs the other way from the rest (A{,,,v} on a side-to-side name): its own hole direction
   const crossOf = t => t.axis && base.holeAxis !== 'none' && t.axis !== base.holeAxis ? t.axis : null;
@@ -2955,21 +3149,33 @@ async function buildItems(p, token) {
   for (const t of tokens) {
     // a resized bead: everything that sets its outline scales, the thickness and cord hole do not
     const k = (t.size || 100) / 100;
-    p = k === 1 ? base : { ...base, diameter: base.diameter * k, puckD: base.puckD * k, barrelD: base.barrelD * k, barrelL: base.barrelL * k, cubeD: base.cubeD * k };
+    p = k === 1 ? base : { ...base, diameter: base.diameter * k, puckD: base.puckD * k, barrelD: base.barrelD * k, barrelL: base.barrelL * k, donutD: base.donutD * k, donutL: base.donutL * k, cubeD: base.cubeD * k };
     if (t.rot || t.mirror) p = { ...p, beadRot: t.rot || 0, beadMirror: !!t.mirror }; // a spacer bead turns or mirrors whole
     if (crossOf(t)) p = { ...p, holeAxis: crossOf(t) }; // prints like the rest (letter up), with its hole the other way
     const capH = p.diameter * p.letterPct / 100;
     const key = keyOf(t);
-    if (t.type === 'char' && lacks(t.value)) missing.add(t.value);
+    if (t.type === 'char' && lacks(t.value)) missing.add(t.label);
     if (!beadCache.has(key) && t.type === 'decor') beadCache.set(key, buildDecor(t.value, p, t.label));
     if (!beadCache.has(key)) {
       let paths = [], baseRef = null;
       if (t.type === 'char') {
         const opt = { sizeBy: 'cap', textHeight: capH, letterSpacing: 0, wordSpacing: 0, curveSeg: p.curveSeg, textBold: p.textBold,
           baseline: /[\p{L}\p{N}]/u.test(t.value) }; // letters and digits line up on the baseline (É, Ñ, Q, g); symbols are centred
-        if (!missing.has(t.value)) paths = textToPaths(font, t.value, opt);
-        const base = t.value.normalize('NFD')[0]; // É -> E
-        if (opt.baseline && base !== t.value && !lacks(base)) baseRef = textToPaths(font, base, opt);
+        if (t.multi) {
+          // several characters on one bead, in rows: each row sits on its own baseline and is centred across;
+          // the rows are spaced 1.4 cap heights apart and centred up and down. fitGlyph then shrinks the block to fit.
+          const rows = t.value.split('\n'), pitch = capH * 1.4 * S, ro = { ...opt, baseline: true };
+          rows.forEach((row, i) => {
+            if (!row.trim() || lacks(row)) return;
+            const dy = Math.round(((rows.length - 1) / 2 - i) * pitch);
+            paths.push(...textToPaths(font, row, ro).map(pp => pp.map(q => ({ X: q.X, Y: q.Y + dy }))));
+          });
+          paths = union(paths);
+        } else {
+          if (!missing.has(t.value)) paths = textToPaths(font, t.value, opt);
+          const base = t.value.normalize('NFD')[0]; // É -> E
+          if (opt.baseline && base !== t.value && !lacks(base)) baseRef = textToPaths(font, base, opt);
+        }
       } else if (t.type === 'icon') {
         const ic = await loadIcon(t.value);
         if (!ic) warn.push(`Noto Emoji has no shape for ${t.value[1]}: that bead is left blank. Pick one from the Emoji tab.`);
@@ -3088,7 +3294,7 @@ async function rebuild() {
   const token = ++buildToken;
   const p = readParams();
   saveLocal();
-  matBody.color.set(p.beadColor); matLetter.color.set(p.letterColor); matAccent.color.set(p.accentColor);
+  matBody.color.set(p.beadColor); matLetter.color.set(p.letterColor); matAccent.color.set(p.accentColor); matMoat.color.set(p.moatColor);
   if (!M) { status('Loading the 3D engine…'); await manifoldReady; }
   if (!M) return status(manifoldErr, true); // the engine never arrived: nothing can be built
   try { updateThumbs(p); } catch (e) { console.error(e); }
@@ -3180,7 +3386,7 @@ async function rebuild() {
     if (view.turned) grp.rotation.z = Math.PI / 2; // a bead with its hole the other way, turned so its hole is on the cord
     grp.userData = { bead: true, ti: pl.ti, ri: tk?.ri, auto: !!tk?.auto, home: grp.position.clone(), sw: view.size.w, sh: view.size.h, col: !!pl.col };
     const oc = pl.item.col;
-    for (const [m, mat] of [[view.body, colMat(matBody, oc?.body)], [view.letter, colMat(matLetter, oc?.letter)], [view.accent, colMat(matAccent, oc?.body)]]) {
+    for (const [m, mat] of [[view.body, colMat(matBody, oc?.body)], [view.letter, colMat(matLetter, oc?.letter)], [view.accent, colMat(matAccent, oc?.body)], [view.moat || EMPTY, matMoat]]) {
       if (!m.idx.length) continue;
       const mesh = new THREE.Mesh(g(m), mat); mesh.userData.mat = mat; grp.add(mesh);
     }
@@ -3194,12 +3400,13 @@ async function rebuild() {
   if (viewMode === 'strung') fitIso(); else fitView('persp');
   const warn = [...res.warn];
   if (lostFont) warn.push('Your own font file is not kept between visits, so the letters use ' + p.font + '. Choose the file again under Letter.');
-  if (p.thick + 1e-6 < minThick(p)) warn.push(`Thickness ${p.thick} mm is too thin for this cord hole: it may break through the letter or the face. Under Bead, press "Use the thinnest safe thickness" (${(Math.ceil(minThick(p) * 2) / 2)} mm), or pick a thinner cord.`);
+  if (p.thick + 1e-6 < minThick(p)) warn.push(`Thickness ${p.thick} mm is too thin for this cord hole: it may break through the letter or the face. Under Bead & cord, press "Use the thinnest safe thickness" (${(Math.ceil(minThick(p) * 2) / 2)} mm), or pick a thinner cord.`);
   if (p.holeAxis !== 'none') {
     const span = p.holeShape === 'slot' ? Math.max(p.holeW, p.holeD) : p.holeD;
-    if (span > p.diameter * 0.5) warn.push('The cord hole is very large for this bead size: pick a thinner cord under Cord hole, or a bigger Bead size.');
+    if (span > p.diameter * 0.5) warn.push('The cord hole is very large for this bead size: pick a thinner cord under Bead & cord, or a bigger Bead size.');
     if (res.tokens?.some(t => t.value === 'puck') && span > p.puckD * 0.6) warn.push('The cord hole is very large for the pucks: raise Puck size (Spacer beads, Advanced), or pick a thinner cord.');
     if (res.tokens?.some(t => t.value === 'cube') && p.cubeT + 1e-6 < 2 * ((p.teardrop ? p.holeD / 2 * 1.2 : p.holeD / 2) + WALL)) warn.push('The cubes are too thin for this cord hole: raise Cube thickness (Spacer beads, Advanced), or pick a thinner cord.');
+    if (res.tokens?.some(t => t.value === 'donut') && donutID(p) > p.donutD - 4) warn.push(`The donuts are too thin for this cord hole: raise Donut diameter to ${Math.ceil(donutID(p) + 4)} mm or more (Spacer beads, Advanced).`);
     if (res.tokens?.some(t => t.value === 'barrel') && span > p.barrelD - 3) warn.push(`The barrels are too thin for this cord hole: raise Barrel diameter to ${Math.ceil(span + 3)} mm or more (Spacer beads, Advanced).`);
   }
   $('warn').style.display = warn.length ? 'block' : 'none';
@@ -3214,7 +3421,7 @@ async function rebuild() {
   $('dims').textContent = items.length ? `${items.length} bead${items.length > 1 ? 's' : ''} · ${mi < 0 ? 'first bead' : 'letter beads'} ${s.w.toFixed(1)} × ${s.h.toFixed(1)} × ${s.t.toFixed(1)} mm`
     + ` · ${lens.size > 1 ? 'strings' : 'string'} ${strLen} mm long` : 'Type a name';
   $('dims').title = 'String length: the beads side by side along the cord, without the cord ends and knots' + (lens.size > 1 ? ', one per cord' : '');
-  const tri = items.reduce((a, i) => a + (i.body.idx.length + i.letter.idx.length + i.accent.idx.length) / 3, 0);
+  const tri = items.reduce((a, i) => a + (i.body.idx.length + i.letter.idx.length + i.accent.idx.length + (i.moat?.idx.length || 0)) / 3, 0);
   $('status').title = `${tri.toLocaleString()} triangles · built in ${(performance.now() - t0).toFixed(0)} ms`;
   status(say || (items.length ? 'Ready. Click a bead to change just that one.' : 'Ready.')); say = null;
 }
@@ -3259,6 +3466,7 @@ function exportDone(file, items, p, stl) {
     const it = pl.item, bk = baseKey(it);
     put(partExt(it, bk, p), ownColor(it, bk) || p[PARTS[partRole(bk)][3]], ownColor(it, bk) ? 'own colour' : bk === 'accent' ? 'spacer beads' : 'beads');
     if (it.letter.idx.length) put(partExt(it, 'letter', p), ownColor(it, 'letter') || p.letterColor, ownColor(it, 'letter') ? 'own colour' : 'letters');
+    if (it.moat?.idx.length) put(partExt(it, 'moat', p), p.moatColor, 'outlines');
   }
   $('doneTitle').textContent = `Downloaded ${file}`;
   const fil = $('doneFil'); fil.textContent = `${nb} bead${nb > 1 ? 's' : ''} on ${np} plate${np > 1 ? 's' : ''}. Filament slots:`;
@@ -3296,7 +3504,7 @@ $('expStl').onclick = exporting('STL', async () => {
   const zip = new JSZip(); const _f = zip.file.bind(zip); zip.file = (n, d) => _f(n, d, { createFolders: false });
   const all = layout(withClones(items, p), p).placed;
   for (const [key, label] of PARTS) {
-    const ms = all.map(pl => xfMesh(pl.item[key], pl)).filter(m => m.idx.length);
+    const ms = all.map(pl => xfMesh(pl.item[key] || EMPTY, pl)).filter(m => m.idx.length);
     if (!ms.length) continue;
     const pos = new Float32Array(ms.reduce((a, m) => a + m.pos.length, 0)), idx = new Uint32Array(ms.reduce((a, m) => a + m.idx.length, 0));
     let po = 0, io = 0;
@@ -3365,6 +3573,56 @@ document.querySelectorAll('[data-set]').forEach(b => b.onclick = () => {
 function fitName() { const el = $('name'); el.style.height = 'auto'; el.style.height = Math.min(el.scrollHeight + 2, 6 * 21.6 + 12) + 'px'; }
 $('name').addEventListener('input', fitName);
 $('nameClear').onclick = () => { const n = $('name'); n.value = ''; n.dispatchEvent(new Event('input')); n.focus(); };
+// text bead window: type several characters for one bead, Enter for a new row, without having to know the <20\n27> form.
+// From the name bar it adds a bead where the cursor is; from the bead editor it changes the selected bead.
+const TEXT_ROWS = 3;
+// the rows typed in the window: no angle brackets (they end the bead), no empty rows, at most TEXT_ROWS
+const textRows = v => v.replace(/[<>]/g, '').split('\n').map(r => r.trim()).filter(Boolean).slice(0, TEXT_ROWS);
+// the name text for those rows: one plain character stays as it is, anything else goes in angle brackets
+const textSrc = rows => {
+  const v = rows.join('\n');
+  if (rows.length === 1 && [...v].length === 1 && !/[\[\]{}\s]/.test(v)) return v;
+  return '<' + rows.join('\\n') + '>';
+};
+// the rows of a bead already in the name, to edit: <20\n27> gives ['20', '27'], a single letter gives that letter
+const srcRows = src => src.startsWith('<') && src.endsWith('>') ? src.slice(1, -1).split('\\n') : [...src].length === 1 ? [src] : [];
+let textTarget = null; // null: add to the name at the cursor; a number: change that bead
+function openTextDlg(target, rows = []) {
+  textTarget = target;
+  $('textIn').value = rows.join('\n');
+  $('textOk').textContent = target == null ? 'Add bead' : 'Change bead';
+  textPreview();
+  $('textDlg').showModal(); $('textIn').focus(); $('textIn').select();
+}
+function textPreview() {
+  const el = $('textIn');
+  // never more rows than allowed: drop the extra line breaks as they are typed
+  const lines = el.value.split('\n');
+  if (lines.length > TEXT_ROWS) { const at = el.selectionStart; el.value = lines.slice(0, TEXT_ROWS).join('\n') + lines.slice(TEXT_ROWS).join(''); el.selectionStart = el.selectionEnd = Math.min(at, el.value.length); }
+  const rows = textRows(el.value), up = built?.p?.upper, show = rows.map(r => up ? r.toUpperCase() : r);
+  const prev = $('textPrev'), longest = Math.max(1, ...show.map(r => [...r].length));
+  prev.textContent = show.join('\n');
+  prev.style.fontSize = Math.max(9, Math.min(40, 70 / Math.max(longest, show.length * 1.3))) + 'px';
+  $('textOk').disabled = !rows.length;
+  $('textNote').textContent = /[<>]/.test(el.value) ? 'The < and > signs cannot go on a bead, so they are left out.' : '';
+}
+$('textIn').addEventListener('input', textPreview);
+$('textIn').addEventListener('keydown', ev => { if (ev.key === 'Enter' && (ev.ctrlKey || ev.metaKey)) { ev.preventDefault(); $('textForm').requestSubmit(); } });
+$('textCancel').onclick = () => $('textDlg').close();
+$('textForm').addEventListener('submit', ev => {
+  ev.preventDefault();
+  const rows = textRows($('textIn').value);
+  $('textDlg').close();
+  if (!rows.length) return;
+  const t = textSrc(rows);
+  if (textTarget != null) { const i = textTarget; editBeads(s => { if (s[i]) s[i].src = t; return i; }); return; }
+  const el = $('name'), a = el.selectionStart ?? el.value.length, b = el.selectionEnd ?? a;
+  el.value = el.value.slice(0, a) + t + el.value.slice(b);
+  el.focus(); el.selectionStart = el.selectionEnd = a + t.length;
+  onChange('name');
+});
+$('textBeadBtn').onclick = () => openTextDlg(null);
+$('bpTextBtn').onclick = () => { if (selected == null) return; const tk = realTokens()[selected]; openTextDlg(selected, tk ? srcRows(tk.src) : []); };
 // common filament colours (roughly Bambu PLA Basic and Matte), shown as a grid by every colour picker
 const FILAMENT = [['White', '#ffffff'], ['Ivory', '#f4f1ea'], ['Beige', '#f7e6de'], ['Light grey', '#d1d3d5'], ['Silver', '#a6a9aa'], ['Grey', '#8e9089'], ['Dark grey', '#545454'], ['Black', '#1c1c1f'],
   ['Red', '#c12e1f'], ['Maroon', '#9d2235'], ['Pink', '#f55a74'], ['Sakura pink', '#e8afcf'], ['Magenta', '#ec008c'], ['Purple', '#5e43b7'], ['Lilac', '#ae96d4'], ['Indigo', '#482960'],
@@ -3509,6 +3767,31 @@ $('turnGrid').addEventListener('change', e => {
   onChange('turn');
 });
 buildControls();
+// ticking Outline makes the letter the bead colour, on the bead's filament slot (white bead, black outline, white
+// letter), so it needs no extra filament; the letter colour can still be changed after. Unticking gives the letter
+// the outline's colour, so the letter keeps the contrast the outline had, on a slot of its own.
+let outlineWas = null; // letter colour and slot from before Outline was ticked
+const freeLetterSlot = () => outlineWas && outlineWas.ext !== $('beadExt').value ? outlineWas.ext
+  : String(Math.max(+$('beadExt').value, +$('accentExt').value, +$('moatExt').value) + 1);
+$('moat').addEventListener('input', () => {
+  if ($('moat').checked) {
+    outlineWas = { color: $('letterColor').value, ext: $('letterExt').value };
+    $('letterColor').value = $('beadColor').value; $('letterExt').value = $('beadExt').value;
+  } else {
+    $('letterColor').value = $('moatColor').value;
+    if ($('letterExt').value === $('beadExt').value) $('letterExt').value = freeLetterSlot();
+    outlineWas = null;
+  }
+});
+// while the letter shares the bead's slot: a new bead colour carries the letter along, and a new letter colour
+// moves the letter back to its own slot
+$('beadColor').addEventListener('input', () => {
+  if (outlineWas && $('moat').checked && $('letterExt').value === $('beadExt').value) $('letterColor').value = $('beadColor').value;
+});
+$('letterColor').addEventListener('input', () => {
+  if (outlineWas && $('letterExt').value === $('beadExt').value && $('letterColor').value !== $('beadColor').value)
+    $('letterExt').value = freeLetterSlot();
+});
 for (const id of Object.keys(OTHER_DEFAULTS)) if ($(id) && !$(id + 'R')) $(id).addEventListener('input', () => onChange(id));
 // a shared link wins over the settings remembered in this browser
 // ?new (the name in the top left): start again with the default settings, forgetting the saved design
