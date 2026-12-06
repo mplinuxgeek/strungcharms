@@ -44,16 +44,23 @@
   #home:hover .beadlogo i { transform: translateY(-1px); }
   #home:hover .beadlogo i:nth-child(odd) { transform: translateY(1px); }
   .beadlogo .w::before { display: none; }
-  #top #nameWrap { flex: 0 1 720px; min-width: 260px; position: relative; }
+  #top #nameCol { flex: 0 1 720px; min-width: 260px; display: flex; flex-direction: column; gap: 6px; }
+  #top #nameWrap { position: relative; width: 100%; }
   #nameWrap #name { width: 100%; padding-right: 112px; }
   #textBeadBtn { position: absolute; top: 5px; right: 34px; height: 24px; padding: 0 8px; border-radius: 12px; font-size: 12px; line-height: 1; white-space: nowrap; }
   #nameClear { position: absolute; top: 5px; right: 5px; width: 24px; height: 24px; padding: 0; border-radius: 50%; font-size: 16px; line-height: 1; }
+  #quickStyles { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+  #quickStyles .qsLabel { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; margin-right: 2px; white-space: nowrap; }
+  #quickStyles button { height: 26px; padding: 0 9px; font-size: 12px; display: inline-flex; align-items: center; justify-content: center; gap: 5px; border-radius: 6px; white-space: nowrap; }
+  #quickStyles button svg { width: 14px; height: 14px; flex: none; opacity: 0.85; }
+  #quickStyles button.on { border-color: var(--accent); background: #1f9e8f2b; color: var(--accent2); font-weight: 600; }
+  #quickStyles button.on svg { opacity: 1; }
   /* quick sets: a grid of small buttons, 5 to a row (letters and beads first, then the random emoji by group) */
   #quickSets { display: grid; grid-template-columns: repeat(5, auto); gap: 3px; white-space: nowrap; }
   #quickSets button { height: 22px; padding: 0 8px; font-size: 11.5px; line-height: 1; }
   #top .namehint { flex: 1 1 0; min-width: 0; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   @media (max-width: 1700px) { #top .namehint { visibility: hidden; } } /* too narrow to read: the same words are in the name box tooltip and the help */
-  @media (min-width: 801px) and (max-width: 1600px) { #top .bar { flex-wrap: wrap; row-gap: 6px; } #top #nameWrap { order: 8; flex: 1 1 100%; } #quickSets { order: 9; grid-template-columns: repeat(8, auto); } } /* no room on one row: the name and its quick sets go on a second row */
+  @media (min-width: 801px) and (max-width: 1600px) { #top .bar { flex-wrap: wrap; row-gap: 6px; } #top #nameCol { order: 8; flex: 1 1 100%; } #quickSets { order: 9; grid-template-columns: repeat(8, auto); } } /* no room on one row: the name and its quick sets go on a second row */
   #topRight { margin-left: auto; display: flex; flex-direction: column; gap: 4px; }
   #topRight .row1 { display: flex; align-items: center; gap: 8px; }
   #topRight .row1 > button, #topRight .row1 > a, #top .undo button, #exp3mfTop { height: var(--bh); display: inline-flex; align-items: center; justify-content: center; padding: 0 12px; font-size: 13px; line-height: 1; white-space: nowrap; }
@@ -64,11 +71,10 @@
   button:disabled { opacity: 0.35; cursor: default; pointer-events: none; }
   :focus-visible { outline: 2px solid var(--accent2); outline-offset: 2px; }
   #tabs button:focus-visible { outline-offset: -2px; }
-  #shotDlg, #helpDlg, #projDlg { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 10px; padding: 14px; max-width: min(1200px, 94vw); }
-  #shotDlg::backdrop, #helpDlg::backdrop, #wizDlg::backdrop, #projDlg::backdrop { background: #000a; }
-  #projDlg { width: min(420px, 94vw); } #projDlg h2 { margin: 0 0 4px; font-size: 16px; }
-  #projName { width: 100%; margin-top: 6px; } .projDate { display: flex; gap: 6px; align-items: center; margin-top: 8px; } #projFile { overflow-wrap: anywhere; }
-  #projDlg .btns { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; }
+  #shotDlg, #helpDlg { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 10px; padding: 14px; max-width: min(1200px, 94vw); }
+  #shotDlg::backdrop, #helpDlg::backdrop, #wizDlg::backdrop { background: #000a; }
+  #done::backdrop { background: #000a; backdrop-filter: blur(2px); }
+  #projName { width: 100%; margin-top: 6px; } .projDate { display: flex; gap: 6px; align-items: center; margin-top: 8px; } #projFile { margin: 8px 0 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: var(--accent2); overflow-wrap: anywhere; }
   #textDlg { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 10px; padding: 14px; width: min(440px, 94vw); }
   #textDlg::backdrop { background: #000a; }
   #textDlg h2 { margin: 0 0 4px; font-size: 16px; }
@@ -131,7 +137,7 @@
   .pane h3.sub.first { margin-top: 2px; }
   .pane .grp { break-inside: avoid; }
   #app.collapsed #tabs .hide { visibility: hidden; }
-  #panel { background: var(--panel2); border-bottom: 1px solid var(--line); max-height: 42vh; overflow-y: auto; }
+  #panel { background: var(--panel2); border-bottom: 1px solid var(--line); max-height: 42vh; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
   #app.collapsed #panel { display: none; }
   .pane .sec { padding: 10px 16px 14px; columns: 380px 3; column-gap: 32px; max-width: 1500px; }
   .pane .sec > *, .pane .sec .row { break-inside: avoid; }
@@ -150,7 +156,8 @@
   input[type=file] { width: 100%; min-width: 0; font: inherit; color: var(--muted); }
   input[type=color] { width: 100%; height: 28px; border: 1px solid var(--line); border-radius: 6px; background: #14151a; padding: 2px; }
   #name { font-size: 16px; padding: 5px 10px; resize: none; line-height: 1.35; overflow-y: auto; display: block; }
-  button { background: var(--accent); color: #fff; border: 0; border-radius: 7px; padding: 8px 12px; font: inherit; font-weight: 600; cursor: pointer; }
+  button { background: var(--accent); color: #fff; border: 0; border-radius: 7px; padding: 8px 12px; font: inherit; font-weight: 600; cursor: pointer; transition: background-color .15s, border-color .15s, color .15s; }
+  #exp3mfTop { box-shadow: 0 2px 10px #1f9e8f44; }
   button:hover { background: var(--accent2); }
   button.ghost { background: transparent; border: 1px solid var(--line); color: var(--text); font-weight: 500; }
   button.ghost:hover { border-color: var(--accent); }
@@ -182,22 +189,43 @@
   .turnHead { margin: 8px 0 4px; color: var(--muted); }
   .turnGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 2px 10px; margin-bottom: 6px; }
   /* progress bar over the preview while many new beads build (the page would otherwise look frozen) */
-  #progress { position: absolute; left: 50%; top: 45%; transform: translate(-50%, -50%); z-index: 5; width: min(360px, calc(100% - 32px)); padding: 14px 16px; border-radius: 10px; background: #000c; border: 1px solid var(--line); font-size: 13px; }
+  #progress { position: absolute; left: 50%; top: 45%; transform: translate(-50%, -50%); z-index: 5; width: min(360px, calc(100% - 32px)); padding: 14px 16px; border-radius: 10px; background: #000c; border: 1px solid var(--line); font-size: 13px; backdrop-filter: blur(8px); }
   #progress .track { height: 8px; margin-top: 8px; border-radius: 4px; background: #fff2; overflow: hidden; }
   #progressBar { height: 100%; width: 0; background: var(--accent, #1fb5a0); transition: width .1s; }
-  #status { position: absolute; left: 12px; bottom: 10px; color: var(--muted); font-size: 12px; background: #0009; padding: 4px 8px; border-radius: 6px; }
+  #status { position: absolute; left: 12px; bottom: 10px; color: var(--muted); font-size: 12px; background: #0009; padding: 4px 8px; border-radius: 6px; border: 1px solid #ffffff14; backdrop-filter: blur(8px); }
   #status.err { color: var(--err); }
-  #dims { position: absolute; left: 12px; top: 10px; background: #0009; padding: 6px 10px; border-radius: 6px; font-variant-numeric: tabular-nums; }
-  #warn { position: absolute; right: 12px; top: 10px; max-width: 380px; color: var(--warn); background: #000a; padding: 6px 10px; border-radius: 6px; display: none; white-space: pre-line; }
+  #dims { position: absolute; left: 12px; top: 10px; background: #0009; padding: 6px 10px; border-radius: 6px; font-variant-numeric: tabular-nums; border: 1px solid #ffffff14; backdrop-filter: blur(8px); }
+  #warn { position: absolute; right: 12px; top: 10px; max-width: 380px; color: var(--warn); background: #000a; padding: 6px 10px; border-radius: 6px; display: none; white-space: pre-line; border: 1px solid #ffffff14; backdrop-filter: blur(8px); }
   #empty { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: var(--muted); font-size: 18px; pointer-events: none; }
   #empty[hidden] { display: none; }
   #empty small { font-size: 13px; margin-top: 6px; }
-  #done { position: absolute; left: 12px; bottom: 44px; max-width: 400px; background: var(--panel); border: 1px solid var(--accent); border-radius: 10px; padding: 10px 30px 10px 12px; box-shadow: 0 8px 30px #0008; z-index: 2; }
-  #done[hidden], #firstHint[hidden] { display: none; }
-  #done b { display: block; margin-bottom: 4px; overflow-wrap: anywhere; }
-  #done ol { margin: 4px 0 0; padding-left: 18px; color: var(--muted); }
-  #done .x { position: absolute; right: 6px; top: 6px; }
-  #done .terms { margin: 6px 0 0; font-size: 11px; color: var(--muted); }
+  #done { width: min(620px, calc(100vw - 24px)); max-height: calc(100vh - 24px); overflow-y: auto; box-sizing: border-box; background: var(--panel); color: var(--text); border: 2px solid var(--accent); border-radius: 14px; padding: 0; box-shadow: 0 16px 64px #000d; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+  #done .doneWrap { position: relative; padding: 20px 24px 18px; font-size: 14px; }
+  #firstHint[hidden], #exportSetup[hidden], #exportResult[hidden], #expErr[hidden] { display: none; }
+  #doneHeading { margin: 0 32px 2px 0; font-size: 18px; }
+  #expSub { margin: 0 0 12px; }
+  .expCard { background: var(--panel2); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+  .expCard .row:first-child { margin-top: 0; }
+  .expCard .row:last-child, #expSummary { margin-bottom: 0; }
+  #expCustomPlate { grid-template-columns: 132px 1fr 1fr; }
+  #expSummary { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); color: var(--text); }
+  .expFile { margin-top: 12px; }
+  .expFile label.projLbl { display: block; color: var(--muted); font-size: 12px; }
+  #expErr { color: var(--err); margin: 10px 0 0; font-weight: 600; }
+  #done .btns { display: flex; gap: 8px; justify-content: flex-end; margin-top: 14px; }
+  #exportResult { padding-right: 24px; font-size: 15px; }
+  #doneTitle { display: block; margin-bottom: 8px; font-size: 20px; line-height: 1.3; overflow-wrap: anywhere; }
+  #done ol { margin: 6px 0 0; padding-left: 20px; color: var(--muted); }
+  #done .x { position: absolute; right: 10px; top: 10px; }
+  /* the MakerWorld ask: warm colours so it stands out from the teal page */
+  #done .ask { margin: 16px 0 0; padding: 16px 18px; border-radius: 12px; text-align: center; background: linear-gradient(135deg, #ffcf4a22, #ff7a5922); border: 2px solid #ffc83d; }
+  #done .ask b { display: block; margin: 0 0 6px; font-size: 19px; color: #ffd75e; }
+  #done .ask p { margin: 0; line-height: 1.45; }
+  #done #doneMw { display: inline-block; margin-top: 12px; padding: 11px 26px; border-radius: 10px; background: #ffc83d; color: #1a1300; font-size: 17px; font-weight: 700; text-decoration: none; box-shadow: 0 4px 16px #ffc83d55; animation: mwPulse 1.8s ease-in-out 3; }
+  #done #doneMw:hover { filter: brightness(1.08); }
+  @keyframes mwPulse { 50% { transform: scale(1.06); box-shadow: 0 4px 26px #ffc83d99; } }
+  @media (prefers-reduced-motion: reduce) { #done #doneMw { animation: none; } }
+  #done .terms { margin: 12px 0 0; font-size: 11px; color: var(--muted); }
   #done i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; border: 1px solid #fff5; margin-right: 3px; vertical-align: -1px; }
   #firstHint { display: flex; gap: 10px; align-items: center; margin-top: 8px; padding: 6px 10px; background: #1f9e8f26; border: 1px solid var(--accent); border-radius: 7px; }
   #firstHint span { flex: 1; }
@@ -208,7 +236,7 @@
   .pane ol.hint { padding-left: 18px; }
   #viewbtns { position: absolute; right: 12px; bottom: 10px; display: flex; gap: 6px; }
   #viewbtns button { padding: 5px 9px; font-size: 12px; }
-  #modebtns { position: absolute; left: 50%; top: 10px; transform: translateX(-50%); display: flex; background: #000a; border: 1px solid var(--line); border-radius: 8px; padding: 3px; gap: 3px; }
+  #modebtns { position: absolute; left: 50%; top: 10px; transform: translateX(-50%); display: flex; background: #000a; border: 1px solid var(--line); border-radius: 8px; padding: 3px; gap: 3px; backdrop-filter: blur(8px); }
   #modebtns button { background: transparent; color: var(--muted); padding: 6px 14px; font-weight: 600; border-radius: 6px; }
   #modebtns button.on { background: var(--accent); color: #fff; }
   #beadPanel { position: absolute; left: 50%; bottom: 48px; transform: translateX(-50%); width: min(380px, calc(100% - 32px));
@@ -219,7 +247,7 @@
   #bpRot, #bpMirror, #bpXfReset, #bpAxisCord { white-space: nowrap; }
   .bpSize { display: flex; align-items: center; gap: 8px; } .bpSize input { flex: 1; min-width: 0; } .bpSize output { width: 3.2em; text-align: right; }
   #view canvas { touch-action: none; }
-  @media (max-width: 800px) { #warn { top: 48px; left: 8px; right: 8px; max-width: none; } #done { left: 8px; right: 8px; bottom: 44px; max-width: none; max-height: calc(100% - 56px); overflow-y: auto; } }
+  @media (max-width: 800px) { #warn { top: 48px; left: 8px; right: 8px; max-width: none; } }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } #colPop .grid button:hover { transform: none; } }
   #moreBtn { display: none; }
   /* phones: one short row (title, undo, Export, ☰), then the name; everything else opens from ☰ so the preview keeps its room */
@@ -237,7 +265,10 @@
     #expTop { order: 3; margin: 0; }
     #expTop .check { display: none; } /* also under Printer & export */
     #moreBtn { display: inline-flex; order: 4; height: var(--bh); width: 40px; padding: 0; align-items: center; justify-content: center; font-size: 18px; }
-    #top #nameWrap { flex: 1 1 100%; min-width: 0; order: 5; }
+    #top #nameCol { flex: 1 1 100%; min-width: 0; order: 5; }
+    #quickStyles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px; }
+    #quickStyles .qsLabel { display: none; }
+    #quickStyles button { height: 30px; font-size: 12px; }
     #top .namehint { display: none; }
     #quickSets { order: 6; grid-template-columns: repeat(3, 1fr); width: 100%; }
     #quickSets button { height: 32px; font-size: 13px; }
@@ -258,6 +289,9 @@
     .pane .sec { padding: 8px 10px 12px; }
     .row { grid-template-columns: 110px 1fr 56px 22px; }
     .row.wide { grid-template-columns: 110px 1fr; }
+    #done .doneWrap { padding: 16px 16px 14px; }
+    #done .row.wide { grid-template-columns: 104px 1fr; }
+    #expCustomPlate { grid-template-columns: 104px 1fr 1fr; }
   }
 </style>
 <script>
@@ -284,7 +318,16 @@ addEventListener('error', ev => {
   <header id="top">
     <div class="bar">
       <h1><a id="home" href="./?new" title="Start again: a blank page with the default settings (clears this name and its settings)" aria-label="StrungCharms: start again with the default settings"><span class="beadlogo" aria-hidden="true"><span class="w"><i>S</i><i>T</i><i>R</i><i>U</i><i>N</i><i>G</i></span><i class="sp"></i><span class="w"><i>C</i><i>H</i><i>A</i><i>R</i><i>M</i><i>S</i></span></span></a></h1>
-      <div id="nameWrap"><textarea id="name" rows="1" maxlength="2000" spellcheck="false" aria-label="Name" title="One bead per letter. Enter starts the next cord. Spacer beads go in brackets, like [heart]. Several characters on one bead go in angle brackets, like &lt;2027&gt;; \n inside starts a new row, like &lt;20\n27&gt;." placeholder="Type a name… (Enter = next cord)">[heart-bead]C[puck]H[puck]E[puck]E[puck]R[bow]</textarea><button id="textBeadBtn" class="ghost" type="button" title="Add one bead with several letters or numbers on it, like 2027, in one or more rows" aria-haspopup="dialog">+ Text bead</button><button id="nameClear" class="ghost" type="button" title="Clear the name" aria-label="Clear the name">×</button></div>
+      <div id="nameCol">
+        <div id="nameWrap"><textarea id="name" rows="1" maxlength="2000" spellcheck="false" aria-label="Name" title="One bead per letter. Enter starts the next cord. Spacer beads go in brackets, like [heart]. Several characters on one bead go in angle brackets, like &lt;2027&gt;; \n inside starts a new row, like &lt;20\n27&gt;." placeholder="Type a name… (Enter = next cord)">[heart-bead]C[puck]H[puck]E[puck]E[puck]R[bow]</textarea><button id="textBeadBtn" class="ghost" type="button" title="Add one bead with several letters or numbers on it, like 2027, in one or more rows" aria-haspopup="dialog">+ Text bead</button><button id="nameClear" class="ghost" type="button" title="Clear the name" aria-label="Clear the name">×</button></div>
+        <div id="quickStyles" role="group" aria-label="Quick styles">
+          <span class="qsLabel">Quick style</span>
+          <button type="button" class="ghost small" data-style="1x" data-sides="1" data-axis="x" title="Letter on one side, cord runs side to side (name reads across)"><svg viewBox="0 0 16 16" aria-hidden="true"><line x1="1" y1="8" x2="15" y2="8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="8" r="4.5" fill="var(--panel)" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="8" r="1.4" fill="currentColor"/></svg>Single · Horizontal</button>
+          <button type="button" class="ghost small" data-style="1y" data-sides="1" data-axis="y" title="Letter on one side, cord runs top to bottom (name hangs vertically)"><svg viewBox="0 0 16 16" aria-hidden="true"><line x1="8" y1="1" x2="8" y2="15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="8" r="4.5" fill="var(--panel)" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="8" r="1.4" fill="currentColor"/></svg>Single · Vertical</button>
+          <button type="button" class="ghost small" data-style="2x" data-sides="2" data-axis="x" title="Letter on both sides, cord runs side to side (name reads across)"><svg viewBox="0 0 16 16" aria-hidden="true"><line x1="1" y1="8" x2="15" y2="8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="6.2" cy="8" r="4" fill="var(--panel)" stroke="currentColor" stroke-width="1.4"/><circle cx="9.8" cy="8" r="4" fill="var(--panel)" stroke="currentColor" stroke-width="1.4"/><circle cx="9.8" cy="8" r="1.3" fill="currentColor"/></svg>Double · Horizontal</button>
+          <button type="button" class="ghost small" data-style="2y" data-sides="2" data-axis="y" title="Letter on both sides, cord runs top to bottom (name hangs vertically)"><svg viewBox="0 0 16 16" aria-hidden="true"><line x1="8" y1="1" x2="8" y2="15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="6.2" r="4" fill="var(--panel)" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="9.8" r="4" fill="var(--panel)" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="9.8" r="1.3" fill="currentColor"/></svg>Double · Vertical</button>
+        </div>
+      </div>
       <div id="quickSets" role="group" aria-label="Quick sets"><button class="ghost small" data-set="common" title="Replaces the name with a stock of the most used letters (30 beads): A A A A E E E L L L L I I I O O O R R R S S N N T T M M C H">Common letters</button><button class="ghost small" data-set="az" title="Replaces the name with A to Z (two cords: A to M and N to Z)">A to Z</button><button class="ghost small" data-set="digits" title="Replaces the name with 0 to 9">0 to 9</button><button class="ghost small" data-set="symbols" title="Replaces the name with the symbols ! @ # $ ? &amp; * = -">Symbols</button><button class="ghost small" data-set="spacers" title="Replaces the name with one of every spacer bead: puck, barrel, heart, bow, cube, star and the other shapes">Spacer beads</button><button class="ghost small" data-set="all" title="Replaces the name with A to Z, 0 to 9, the symbols and one of every spacer bead">Every bead</button><button class="ghost small" data-set="emoji" title="Replaces the name with 60 smileys and people emoji picked at random from the Emoji tab (four cords of 15, about four build plates). Press again for a different 60.">Random emoji</button><button class="ghost small" data-set="emo:Smileys and Emotion" title="Replaces the name with 60 emoji picked at random from Smileys and Emotion on the Emoji tab (four cords of 15, about four build plates). Press again for a different 60.">🎲 Smileys</button><button class="ghost small" data-set="emo:People and Body" title="Replaces the name with 60 emoji picked at random from People and Body on the Emoji tab (four cords of 15, about four build plates). Press again for a different 60.">🎲 People</button><button class="ghost small" data-set="emo:Animals and Nature" title="Replaces the name with 60 emoji picked at random from Animals and Nature on the Emoji tab (four cords of 15, about four build plates). Press again for a different 60.">🎲 Animals</button><button class="ghost small" data-set="emo:Food and Drink" title="Replaces the name with 60 emoji picked at random from Food and Drink on the Emoji tab (four cords of 15, about four build plates). Press again for a different 60.">🎲 Food</button><button class="ghost small" data-set="emo:Travel and Places" title="Replaces the name with 60 emoji picked at random from Travel and Places on the Emoji tab (four cords of 15, about four build plates). Press again for a different 60.">🎲 Travel</button><button class="ghost small" data-set="emo:Activities" title="Replaces the name with 60 emoji picked at random from Activities on the Emoji tab (four cords of 15, about four build plates). Press again for a different 60.">🎲 Activities</button><button class="ghost small" data-set="emo:Objects" title="Replaces the name with 60 emoji picked at random from Objects on the Emoji tab (four cords of 15, about four build plates). Press again for a different 60.">🎲 Objects</button><button class="ghost small" data-set="emo:Symbols" title="Replaces the name with 60 emoji picked at random from Symbols on the Emoji tab (four cords of 15, about four build plates). Press again for a different 60.">🎲 Symbols</button></div>
       <div class="hint namehint">One bead per letter, one cord per line. Spacer beads in brackets, e.g. <code>MIA [heart]</code> or <code>[star] SAM</code>. Several characters on one bead: <b>+ Text bead</b>, or type <code>&lt;2027&gt;</code>, in rows <code>&lt;20\n27&gt;</code>.</div>
       <div id="topRight"><div class="row1">
@@ -299,11 +342,11 @@ addEventListener('error', ev => {
       <div id="expTop">
         <label class="check" title="Turns every bead over so the letter face prints on the bed and comes out smooth (not for raised letters)"><input type="checkbox" id="faceDownTop"> Print face down</label>
         <button id="moreBtn" class="ghost" aria-expanded="false" aria-label="More: quick sets, setup wizard, screenshot, link and support" title="More">☰</button>
-        <button id="exp3mfTop" title="Download the print file (3MF) to open in your slicer. Pick your printer under Printer &amp; export first.">Export 3MF</button>
+        <button id="exp3mfTop" title="Choose your printer and download the print file (3MF) to open in your slicer">Export 3MF</button>
       </div>
       </div><p class="terms">You may sell the beads you print. Do not upload the exported files (3MF or STL) to MakerWorld or any other model-sharing site that pays or rewards uploads, and do not share or sell the files for profit.</p></div>
     </div>
-    <div id="firstHint" class="hint" role="note" hidden><span><b>Start here:</b> type a name in the box above. Each letter becomes a bead; the words in brackets, like <code>[puck]</code>, are spacer beads you can delete. Then go through the tabs from left to right and finish with <b>Export 3MF</b>.</span><button class="ghost small" id="firstHintWiz">Setup wizard</button><button class="ghost small" id="firstHintOk">Got it</button></div>
+    <div id="firstHint" class="hint" role="note" hidden><span><b>Start here:</b> type a name in the box above, pick a <b>Quick style</b> below it, adjust the tabs, then press <b>Export 3MF</b> to choose your printer and download.</span><button class="ghost small" id="firstHintWiz">Setup wizard</button><button class="ghost small" id="firstHintOk">Got it</button></div>
     <nav id="tabs" aria-label="Settings"><div role="tablist" aria-label="Settings sections"><button data-tab="extras" role="tab" title="Add spacer beads to the name">Spacer beads</button><button data-tab="emoji" role="tab" title="Add emoji beads to the name">Emoji</button><span class="tabsep" aria-hidden="true"></span><button data-tab="bead" role="tab" title="Shape, size and thickness of the beads, and the cord they go on">Bead &amp; cord</button><button data-tab="letter" role="tab" title="Font and letter style">Letter</button><button data-tab="colours" role="tab" title="Colours and filament slots">Colours</button><span class="tabsep" aria-hidden="true"></span><button data-tab="export" role="tab" title="Printer, export, and saving your design">Printer &amp; export</button></div><button id="tabHide" class="hide" title="Hide settings (click a tab to reopen)" aria-label="Hide settings">▴</button></nav>
   </header>
   <div id="panel">
@@ -477,7 +520,7 @@ addEventListener('error', ev => {
         </div>
         <label class="check" style="margin-top:8px" title="Turns every bead over so the letter face prints on the bed and comes out smooth"><input type="checkbox" id="faceDown"> Print face down: letter face on the bed (not for raised letters)</label>
         </div>
-        <ol class="hint"><li>Pick your printer and slicer above, then press Export 3MF.</li><li>Open the downloaded file in your slicer.</li><li>Load the filament colours in the slots shown under Colours, then slice and print.</li></ol>
+        <ol class="hint"><li>Pick your printer and slicer above (or in the Export popup), then press Export 3MF.</li><li>Open the downloaded file in your slicer.</li><li>Load the filament colours in the slots shown under Colours, then slice and print.</li></ol>
         <div class="hint">The file always holds the build plate, whichever preview is showing: beads in name order, left to right, top to bottom.</div>
         <div class="grp">
         <h3 class="sub">Your design</h3>
@@ -499,7 +542,6 @@ addEventListener('error', ev => {
     <div id="status" role="status" aria-live="polite">Loading…</div>
     <div id="progress" hidden><div id="progressText">Building beads…</div><div class="track"><div id="progressBar"></div></div></div>
     <div id="empty" hidden>Type a name in the box above to see your beads.<br><small>One bead per letter, one cord per line.</small></div>
-    <div id="done" role="status" aria-live="polite" hidden><button class="ghost small x" id="doneClose" title="Close" aria-label="Close this note">×</button><b id="doneTitle"></b><div id="doneFil"></div><ol id="doneSteps"></ol><p class="terms">You may sell the beads you print. Do not upload the exported files (3MF or STL) to MakerWorld or any other model-sharing site that pays or rewards uploads, and do not share or sell the files for profit.</p></div>
     <div id="modebtns" role="group" aria-label="Preview">
       <button data-mode="strung" title="Preview the beads threaded on the cord">On cord</button>
       <button data-mode="plate" title="Preview the build plate exactly as it will be exported">Build plate</button>
@@ -563,18 +605,44 @@ addEventListener('error', ev => {
   </main>
 </div>
 <div id="colPop" role="dialog" aria-label="Choose a colour" hidden><div class="grid"></div><div class="foot"><span class="name"></span><button class="ghost small" type="button" id="colCustom" title="Pick any colour">Custom…</button></div></div>
-<dialog id="projDlg" aria-labelledby="projTitle">
-  <form id="projForm" method="dialog">
-    <h2 id="projTitle">Project name</h2>
-    <p class="hint">Goes in the file name, e.g. an order number or customer. Leave empty for none.</p>
-    <input id="projName" type="text" maxlength="40" autocomplete="off" placeholder="order 13 Mia">
-    <label class="projDate"><input type="checkbox" id="projDate" checked> Add today's date</label>
-    <p class="hint" id="projFile"></p>
-    <div class="btns">
-      <button type="button" class="ghost" id="projCancel">Cancel</button>
-      <button type="submit" id="projOk">Export</button>
+<dialog id="done" aria-labelledby="doneHeading">
+  <div class="doneWrap">
+    <button type="button" class="ghost small x" id="doneClose" title="Close (Esc)" aria-label="Close">×</button>
+    <div id="exportSetup">
+      <form id="projForm">
+        <h2 id="doneHeading">Export 3MF</h2>
+        <p class="hint" id="expSub">Check your printer and file name before downloading.</p>
+        <div class="expCard">
+          <div class="row wide"><label for="expPlate">Printer</label><select id="expPlate"></select></div>
+          <div class="row" id="expCustomPlate" style="display:none"><label for="expPlateW">Plate W × D (mm)</label>
+            <input type="number" id="expPlateW" min="50" max="1000" step="1" value="200" aria-label="Plate width (mm)"><input type="number" id="expPlateD" min="50" max="1000" step="1" value="200" aria-label="Plate depth (mm)"></div>
+          <div class="row wide exp3mfOnly"><label for="expFmt">Slicer</label><select id="expFmt"></select></div>
+          <div class="row wide exp3mfOnly expBblRow"><label for="expBblPrinter">Bambu model</label><select id="expBblPrinter"></select></div>
+          <div class="row wide exp3mfOnly expBblRow"><label for="expBedType">Plate surface</label><select id="expBedType"></select></div>
+          <div class="row wide" id="expFaceDownRow"><span></span><label class="check" title="Turns every bead over so the letter face prints on the bed and comes out smooth"><input type="checkbox" id="expFaceDown"> Print face down (smooth letter face)</label></div>
+          <div class="hint" id="expSummary"></div>
+        </div>
+        <div class="expFile">
+          <label class="projLbl" for="projName">Project name (optional, goes in the file name)</label>
+          <input id="projName" type="text" maxlength="40" autocomplete="off" placeholder="Optional, e.g. order 13 Mia">
+          <label class="projDate"><input type="checkbox" id="projDate" checked> Add today's date</label>
+          <p class="hint" id="projFile"></p>
+        </div>
+        <p class="hint err" id="expErr" hidden></p>
+        <div class="btns">
+          <button type="button" class="ghost" id="projCancel">Cancel</button>
+          <button type="submit" id="projOk">Export 3MF</button>
+        </div>
+      </form>
     </div>
-  </form>
+    <div id="exportResult" aria-live="polite" hidden>
+      <b id="doneTitle"></b>
+      <div id="doneFil"></div>
+      <ol id="doneSteps"></ol>
+      <div class="ask"><b>♥ Could you help me out?</b><p>If StrungCharms was useful, please like, rate and download my model on MakerWorld. It is free for you, and it really helps me earn rewards to keep this going.</p><a id="doneMw" href="https://makerworld.com/en/@user_4006107580" target="_blank" rel="noopener">Like &amp; rate on MakerWorld</a></div>
+      <p class="terms">You may sell the beads you print. Do not upload the exported files (3MF or STL) to MakerWorld or any other model-sharing site that pays or rewards uploads, and do not share or sell the files for profit.</p>
+    </div>
+  </div>
 </dialog>
 <dialog id="textDlg" aria-labelledby="textTitle">
   <form id="textForm" method="dialog">
@@ -619,7 +687,7 @@ addEventListener('error', ev => {
   <ol>
     <li>Type a name in the box at the top. Each letter becomes a bead.</li>
     <li>Add spacer beads and emoji from their tabs, then go through Bead &amp; cord, Letter and Colours.</li>
-    <li>Under Printer &amp; export, pick your printer and slicer, then press Export 3MF.</li>
+    <li>Press <b>Export 3MF</b>, pick your printer and slicer in the popup, and download the file.</li>
     <li>Open the downloaded file in your slicer, load the filament colours, slice and print.</li>
     <li>Thread the beads on the cord and knot both ends.</li>
   </ol>
@@ -647,7 +715,7 @@ addEventListener('error', ev => {
   <dl>
     <dt>Click a bead</dt><dd>Select it to change, colour, move, duplicate or delete it</dd>
     <dt>Drag a bead</dt><dd>Reorder it, also onto another cord</dd>
-    <dt>Drag from Spacer beads</dt><dd>Drop an spacer bead straight onto the cord</dd>
+    <dt>Drag from Spacer beads</dt><dd>Drop a spacer bead straight onto the cord</dd>
     <dt><kbd>←</kbd> / <kbd>→</kbd></dt><dd>Move the selected bead</dd>
     <dt><kbd>Del</kbd> / <kbd>Backspace</kbd></dt><dd>Delete the selected bead</dd>
     <dt><kbd>Esc</kbd></dt><dd>Deselect the bead, or close a window like this one</dd>
@@ -1036,6 +1104,12 @@ function syncUi() {
   const d = defaults();
   document.querySelectorAll('details.adv').forEach(a => a.classList.toggle('chg', [...a.querySelectorAll('input[id], select[id]')]
     .some(el => el.id in d && (typeof d[el.id] === 'number' ? Math.abs(p[el.id] - d[el.id]) > 1e-9 : p[el.id] !== d[el.id]))));
+  const dbl = p.backLetter && p.letterMode !== 'raised';
+  document.querySelectorAll('#quickStyles [data-style]').forEach(b => {
+    const on = p.holeAxis === b.dataset.axis && (b.dataset.sides === '2') === dbl;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on);
+  });
 }
 
 /* ---------------- 2D geometry (Clipper) ---------------- */
@@ -2193,7 +2267,8 @@ $('shotDlg').onclick = ev => { // click outside the window
   if (ev.clientX < r.left || ev.clientX > r.right || ev.clientY < r.top || ev.clientY > r.bottom) $('shotDlg').close();
 };
 // the same for every window: Close button, click outside, Esc
-for (const d of document.querySelectorAll('dialog')) d.addEventListener('keydown', ev => { if (ev.key === 'Escape') { ev.preventDefault(); ev.stopPropagation(); d.close(); } }); // stop: Esc closes the window, not the bead editor behind it
+for (const d of document.querySelectorAll('dialog')) d.addEventListener('keydown', ev => { if (ev.key === 'Escape') { ev.preventDefault(); ev.stopPropagation(); if (!d.dataset.busy) d.close(); } }); // stop: Esc closes the window, not the bead editor behind it
+$('done').addEventListener('cancel', ev => { if ($('done').dataset.busy) ev.preventDefault(); });
 const openHelp = () => { $('helpDlg').showModal(); $('helpDlg').scrollTop = 0; }; // focus lands on Close at the bottom: start at the top
 $('helpBtn').onclick = openHelp;
 
@@ -3222,7 +3297,10 @@ function onChange(id) {
     if (f && f !== $('fmt').value) { $('fmt').value = f; say = `Slicer set to ${f === 'prusa' ? 'PrusaSlicer' : 'Bambu Studio'} to match the printer. Change it under Printer & export if you use another one.`; }
   }
   if (id === 'font') lostFont = false;
-  if (id) $('done').hidden = true; // the export note is about the file as it was
+  if (id && $('done').open) {
+    if (!$('exportResult').hidden) $('done').close();
+    else if (!$('exportSetup').hidden) syncExpDlg();
+  }
   if (id === 'sizePreset' && $('sizePreset').value !== 'custom') { $('diameter').value = $('sizePreset').value; $('diameterR').value = $('sizePreset').value; }
   if (id === 'diameter') { const v = String(parseFloat($('diameter').value)); $('sizePreset').value = [...$('sizePreset').options].some(o => o.value === v) ? v : 'custom'; }
   if (id === 'holeD' || id === 'holeW' || id === 'holeShape') $('cord').value = matchCord();
@@ -3433,32 +3511,63 @@ const fname = (p, project, dated) => {
   const d = new Date(), ymd = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
   return ['strungcharms', safeName(p.name.replace(/\[[^\]]*\]|\{[^}]*\}/g, '').trim() || 'name'), project && safeName(project), dated && ymd].filter(Boolean).join('_');
 };
-// asks for a project name (and whether to add the date) before an export; resolves to { project, dated }, or null when cancelled.
-// The last name is offered again, since several exports usually belong to one order.
-function askProject(ext) {
-  const dlg = $('projDlg'), inp = $('projName'), date = $('projDate');
-  try { inp.value = localStorage.getItem('strung.project') || ''; } catch {}
-  date.checked = true; // the date is on unless turned off for this export
-  const preview = () => { $('projFile').textContent = fname(readParams(), inp.value.trim(), date.checked) + ext; };
-  inp.oninput = date.onchange = preview; preview();
-  dlg.showModal(); inp.select();
-  return new Promise(done => {
-    let ok = false; // set by Export; Cancel, Esc and closing leave it false
-    $('projCancel').onclick = () => dlg.close();
-    $('projForm').onsubmit = () => { ok = true; };
-    dlg.addEventListener('close', () => {
-      if (!ok) return done(null);
-      const v = inp.value.trim();
-      try { localStorage.setItem('strung.project', v); } catch {}
-      done({ project: v, dated: date.checked });
-    }, { once: true });
-  });
+const NOTHING = 'Nothing to export yet: type a name in the box at the top first.';
+let expKind = '3mf';
+function updateExpFilename(kind = expKind) {
+  $('projFile').textContent = fname(readParams(), $('projName').value.trim(), $('projDate').checked) + (kind === 'stl' ? '_stl.zip' : '.3mf');
 }
-// an export that fails says so in the status line (and never leaves "Writing…" behind)
-const exporting = (what, fn) => async () => {
-  try { await fn(); } catch (e) { console.error(e); status(`${what} export failed: ${e?.message || e}`, true); }
-};
-// after an export: what was saved and what to do with it, with the filament each slot needs
+function syncExpDlg(kind = expKind) {
+  const p = readParams(), is3mf = kind !== 'stl';
+  $('expPlate').value = p.plate;
+  $('expPlateW').value = p.plateW;
+  $('expPlateD').value = p.plateD;
+  $('expFmt').value = p.fmt;
+  $('expBblPrinter').value = p.bblPrinter;
+  $('expBedType').value = p.bedType;
+  $('expFaceDown').checked = !!p.faceDown;
+  $('expCustomPlate').style.display = p.plate === 'custom' ? '' : 'none';
+  document.querySelectorAll('#done .exp3mfOnly').forEach(el => el.style.display = is3mf ? '' : 'none');
+  document.querySelectorAll('#done .expBblRow').forEach(el => el.style.display = is3mf && p.fmt === 'bambu' ? '' : 'none');
+  $('expFaceDownRow').style.display = p.letterMode === 'raised' ? 'none' : '';
+  const items = built?.items || [];
+  let msg = '';
+  if (items.length) {
+    const total = items.length * Math.max(1, p.clones | 0);
+    const lay = layout(withClones(items, p), p);
+    if (lay.overflow) msg = 'A bead is larger than the plate: choose a bigger printer or smaller Bead size.';
+    else if (!lay.plate) msg = `${total} bead${total > 1 ? 's' : ''}, free layout.`;
+    else msg = `${total} bead${total > 1 ? 's' : ''} on ${lay.plates.length} plate${lay.plates.length > 1 ? 's' : ''}.`;
+  }
+  if (is3mf) {
+    const bk = bblKey(p), bp = bk && window.BBL_PROFILES?.printers[bk];
+    const prof = p.fmt === 'prusa' ? 'Pre-painted for PrusaSlicer.'
+      : bp ? `Ready to slice for ${bp.cfg.printer_settings_id ?? BBL_PROFILES.base.cfg.printer_settings_id}.`
+      : 'Beads and colours only (choose printer in slicer).';
+    msg = [msg, prof].filter(Boolean).join(' ');
+  }
+  $('expSummary').textContent = msg;
+  updateExpFilename(kind);
+}
+function openExportDlg(kind) {
+  if (!$('name').value.trim()) return status(NOTHING, true);
+  expKind = kind;
+  const is3mf = kind !== 'stl';
+  $('doneHeading').textContent = is3mf ? 'Export 3MF' : 'Export STLs (zip)';
+  $('expSub').textContent = is3mf ? 'Choose your printer and check the file name before downloading.' : 'Choose your plate size and file name before downloading.';
+  $('projOk').textContent = is3mf ? 'Export 3MF' : 'Export STLs (zip)';
+  $('expErr').hidden = true; $('expErr').textContent = '';
+  try { $('projName').value = localStorage.getItem('strung.project') || ''; } catch {}
+  $('projDate').checked = true;
+  $('exportSetup').hidden = false;
+  $('exportResult').hidden = true;
+  $('done').setAttribute('aria-labelledby', 'doneHeading');
+  syncExpDlg(kind);
+  selected = null; showSelection();
+  if (!$('done').open) $('done').showModal();
+  $('done').scrollTop = 0;
+  $('expPlate').focus();
+}
+// after an export: reuse the popup and swap its content to the done notice
 function exportDone(file, items, p, stl) {
   const lay = layout(withClones(items, p), p), np = Math.max(1, lay.plates.length), nb = lay.placed.length;
   const slots = new Map(), put = (n, hex, what) => { if (!slots.has(n)) slots.set(n, [hex, []]); if (!slots.get(n)[1].includes(what)) slots.get(n)[1].push(what); };
@@ -3468,7 +3577,7 @@ function exportDone(file, items, p, stl) {
     if (it.letter.idx.length) put(partExt(it, 'letter', p), ownColor(it, 'letter') || p.letterColor, ownColor(it, 'letter') ? 'own colour' : 'letters');
     if (it.moat?.idx.length) put(partExt(it, 'moat', p), p.moatColor, 'outlines');
   }
-  $('doneTitle').textContent = `Downloaded ${file}`;
+  $('doneTitle').textContent = `Export done: ${file} is downloaded`;
   const fil = $('doneFil'); fil.textContent = `${nb} bead${nb > 1 ? 's' : ''} on ${np} plate${np > 1 ? 's' : ''}. Filament slots:`;
   [...slots].sort((a, b) => a[0] - b[0]).forEach(([n, [hex, what]], i) => { const dot = document.createElement('i'); dot.style.background = hex; fil.append(i ? ', ' : ' ', dot, `${n} ${what.join(' + ')}`); });
   const app = p.fmt === 'prusa' ? 'PrusaSlicer' : bblKey(p) ? 'Bambu Studio' : 'your slicer';
@@ -3477,44 +3586,79 @@ function exportDone(file, items, p, stl) {
        bblKey(p) ? 'The printer, plates and colours are already set. Load the filaments in the slots above.' : 'Choose your printer there, and load the filaments in the slots above.',
        np > 1 ? `Slice and print each of the ${np} plates.` : 'Slice and print.'];
   $('doneSteps').replaceChildren(...steps.map(t => Object.assign(document.createElement('li'), { textContent: t })));
-  selected = null; showSelection(); // the bead editor would sit on top of the note
-  $('done').hidden = false;
+  selected = null; showSelection(); // the bead editor would sit behind the dialog
+  $('exportSetup').hidden = true;
+  $('exportResult').hidden = false;
+  $('done').setAttribute('aria-labelledby', 'doneTitle');
+  if (!$('done').open) $('done').showModal();
+  $('done').scrollTop = 0;
+  $('doneClose').focus();
 }
-$('doneClose').onclick = () => $('done').hidden = true;
-const NOTHING = 'Nothing to export yet: type a name in the box at the top first.';
-$('exp3mf').onclick = exporting('3MF', async () => {
-  const ask = await askProject('.3mf'); if (!ask) return;
-  if (!M) await manifoldReady;
-  if (!M) throw new Error(manifoldErr);
-  const { items, p } = await currentItems();
-  if (!items.length) return status(NOTHING, true);
-  status('Writing 3MF…');
-  const file = fname(p, ask.project, ask.dated);
-  await export3mf(items, p, file);
-  status(`3MF exported (${items.length * Math.max(1, p.clones | 0)} beads).`);
-  exportDone(file + '.3mf', items, p);
-});
-$('expStl').onclick = exporting('STL', async () => {
-  const ask = await askProject('_stl.zip'); if (!ask) return;
-  if (!M) await manifoldReady;
-  if (!M) throw new Error(manifoldErr);
-  const { items, p } = await currentItems();
-  if (!items.length) return status(NOTHING, true);
-  status('Writing STLs…');
-  const zip = new JSZip(); const _f = zip.file.bind(zip); zip.file = (n, d) => _f(n, d, { createFolders: false });
-  const all = layout(withClones(items, p), p).placed;
-  for (const [key, label] of PARTS) {
-    const ms = all.map(pl => xfMesh(pl.item[key] || EMPTY, pl)).filter(m => m.idx.length);
-    if (!ms.length) continue;
-    const pos = new Float32Array(ms.reduce((a, m) => a + m.pos.length, 0)), idx = new Uint32Array(ms.reduce((a, m) => a + m.idx.length, 0));
-    let po = 0, io = 0;
-    for (const m of ms) { pos.set(m.pos, po); for (let i = 0; i < m.idx.length; i++) idx[io + i] = m.idx[i] + po / 3; po += m.pos.length; io += m.idx.length; }
-    zip.file(label.toLowerCase().replace(/\s+/g, '_') + '.stl', stlBinary({ pos, idx }));
+const closeDone = () => { if (!$('done').dataset.busy) $('done').close(); };
+$('doneClose').onclick = closeDone;
+$('projCancel').onclick = closeDone;
+$('done').addEventListener('click', ev => { if (ev.target === $('done')) closeDone(); });
+for (const [expId, masterId] of [['expPlate', 'plate'], ['expPlateW', 'plateW'], ['expPlateD', 'plateD'], ['expFmt', 'fmt'], ['expBblPrinter', 'bblPrinter'], ['expBedType', 'bedType'], ['expFaceDown', 'faceDown']]) {
+  $(expId).addEventListener('input', () => {
+    const src = $(expId), dst = $(masterId);
+    if (dst.type === 'checkbox') dst.checked = src.checked; else dst.value = src.value;
+    onChange(masterId);
+    syncExpDlg();
+  });
+}
+$('projName').addEventListener('input', () => updateExpFilename());
+$('projDate').addEventListener('change', () => updateExpFilename());
+$('exp3mf').onclick = () => openExportDlg('3mf');
+$('expStl').onclick = () => openExportDlg('stl');
+$('projForm').addEventListener('submit', async ev => {
+  ev.preventDefault();
+  const dlg = $('done');
+  if (dlg.dataset.busy) return;
+  const project = $('projName').value.trim(), dated = $('projDate').checked, is3mf = expKind !== 'stl';
+  try { localStorage.setItem('strung.project', project); } catch {}
+  dlg.dataset.busy = '1';
+  $('projOk').disabled = $('projCancel').disabled = true;
+  $('projOk').textContent = 'Exporting…';
+  $('expErr').hidden = true;
+  await nextFrame();
+  try {
+    if (!M) await manifoldReady;
+    if (!M) throw new Error(manifoldErr);
+    const { items, p } = await currentItems();
+    if (!items.length) throw new Error(NOTHING);
+    if (is3mf) {
+      status('Writing 3MF…');
+      const file = fname(p, project, dated);
+      await export3mf(items, p, file);
+      status(`3MF exported (${items.length * Math.max(1, p.clones | 0)} beads).`);
+      exportDone(file + '.3mf', items, p);
+    } else {
+      status('Writing STLs…');
+      const zip = new JSZip(); const _f = zip.file.bind(zip); zip.file = (n, d) => _f(n, d, { createFolders: false });
+      const all = layout(withClones(items, p), p).placed;
+      for (const [key, label] of PARTS) {
+        const ms = all.map(pl => xfMesh(pl.item[key] || EMPTY, pl)).filter(m => m.idx.length);
+        if (!ms.length) continue;
+        const pos = new Float32Array(ms.reduce((a, m) => a + m.pos.length, 0)), idx = new Uint32Array(ms.reduce((a, m) => a + m.idx.length, 0));
+        let po = 0, io = 0;
+        for (const m of ms) { pos.set(m.pos, po); for (let i = 0; i < m.idx.length; i++) idx[io + i] = m.idx[i] + po / 3; po += m.pos.length; io += m.idx.length; }
+        zip.file(label.toLowerCase().replace(/\s+/g, '_') + '.stl', stlBinary({ pos, idx }));
+      }
+      const file = fname(p, project, dated) + '_stl.zip';
+      download(await zip.generateAsync({ type: 'blob', compression: 'DEFLATE' }), file);
+      status('STLs exported.');
+      exportDone(file, items, p, true);
+    }
+  } catch (e) {
+    console.error(e);
+    const msg = e?.message === NOTHING ? NOTHING : `${is3mf ? '3MF' : 'STL'} export failed: ${e?.message || e}`;
+    status(msg, true);
+    $('expErr').textContent = msg; $('expErr').hidden = false;
+  } finally {
+    delete dlg.dataset.busy;
+    $('projOk').disabled = $('projCancel').disabled = false;
+    $('projOk').textContent = is3mf ? 'Export 3MF' : 'Export STLs (zip)';
   }
-  const file = fname(p, ask.project, ask.dated) + '_stl.zip';
-  download(await zip.generateAsync({ type: 'blob', compression: 'DEFLATE' }), file);
-  status('STLs exported.');
-  exportDone(file, items, p, true);
 });
 document.querySelectorAll('[data-ins]').forEach(b => b.onclick = () => {
   if (b.dataset.dragged) return;
@@ -3562,6 +3706,18 @@ function randomEmoji(groups) {
   for (let i = all.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [all[i], all[j]] = [all[j], all[i]]; }
   return [0, 15, 30, 45].map(k => all.slice(k, k + 15).map(newEmojiTok).join('')).filter(Boolean).join('\n');
 }
+document.querySelectorAll('#quickStyles [data-style]').forEach(b => b.onclick = () => {
+  if (histTimer) snap();
+  $('holeAxis').value = b.dataset.axis;
+  const dbl = b.dataset.sides === '2';
+  $('backLetter').checked = dbl;
+  let switched = false;
+  if (dbl && $('letterMode').value === 'raised') { $('letterMode').value = 'inlay'; switched = true; }
+  const mt = Math.ceil(minThick(readParams()) * 2) / 2;
+  if (parseFloat($('thick').value) < mt) { $('thick').value = mt; $('thickR').value = mt; }
+  say = switched ? 'Style updated (switched letter style to Inlay so both sides print flat).' : `Style: ${b.textContent.trim()}.`;
+  onChange(); snap();
+});
 document.querySelectorAll('[data-set]').forEach(b => b.onclick = () => {
   snap(); // keep the old name as its own undo step
   const k = b.dataset.set;
@@ -3767,6 +3923,7 @@ $('turnGrid').addEventListener('change', e => {
   onChange('turn');
 });
 buildControls();
+for (const [expId, masterId] of [['expPlate', 'plate'], ['expFmt', 'fmt'], ['expBblPrinter', 'bblPrinter'], ['expBedType', 'bedType']]) $(expId).innerHTML = $(masterId).innerHTML;
 // ticking Outline makes the letter the bead colour, on the bead's filament slot (white bead, black outline, white
 // letter), so it needs no extra filament; the letter colour can still be changed after. Unticking gives the letter
 // the outline's colour, so the letter keeps the contrast the outline had, on a slot of its own.

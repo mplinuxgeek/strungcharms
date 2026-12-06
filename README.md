@@ -60,7 +60,7 @@ One filament only? Choose **Engraved** under Letter and set every filament slot 
   - **3MF for Bambu Studio / OrcaSlicer**, pre-painted or as separate parts per colour. Bambu projects are set up for the A1 mini, A1, P1S, X1 Carbon, P2S and H2S.
   - **3MF for PrusaSlicer**. Picking a Prusa printer selects it.
   - **STLs** (zip), one file per colour, for other slicers
-  - after an export, a note lists the filament each slot needs and the next steps in the slicer
+  - after an export, a note lists the filament each slot needs and the next steps in the slicer, with a link to like, rate and download the model on MakerWorld
 - **Phones and tablets:** on a narrow screen the top bar shrinks to the title, undo, **Export 3MF** and a **☰** menu that holds the quick sets and the other buttons, so the preview keeps its room. Tap a bead to edit it; drag to reorder.
 - **Help:** press **?** (or the ? button in the preview) for how it works and the full list of shortcuts and mouse controls. The settings tabs take ← / → / Home / End.
 - **Share:** every setting is kept in the page URL. **Copy link** shares a design; the link carries `?shared`, so it opens straight on the design without the setup wizard. Your design is also remembered in the browser, so it survives a reload.
