@@ -2,8 +2,8 @@
 // Exports sets of beads as Bambu 3MF files, in four variants (vertical / horizontal cord hole, letters on one side / both
 // sides) for each Bambu printer. Single-sided plates print face down (the letter face on the bed, so it comes out smooth);
 // double-sided ones print face up. Letter beads are always 50 mm across and 14 mm thick; the script stops if a set is not.
-//   charset: the full character set (A to Z, 0 to 9, symbols, a stock of emoji) plus one of every spacer bead, which go
-//            on their own plate; every other setting is the page default
+//   charset: the full character set (A to Z, 0 to 9, symbols including apostrophes/punctuation, 2026–2028 year beads,
+//            and a stock of emoji) plus one of every spacer bead, which go on their own plate; every other setting is the page default
 //   emoji:   a big set of emoji faces, hearts and more, with the settings of the share link in SETS below
 //
 //   node tools/export_charset.mjs [output dir] [--printer a1,p1s,x1c,p2s,h2s] [--set charset,emoji]
@@ -31,7 +31,8 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 // Bambu model (the page's #bblPrinter value) -> file name part
 const PRINTERS = { a1: 'a1', p1s: 'p1s', x1c: 'x1c', p2s: 'p2s', h2s: 'h2s' };
 // one cord per line; one of every spacer bead is added as the last cord
-const LINES = ['ABCDEFGHIJKLM', 'NOPQRSTUVWXYZ', '0123456789', '!@#$?&*=-',
+const LINES = ['ABCDEFGHIJKLM', 'NOPQRSTUVWXYZ', '0123456789', "!@#$?&*=-'’.,+/",
+  "<2026><'26><20\\n26><2027><'27><20\\n27><2028><'28><20\\n28>",
   '😀😁🤣🫠🥰😍🤩😘😋😛😜🤪😝🤗🤭',
   '🤑🤗🤭🫣🤫🤐🤨😏😬🤥🤢🤮🥶🥵🥴',
   '🥳😎😮😲😳🥹😺😻🙈🙉🙊💔💯👌🤌',
