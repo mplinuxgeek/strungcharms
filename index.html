@@ -3127,10 +3127,12 @@ async function export3mf(items, p, filename) {
   download(blob, filename + '.3mf');
 }
 // process changes from the system preset, suited to small solid beads: 2 walls with an alternating extra wall
-// (which needs "Ensure vertical shell thickness" at partial) and 10% gyroid infill. Bambu Studio lists them as changed.
+// (which needs "Ensure vertical shell thickness" at partial), 10% gyroid infill, and 4 top color penetration layers
+// (1 below the 5 top shell layers so the first top shell bridges solidly over the 10% infill). Bambu Studio lists them as changed.
 const BBL_PROCESS = {
   wall_loops: '2', alternate_extra_wall: '1', ensure_vertical_shell_thickness: 'partial',
   sparse_infill_density: '10%', sparse_infill_pattern: 'gyroid', skin_infill_density: '10%', skeleton_infill_density: '10%',
+  top_color_penetration_layers: '4',
 };
 // full project_settings.config: flattened system presets plus BBL_PROCESS (so Bambu Studio selects the system presets),
 // one Bambu PLA Basic per filament slot in the page colours, chosen bed type and a prime tower position per plate
