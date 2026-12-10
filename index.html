@@ -120,6 +120,22 @@
   #emojiList button[hidden], #emojiList section[hidden] { display: none; }
   #emojiList h3 { font-size: 12px; margin: 10px 0 4px; color: var(--muted); font-weight: 600; }
   #emojiList .grid { display: grid; grid-template-columns: repeat(auto-fill, 34px); gap: 2px; }
+  /* social tab: mode toggle and note on the left, live-tinted bead thumbnails on the right */
+  .pane[data-tab="social"] .sec { columns: auto; display: grid; grid-template-columns: minmax(0, 320px) 1fr; column-gap: 28px; align-items: start; }
+  @media (max-width: 1000px) { .pane[data-tab="social"] .sec { display: block; } }
+  #socialMode { display: inline-flex; gap: 4px; background: #14151a; border: 1px solid var(--line); border-radius: 8px; padding: 3px; margin-bottom: 6px; }
+  #socialMode button { height: 28px; padding: 0 11px; font-size: 12px; border: 0; border-radius: 6px; background: transparent; color: var(--muted); font-weight: 500; }
+  #socialMode button:hover { color: var(--text); }
+  #socialMode button.on { background: var(--accent); color: #fff; font-weight: 600; }
+  #socialGrid { margin-top: 0; gap: 6px; }
+  #socialGrid button.thumb { display: inline-flex; align-items: center; justify-content: center; }
+  .siBead { width: 38px; height: 38px; border-radius: 50%; background: var(--c-bead); display: flex; align-items: center; justify-content: center; box-shadow: inset 0 -1px 0 #0004, 0 0 0 1px #0008; pointer-events: none; transition: width .12s, height .12s, border-radius .12s, background-color .12s; }
+  .siGlyph { width: 22px; height: 22px; background: var(--c-letter); -webkit-mask: var(--ic) center / contain no-repeat; mask: var(--ic) center / contain no-repeat; pointer-events: none; transition: width .12s, height .12s; }
+  .sq:not(.spacer) .siBead { border-radius: 22%; }
+  .spacer .siBead { width: 30px; height: 30px; border-radius: 50%; background: var(--c-new); }
+  .spacer .siGlyph { width: 17px; height: 17px; }
+  #palGhost { display: flex; align-items: center; justify-content: center; }
+  #palGhost .siBead { transform: scale(1.2); }
   /* emoji tab: the hint and search on the left, the emoji beside them, 27 to a row */
   .pane[data-tab="emoji"] .sec { columns: auto; display: grid; grid-template-columns: minmax(0, 380px) auto; grid-template-rows: auto 1fr; column-gap: 32px; align-items: start; }
   .pane[data-tab="emoji"] #emojiList { grid-column: 2; grid-row: 1 / span 2; width: min(970px, 100%); }
@@ -347,7 +363,7 @@ addEventListener('error', ev => {
       </div><p class="terms">You may sell the beads you print. Do not upload the exported files (3MF or STL) to MakerWorld or any other model-sharing site that pays or rewards uploads, and do not share or sell the files for profit.</p></div>
     </div>
     <div id="firstHint" class="hint" role="note" hidden><span><b>Start here:</b> type a name in the box above, pick a <b>Quick style</b> below it, adjust the tabs, then press <b>Export 3MF</b> to choose your printer and download.</span><button class="ghost small" id="firstHintWiz">Setup wizard</button><button class="ghost small" id="firstHintOk">Got it</button></div>
-    <nav id="tabs" aria-label="Settings"><div role="tablist" aria-label="Settings sections"><button data-tab="extras" role="tab" title="Add spacer beads to the name">Spacer beads</button><button data-tab="emoji" role="tab" title="Add emoji beads to the name">Emoji</button><span class="tabsep" aria-hidden="true"></span><button data-tab="bead" role="tab" title="Shape, size and thickness of the beads, and the cord they go on">Bead &amp; cord</button><button data-tab="letter" role="tab" title="Font and letter style">Letter</button><button data-tab="colours" role="tab" title="Colours and filament slots">Colours</button><span class="tabsep" aria-hidden="true"></span><button data-tab="export" role="tab" title="Printer, export, and saving your design">Printer &amp; export</button></div><button id="tabHide" class="hide" title="Hide settings (click a tab to reopen)" aria-label="Hide settings">▴</button></nav>
+    <nav id="tabs" aria-label="Settings"><div role="tablist" aria-label="Settings sections"><button data-tab="extras" role="tab" title="Add spacer beads to the name">Spacer beads</button><button data-tab="social" role="tab" title="Add social media and brand icons as letter beads or spacer beads">Social</button><button data-tab="emoji" role="tab" title="Add emoji beads to the name">Emoji</button><span class="tabsep" aria-hidden="true"></span><button data-tab="bead" role="tab" title="Shape, size and thickness of the beads, and the cord they go on">Bead &amp; cord</button><button data-tab="letter" role="tab" title="Font and letter style">Letter</button><button data-tab="colours" role="tab" title="Colours and filament slots">Colours</button><span class="tabsep" aria-hidden="true"></span><button data-tab="export" role="tab" title="Printer, export, and saving your design">Printer &amp; export</button></div><button id="tabHide" class="hide" title="Hide settings (click a tab to reopen)" aria-label="Hide settings">▴</button></nav>
   </header>
   <div id="panel">
     <section class="pane" data-tab="bead" role="tabpanel" hidden>
@@ -420,6 +436,19 @@ addEventListener('error', ev => {
         <div class="row wide"><span></span><label class="check" title="Puts the letter on the bottom face as well, so the bead reads from both sides. Inlay and Engraved only; raised letters stay on the top."><input type="checkbox" id="backLetter"> Double-sided: letter on the top and bottom (inlay / engraved)</label></div>
         <div class="row wide"><span></span><label class="check"><input type="checkbox" id="blankSpace"> Spaces become blank beads</label></div>
         <details class="adv" id="advLetter"><summary>Advanced</summary></details>
+      </div>
+    </section>
+    <section class="pane" data-tab="social" role="tabpanel" hidden>
+      <div class="sec">
+        <div>
+          <div id="socialMode" role="group" aria-label="Insert social icon as">
+            <button type="button" data-socmode="letter" class="on" aria-pressed="true">Letter bead</button>
+            <button type="button" data-socmode="spacer" aria-pressed="false">Spacer bead</button>
+          </div>
+          <div class="hint" id="socialHint">Click an icon to add it where the cursor is in the name box, or drag it onto the cord. As a letter bead, it matches your Bead &amp; cord shape and size (e.g. <code>[instagram]</code>).</div>
+          <div class="hint">Brand logos are trademarks of their owners: fine for personal charms, check before selling.</div>
+        </div>
+        <div id="socialGrid" class="btns"></div>
       </div>
     </section>
     <section class="pane" data-tab="emoji" role="tabpanel" hidden>
@@ -686,7 +715,7 @@ addEventListener('error', ev => {
   <h3>How it works</h3>
   <ol>
     <li>Type a name in the box at the top. Each letter becomes a bead.</li>
-    <li>Add spacer beads and emoji from their tabs, then go through Bead &amp; cord, Letter and Colours.</li>
+    <li>Add spacer beads, social icons and emoji from their tabs, then go through Bead &amp; cord, Letter and Colours.</li>
     <li>Press <b>Export 3MF</b>, pick your printer and slicer in the popup, and download the file.</li>
     <li>Open the downloaded file in your slicer, load the filament colours, slice and print.</li>
     <li>Thread the beads on the cord and knot both ends.</li>
@@ -694,7 +723,7 @@ addEventListener('error', ev => {
   <h3>Name</h3>
   <dl>
     <dt><kbd>Enter</kbd></dt><dd>Start the next cord</dd>
-    <dt><kbd>[heart]</kbd></dt><dd>Extra and icon beads go in brackets</dd>
+    <dt><kbd>[heart]</kbd></dt><dd>Extra and icon beads go in brackets (e.g. <kbd>[instagram]</kbd> as a letter bead, <kbd>[instagram-bead]</kbd> as a spacer)</dd>
     <dt><kbd>&lt;20\n27&gt;</kbd></dt><dd>Several characters on one bead; <kbd>\n</kbd> starts a new row. Or press <b>+ Text bead</b> beside the name box (or <b>Text…</b> in the bead editor) and type them, with Enter for a new row</dd>
   </dl>
   <h3>Anywhere</h3>
@@ -834,14 +863,20 @@ async function loadFont(key) {
 /* ---------------- icons ---------------- */
 const SI = 'https://cdn.jsdelivr.net/npm/simple-icons@15.22.0/icons/';
 const MDI = 'https://cdn.jsdelivr.net/npm/@mdi/svg@7.4.47/svg/';
+const svgDataUrl = svg => 'data:image/svg+xml,' + encodeURIComponent(svg).replace(/'/g, '%27');
+const CUSTOM_ICONS = {
+  nfinity: '<svg role="img" viewBox="0 0 449.16058 201.80974" xmlns="http://www.w3.org/2000/svg"><title>Nfinity</title><g transform="translate(-33.736432,-43.792393)"><path fill="#000" d="m 109.42771,244.91126 c -0.44798,-0.39592 -2.29255,-1.97001 -4.09904,-3.49798 -4.12816,-3.49169 -12.276918,-11.45965 -16.505788,-16.13958 -8.93063,-9.88318 -17.28335,-20.92187 -24.20505,-31.98861 -24.22093,-38.72558 -35.30865,-80.60555 -29.25534,-110.501823 1.96772,-9.718203 5.79031,-18.090089 11.43557,-25.045085 1.94211,-2.392695 6.02102,-6.258057 8.35524,-7.917817 4.25226,-3.023579 9.96568,-5.079412 16.10053,-5.793368 4.05064,-0.471402 13.3308,-0.200542 18.0863,0.527883 32.704698,5.009559 78.748038,26.6355 138.773948,65.18028 17.64196,11.32853 40.8752,27.38387 51.19688,35.37963 2.9229,2.26425 12.02642,8.71591 16.75302,11.87285 25.93279,17.32081 50.06419,27.72743 71.48551,30.82799 9.65175,1.39702 19.43318,1.11972 27.90491,-0.79109 6.975,-1.57322 15.64253,-5.14012 19.59836,-8.0652 17.55623,-12.98173 23.04631,-42.45861 14.80596,-79.495011 -3.29803,-14.823063 -9.08362,-30.489846 -15.9246,-43.122214 -1.64017,-3.028697 -4.82868,-8.364311 -7.19319,-12.036991 -1.26236,-1.960775 8.77578,7.017092 15.72002,14.059602 10.06688,10.209329 17.40386,19.236415 25.68355,31.599853 19.8299,29.610511 32.15689,61.834241 34.48476,90.145931 0.35623,4.3325 0.35709,13.71544 0.002,17.64653 -1.48644,16.43786 -6.51001,28.21938 -16.05436,37.65149 -5.5326,5.46753 -10.2216,7.95408 -17.93223,9.50935 -2.48284,0.5008 -3.74614,0.5855 -8.59896,0.57652 -3.89823,-0.007 -6.72883,-0.15495 -8.99397,-0.46943 -33.9033,-4.707 -83.70525,-29.07332 -150.68842,-73.72645 -15.92512,-10.6162 -27.1535,-18.43471 -40.38112,-28.11809 -28.34479,-20.75 -53.53606,-33.65761 -76.82294,-39.36287 -9.31991,-2.28337 -16.19032,-3.15626 -24.87245,-3.16005 -9.9247,-0.004 -16.41496,1.10453 -25.53067,4.36198 -3.41915,1.22181 -8.77096,3.96823 -11.1125,5.70267 -9.633998,7.13614 -15.444358,18.72301 -17.772338,35.44113 -0.75708,5.4369 -0.8218,17.96532 -0.12642,24.47396 1.78706,16.72657 5.87442,32.49667 12.65225,48.81562 3.646548,8.7798 8.082218,17.09896 13.648738,25.59844 0.50411,0.76972 0.37973,0.74153 -0.61777,-0.14005 z m 2.17053,-5.28391 c -10.17341,-18.20984 -17.098858,-36.36599 -20.663808,-54.17344 -0.99054,-4.94786 -2.25576,-13.32089 -2.25576,-14.92822 0,-0.31032 0.89713,0.4407 2.57969,2.15954 8.125,8.3002 17.428968,12.97561 29.699478,14.92452 4.69121,0.7451 16.36473,0.68064 22.04467,-0.12173 24.32222,-3.43585 52.78927,-14.87707 84.05324,-33.78192 3.56526,-2.15586 6.98314,-4.26085 7.59529,-4.67776 l 1.113,-0.75801 7.35367,5.24265 c 4.04452,2.88345 8.28635,5.88393 9.4263,6.66772 l 2.07263,1.42508 -0.61743,0.48073 c -0.89059,0.69342 -12.67594,8.78927 -18.87367,12.96511 -18.40064,12.39781 -48.20995,30.71517 -70.11458,43.08432 -19.51786,11.0214 -41.3861,22.16181 -48.88939,24.9059 -1.13197,0.41398 -2.08898,0.75269 -2.12668,0.75269 -0.0377,0 -1.11619,-1.87523 -2.39665,-4.16718 z M 275.57607,134.71647 c -4.52804,-3.23586 -8.80093,-6.27945 -9.49531,-6.76353 -1.06869,-0.74502 -1.20613,-0.93472 -0.89532,-1.23571 1.37971,-1.33611 18.59989,-13.16714 29.73593,-20.42991 10.53072,-6.867991 26.97036,-17.140261 37.04167,-23.145407 19.96761,-11.905942 34.86314,-20.192005 50.72358,-28.216437 11.543,-5.840068 19.82141,-9.623087 20.20935,-9.235147 0.48192,0.481919 5.06153,8.86905 7.47492,13.68963 8.00602,15.991457 13.22222,31.06854 16.01909,46.302081 0.69232,3.77079 1.84592,12.95596 1.65159,13.15028 -0.0629,0.0629 -0.81089,-0.41385 -1.66211,-1.05954 -7.69506,-5.83697 -18.46657,-10.89189 -28.53518,-13.39114 -7.79883,-1.93584 -13.55047,-2.52619 -22.62187,-2.32192 -6.85162,0.15428 -10.2583,0.51391 -16.80104,1.77364 -18.79134,3.61804 -39.79685,13.10012 -62.30937,28.12702 -3.67552,2.45338 -11.60503,8.10875 -11.79073,8.40922 -0.0807,0.13059 -0.22902,0.23583 -0.32957,0.23385 -0.10056,-0.002 -3.88759,-2.65111 -8.41563,-5.88698 z"/></g></svg>'
+};
 const ICONS = [
   // [id, label, url, group]
   ...[['instagram', 'Instagram'], ['tiktok', 'TikTok'], ['youtube', 'YouTube'], ['facebook', 'Facebook'], ['x', 'X (Twitter)'],
       ['threads', 'Threads'], ['bluesky', 'Bluesky'], ['snapchat', 'Snapchat'], ['whatsapp', 'WhatsApp'], ['telegram', 'Telegram'],
       ['discord', 'Discord'], ['twitch', 'Twitch'], ['kick', 'Kick'], ['reddit', 'Reddit'], ['pinterest', 'Pinterest'],
       ['spotify', 'Spotify'], ['applemusic', 'Apple Music'], ['soundcloud', 'SoundCloud'], ['steam', 'Steam'], ['playstation', 'PlayStation'],
-      ['roblox', 'Roblox'], ['github', 'GitHub'], ['strava', 'Strava'], ['patreon', 'Patreon'], ['linktree', 'Linktree']]
+      ['roblox', 'Roblox'], ['rockstargames', 'Rockstar'], ['nike', 'Nike'], ['jordan', 'Jordan'], ['github', 'GitHub'], ['strava', 'Strava'],
+      ['patreon', 'Patreon'], ['linktree', 'Linktree']]
     .map(([id, l]) => ['si:' + id, l, SI + id + '.svg', 'Social & brands']),
+  ['custom:nfinity', 'Nfinity', svgDataUrl(CUSTOM_ICONS.nfinity), 'Social & brands'],
   ...[['heart', 'Heart'], ['star', 'Star'], ['crown', 'Crown'], ['paw', 'Paw'], ['cat', 'Cat'], ['dog', 'Dog'], ['rabbit', 'Rabbit'],
       ['horse', 'Horse'], ['unicorn', 'Unicorn'], ['butterfly', 'Butterfly'], ['fish', 'Fish'], ['bone', 'Bone'], ['flower', 'Flower'],
       ['clover', 'Clover'], ['pine-tree', 'Tree'], ['snowflake', 'Snowflake'], ['weather-sunny', 'Sun'], ['moon-waning-crescent', 'Moon'],
@@ -907,6 +942,11 @@ async function loadIcon(entry) {
     const font = await loadEmojiFont(), g = font.charToGlyph(entry[1]);
     const contours = g.index ? flattenPath(g.getPath(0, 0, 100), 8).map(c => c.map(([x, y]) => [x, -y])) : [];
     const ic = contours.length ? unitIcon(contours, false) : null;
+    iconCache.set(entry[0], ic);
+    return ic;
+  }
+  if (entry[2].startsWith('data:image/svg+xml,')) {
+    const ic = parseSvgIcon(decodeURIComponent(entry[2].slice(19)));
     iconCache.set(entry[0], ic);
     return ic;
   }
@@ -1310,7 +1350,7 @@ function xfPaths(paths, rot, mirror, inv = false) {
   });
 }
 // spacer beads whose whole shape turns and mirrors; on a letter bead only the letter does. Round and faceted ones do not.
-const XF_KINDS = kind => kind !== 'main' && !['puck', 'barrel', 'donut', 'emerald'].includes(kind);
+const XF_KINDS = kind => kind !== 'main' && !['puck', 'barrel', 'donut', 'emerald', 'iconspacer'].includes(kind);
 const beadXf = (p, kind) => XF_KINDS(kind) && (p.beadRot || p.beadMirror);
 const GEM = [[-0.3, 0.36], [0.3, 0.36], [0.5, 0.13], [0, -0.42], [-0.5, 0.13]];
 // emerald cut: a rectangle with cut corners, hw × hh half-size, corners cut by c (fractions of W); long side along the cord
@@ -1577,6 +1617,7 @@ function shapeParts(p, kind = 'main') {
   if (kind === 'heartbead') return { parts: heartParts(p.diameter * p.heartPct / 100), pole: true };
   if (kind === 'bow') return { parts: bowParts(p.diameter * p.decorPct / 100, holeSpan(p), p.bowRotate), pole: false };
   if (SHAPES[kind]) return { parts: decorParts(kind, p), pole: false, layered: !!TRACED[kind] };
+  if (kind === 'iconspacer') return { parts: [circle(0, 0, shapeW(p, kind) / 2, Math.max(96, Math.round(shapeW(p, kind) * 3)))], pole: false };
   if (kind === 'cube') return { parts: [shapeOutline({ ...p, shape: 'cube', diameter: p.cubeD })], pole: false };
   if (kind === 'starbead') return { parts: starParts(p.diameter * p.starPct / 100), pole: false };
   if (p.shape === 'heart') return { parts: heartParts(p.diameter), pole: true };
@@ -1633,7 +1674,7 @@ function beadBody(p, kind = 'main') {
   // barrel: always the 45° chamfer into radius on both ends, and the end faces keep a 1 mm rim around the hole
   const edgeStyle = barrel ? 'printable' : cube ? (p.bottomEdge === 'printable' ? 'printable' : 'round') : p.edgeStyle;
   // shapes with markings keep a small edge rounding, so the flat face stays big enough for the markings
-  const eMax = Math.max(0, Math.min(cube ? Math.min(p.cornerR, p.diameter / 2 * 0.98) : p.edgeSize, T / 2 - 0.05, kind === 'cube' ? T / 4 : Infinity, minDim / 4, SHAPES[kind] ? shapeW(p, kind) * 0.05 : Infinity,
+  const eMax = Math.max(0, Math.min(cube ? Math.min(p.cornerR, p.diameter / 2 * 0.98) : p.edgeSize, T / 2 - 0.05, kind === 'cube' ? T / 4 : Infinity, minDim / 4, SHAPES[kind] || kind === 'iconspacer' ? shapeW(p, kind) * 0.05 : Infinity,
     barrel ? ((p.barrelD - holeSpan(p)) / 2 - 1) / (2 - Math.SQRT2) : Infinity));
   const e = edgeStyle === 'none' ? 0 : eMax;
   // edge profile as [inset, height from that face]; top and bottom can differ
@@ -1704,7 +1745,7 @@ function beadBody(p, kind = 'main') {
   let hole = null, body = hull;
   if (p.holeAxis !== 'none') { hole = barrel ? barrelHole(p, T) : holeSolid(p, Math.max(ob.x1 - ob.x0, ob.y1 - ob.y0) * 2 + 20, T); body = hull.subtract(hole); }
   // safe area for letters: inside the flat face, 1 mm clear of the edge rounding
-  const inner = offset(outline, -(Math.max(eMax, gw) + (SHAPES[kind] ? 0.4 : 1)));
+  const inner = offset(outline, -(Math.max(eMax, gw) + (SHAPES[kind] || kind === 'iconspacer' ? 0.4 : 1)));
   const bc = { key, hull, body, hole, outline, inner, bounds: ob, T };
   bodyCaches.set(key, bc);
   return bc;
@@ -1942,10 +1983,10 @@ function buildBead(paths, p, label, kind = 'main') {
   try {
     if (paths.length) {
       face(paths, false);
-      // on letter beads (and the round smiley), mirror the back face across the cord axis so it reads right-side up when flipped;
+      // on letter beads (and round icons/smiley), mirror the back face across the cord axis so it reads right-side up when flipped;
       // shaped spacer beads keep their markings at the same (x, y) on both faces so they stay lined up with the silhouette
       if (p.backLetter && p.letterMode !== 'raised') {
-        const back = kind === 'main' || kind === 'smiley'
+        const back = kind === 'main' || kind === 'smiley' || kind === 'iconspacer'
           ? (p.holeAxis === 'y' ? paths.map(pp => pp.map(q => ({ X: -q.X, Y: q.Y }))) : paths.map(pp => pp.map(q => ({ X: q.X, Y: -q.Y }))))
           : paths;
         face(back, true);
@@ -2016,10 +2057,11 @@ function tokenize(name, p) {
       continue;
     }
     if (m[1] !== undefined) {
-      const d = DECOR[m[1].toLowerCase().trim()];
+      const raw = m[1].toLowerCase().trim(), d = DECOR[raw];
       if (d) { add(d[0] === 'blank' ? { type: 'blank', label: 'Blank', src: m[0] } : { type: 'decor', value: d[0], label: d[1], src: m[0] }); continue; }
-      const e = findIcon(m[1]);
-      if (e) add({ type: 'icon', value: e, label: e[1], src: m[0] }); else { warn.push(`No bead or icon is called [${m[1]}]: check the spelling, or pick one under Spacer beads.`); gap += m[0]; }
+      const sp = raw.endsWith('-bead'), e = findIcon(sp ? raw.slice(0, -5) : raw);
+      if (e) add({ type: 'icon', value: e, label: e[1] + (sp ? ' spacer' : ''), src: m[0], spacer: sp });
+      else { warn.push(`No bead or icon is called [${m[1]}]: check the spelling, or pick one under Spacer beads or Social.`); gap += m[0]; }
     } else if (m[4] !== undefined) {
       let v = m[4].replace(/\\n/g, '\n').replace(/^\n+|\n+$/g, '');
       if (p.upper) v = v.toUpperCase();
@@ -2484,11 +2526,11 @@ function showSelection() {
     ? `Cord ${[...new Set(real.map(t => t.line))].indexOf(tk.line) + 1}, bead ${k + 1} of ${inLine.length}: ${tk.label}`
     : `Bead ${selected + 1} of ${real.length}: ${tk.label}`;
   if (document.activeElement !== $('bpText')) $('bpText').value = tk.src;
-  const bp = built.p, it = built.items[built.tokens.indexOf(tk)], hasLetter = !!it?.letter.idx.length;
-  $('bpBody').value = tk.col?.body || (tk.type === 'decor' ? bp.accentColor : bp.beadColor);
+  const bp = built.p, it = built.items[built.tokens.indexOf(tk)], hasLetter = !!it?.letter.idx.length, isSp = tk.type === 'decor' || tk.spacer;
+  $('bpBody').value = tk.col?.body || (isSp ? bp.accentColor : bp.beadColor);
   $('bpLetter').value = tk.col?.letter || bp.letterColor;
   $('bpLetter').disabled = !hasLetter; $('bpColReset').disabled = !tk.col;
-  $('bpColInfo').textContent = it ? `Filament slot: bead ${partExt(it, baseKey(it), bp)}` + (hasLetter ? `, ${tk.type === 'decor' ? 'marking' : 'letter'} ${partExt(it, 'letter', bp)}` : '') + (tk.col ? ' (own colour)' : '') : '';
+  $('bpColInfo').textContent = it ? `Filament slot: bead ${partExt(it, baseKey(it), bp)}` + (hasLetter ? `, ${isSp ? 'marking' : 'letter'} ${partExt(it, 'letter', bp)}` : '') + (tk.col ? ' (own colour)' : '') : '';
   if (document.activeElement !== $('bpSize')) { $('bpSize').value = tk.size || 100; $('bpSizeV').value = (tk.size || 100) + '%'; }
   const xfOk = tk.type !== 'blank' && !(tk.type === 'decor' && !XF_KINDS(tk.value));
   $('bpRot').disabled = $('bpMirror').disabled = !xfOk; $('bpXfReset').disabled = !tk.rot && !tk.mirror;
@@ -2576,6 +2618,7 @@ function updateThumbs(p) {
   if (!newColTouched) $('newSpacerCol').value = p.accentColor;
   if (!newEmoTouched) { $('newEmoBody').value = p.beadColor; $('newEmoLetter').value = p.letterColor; }
   rs.setProperty('--c-new', $('newSpacerCol').value); // picker beads show the colour they will be added in
+  $('socialGrid')?.classList.toggle('sq', p.shape === 'square' || p.shape === 'cube');
   const key = JSON.stringify([p.diameter, p.thick, p.shape, p.cornerR, p.edgeStyle, p.edgeSize, p.puckD, p.barrelD, p.barrelL, p.donutD, p.donutL, p.cubeD, p.cubeT, p.heartPct, p.decorPct, p.starPct, p.extraPct, p.bowRotate, p.gemRotate, p.turn, p.decorArt, p.holeAxis, p.holeShape, p.holeD, p.holeW]);
   if (key === thumbKey) return;
   thumbKey = key;
@@ -2621,38 +2664,74 @@ $('emojiColAll').onclick = () => {
 };
 $('spacerColAll').onclick = () => {
   const real = realTokens(), c = $('newSpacerCol').value.toLowerCase(), own = c !== $('accentColor').value.toLowerCase();
-  if (!real.some(t => t.type === 'decor')) { status('There are no spacer beads on the cords yet.'); return; }
+  if (!real.some(t => t.type === 'decor' || t.spacer)) { status('There are no spacer beads on the cords yet.'); return; }
   editBeads(s => {
-    s.forEach((b, i) => { if (real[i].type !== 'decor') return; const m = parseMod(b.mod) || {}; m.body = own ? c : undefined; b.mod = fmtMod(m); });
+    s.forEach((b, i) => { if (real[i].type !== 'decor' && !real[i].spacer) return; const m = parseMod(b.mod) || {}; m.body = own ? c : undefined; b.mod = fmtMod(m); });
     return selected;
   });
 };
+let socialAsSpacer = false;
+const socialTok = id => socialAsSpacer ? newSpacerTok('[' + id + '-bead]') : '[' + id + ']';
+const socialSrc = id => socialAsSpacer ? '[' + id + '-bead]' : '[' + id + ']';
+for (const [id, label, url, grp] of ICONS) {
+  if (grp !== 'Social & brands') continue;
+  const short = id.split(':')[1];
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'ghost small thumb'; b.dataset.soc = short; b.dataset.label = label;
+  b.title = `${label} ([${short}])`; b.setAttribute('aria-label', label);
+  b.innerHTML = `<span class="siBead"><i class="siGlyph" style="--ic:url('${url}')"></i></span>`;
+  $('socialGrid').append(b);
+}
+document.querySelectorAll('#socialMode [data-socmode]').forEach(btn => btn.onclick = () => {
+  socialAsSpacer = btn.dataset.socmode === 'spacer';
+  document.querySelectorAll('#socialMode [data-socmode]').forEach(x => {
+    const on = x === btn;
+    x.classList.toggle('on', on); x.setAttribute('aria-pressed', on);
+  });
+  $('socialGrid').classList.toggle('spacer', socialAsSpacer);
+  $('socialHint').innerHTML = socialAsSpacer
+    ? 'Click an icon to add it where the cursor is in the name box, or drag it onto the cord. As a spacer bead, it is smaller and uses your spacer colour (e.g. <code>[instagram-bead]</code>).'
+    : 'Click an icon to add it where the cursor is in the name box, or drag it onto the cord. As a letter bead, it matches your Bead &amp; cord shape and size (e.g. <code>[instagram]</code>).';
+  document.querySelectorAll('#socialGrid [data-soc]').forEach(b => {
+    b.title = `${b.dataset.label} (${socialSrc(b.dataset.soc)})`;
+  });
+});
+const insertTok = tok => {
+  const el = $('name'), s = el.selectionStart ?? el.value.length, e = el.selectionEnd ?? s;
+  el.value = el.value.slice(0, s) + tok + el.value.slice(e);
+  el.focus(); el.selectionStart = el.selectionEnd = s + tok.length;
+  onChange('name');
+};
 let pal = null;
 const palEnd = () => { pal?.ghost?.remove(); pal = null; dropMark.visible = false; };
-document.querySelectorAll('[data-ins]').forEach(b => {
-  b.addEventListener('pointerdown', ev => { if (ev.button !== 0) return; pal = { b, x: ev.clientX, y: ev.clientY, ghost: null }; b.setPointerCapture(ev.pointerId); });
-  b.addEventListener('pointermove', ev => {
-    if (!pal || pal.b !== b) return;
-    if (!pal.ghost) {
-      if (Math.hypot(ev.clientX - pal.x, ev.clientY - pal.y) < 6) return;
-      pal.ghost = document.createElement('div'); pal.ghost.id = 'palGhost'; pal.ghost.innerHTML = b.innerHTML; document.body.append(pal.ghost);
-    }
-    pal.ghost.style.left = ev.clientX + 'px'; pal.ghost.style.top = ev.clientY + 'px';
-    const slot = dropSlot(ev);
-    dropMark.visible = !!slot?.mark;
-    if (slot?.mark) { dropMark.position.set(...slot.mark.pos).add(modelGroup.position); dropMark.scale.set(...slot.mark.scale); }
+const wirePalette = (sel, makeTok, ghostClass = () => '') => {
+  document.querySelectorAll(sel).forEach(b => {
+    b.addEventListener('pointerdown', ev => { if (ev.button !== 0) return; pal = { b, x: ev.clientX, y: ev.clientY, ghost: null }; b.setPointerCapture(ev.pointerId); });
+    b.addEventListener('pointermove', ev => {
+      if (!pal || pal.b !== b) return;
+      if (!pal.ghost) {
+        if (Math.hypot(ev.clientX - pal.x, ev.clientY - pal.y) < 6) return;
+        pal.ghost = document.createElement('div'); pal.ghost.id = 'palGhost'; pal.ghost.className = ghostClass(); pal.ghost.innerHTML = b.innerHTML; document.body.append(pal.ghost);
+      }
+      pal.ghost.style.left = ev.clientX + 'px'; pal.ghost.style.top = ev.clientY + 'px';
+      const slot = dropSlot(ev);
+      dropMark.visible = !!slot?.mark;
+      if (slot?.mark) { dropMark.position.set(...slot.mark.pos).add(modelGroup.position); dropMark.scale.set(...slot.mark.scale); }
+    });
+    b.addEventListener('pointerup', ev => {
+      if (!pal || pal.b !== b) return;
+      const dragged = !!pal.ghost, slot = dragged ? dropSlot(ev) : null;
+      palEnd();
+      if (!dragged) return; // plain click: handled by onclick
+      b.dataset.dragged = '1'; // swallow the click that follows the drop
+      setTimeout(() => delete b.dataset.dragged, 0);
+      if (slot) editBeads(s => { const t = makeTok(b), src = b.dataset.ins || socialSrc(b.dataset.soc); s.splice(slot.at, 0, { src, mod: t.slice(src.length), line: slot.line }); return null; });
+    });
+    b.addEventListener('pointercancel', palEnd);
   });
-  b.addEventListener('pointerup', ev => {
-    if (!pal || pal.b !== b) return;
-    const dragged = !!pal.ghost, slot = dragged ? dropSlot(ev) : null;
-    palEnd();
-    if (!dragged) return; // plain click: handled by onclick
-    b.dataset.dragged = '1'; // swallow the click that follows the drop
-    setTimeout(() => delete b.dataset.dragged, 0);
-    if (slot) editBeads(s => { const t = newSpacerTok(b.dataset.ins); s.splice(slot.at, 0, { src: b.dataset.ins, mod: t.slice(b.dataset.ins.length), line: slot.line }); return null; });
-  });
-  b.addEventListener('pointercancel', palEnd);
-});
+};
+wirePalette('[data-ins]', b => newSpacerTok(b.dataset.ins));
+wirePalette('[data-soc]', b => socialTok(b.dataset.soc), () => $('socialGrid').className);
 
 const cv = renderer.domElement;
 cv.addEventListener('pointerdown', ev => {
@@ -2728,7 +2807,17 @@ const setBeadSize = live => editBeads(s => { const b = s[selected], c = parseMod
 $('bpSize').oninput = () => { $('bpSizeV').value = $('bpSize').value + '%'; setBeadSize(true); };
 $('bpSize').onchange = () => setBeadSize(false);
 document.querySelectorAll('[data-bp]').forEach(b => b.onclick = () => editBeads(s => { s[selected].src = b.dataset.bp; return selected; }));
-for (const [id, label] of ICONS) $('bpIcon').add(new Option(label, '[' + id + ']'));
+{
+  const og = label => { const g = document.createElement('optgroup'); g.label = label; $('bpIcon').append(g); return g; };
+  const socL = og('Social & brands (letter bead)'), socS = og('Social & brands (spacer bead)'), sym = og('Symbols');
+  for (const [id, label, , grp] of ICONS) {
+    if (grp === 'Social & brands') {
+      const s = id.split(':')[1];
+      socL.append(new Option(label, '[' + s + ']'));
+      socS.append(new Option(label, '[' + s + '-bead]'));
+    } else sym.append(new Option(label, '[' + id + ']'));
+  }
+}
 $('bpIcon').onchange = () => { const v = $('bpIcon').value; $('bpIcon').value = ''; if (v) editBeads(s => { s[selected].src = v; return selected; }); };
 $('bpLeft').onclick = () => selected > 0 && moveBead(selected, selected - 1);
 $('bpRight').onclick = () => selected < realTokens().length - 1 && moveBead(selected, selected + 1);
@@ -3221,7 +3310,7 @@ async function buildItems(p, token) {
   const base = p;
   // a bead whose cord hole runs the other way from the rest (A{,,,v} on a side-to-side name): its own hole direction
   const crossOf = t => t.axis && base.holeAxis !== 'none' && t.axis !== base.holeAxis ? t.axis : null;
-  const keyOf = t => t.type + ':' + (t.type === 'icon' ? t.value[0] : t.value || '') + ((t.size || 100) === 100 ? '' : '@' + t.size)
+  const keyOf = t => t.type + (t.spacer ? ':sp:' : ':') + (t.type === 'icon' ? t.value[0] : t.value || '') + ((t.size || 100) === 100 ? '' : '@' + t.size)
     + (t.rot ? '/r' + t.rot : '') + (t.mirror ? '/m' : '') + (crossOf(t) ? '/' + crossOf(t) : '');
   // many new beads (a quick set, a pasted list) take seconds: show a progress bar and let the page draw it between beads
   const todo = new Set(tokens.map(keyOf).filter(k => !beadCache.has(k))).size, slow = todo > 6;
@@ -3239,7 +3328,7 @@ async function buildItems(p, token) {
     if (t.type === 'char' && lacks(t.value)) missing.add(t.label);
     if (!beadCache.has(key) && t.type === 'decor') beadCache.set(key, buildDecor(t.value, p, t.label));
     if (!beadCache.has(key)) {
-      let paths = [], baseRef = null;
+      let paths = [], baseRef = null, kind = 'main', fitP = p;
       if (t.type === 'char') {
         const opt = { sizeBy: 'cap', textHeight: capH, letterSpacing: 0, wordSpacing: 0, curveSeg: p.curveSeg, textBold: p.textBold,
           baseline: /[\p{L}\p{N}]/u.test(t.value) }; // letters and digits line up on the baseline (É, Ñ, Q, g); symbols are centred
@@ -3260,16 +3349,21 @@ async function buildItems(p, token) {
         }
       } else if (t.type === 'icon') {
         const ic = await loadIcon(t.value);
-        if (!ic) warn.push(`Noto Emoji has no shape for ${t.value[1]}: that bead is left blank. Pick one from the Emoji tab.`);
+        if (!ic) warn.push(t.value[3] === 'Emoji'
+          ? `Noto Emoji has no shape for ${t.value[1]}: that bead is left blank. Pick one from the Emoji tab.`
+          : `Could not draw icon ${t.value[1]}: that bead is left blank.`);
         if (ic) {
-          const k = capH * 1.15 * S / ic.U;
+          kind = t.spacer ? 'iconspacer' : 'main';
+          const hRef = t.spacer ? shapeW(p, 'iconspacer') * 0.62 : capH * 1.15;
+          if (t.spacer) fitP = { ...p, diameter: shapeW(p, 'iconspacer'), shape: 'circle', letterY: 0, fitPct: 80 };
+          const k = hRef * S / ic.U;
           paths = offset(offset(ic.paths.map(pp => pp.map(q => ({ X: Math.round(q.X * k), Y: Math.round(q.Y * k) }))), 0.03), -0.03);
         }
       }
       // a letter or emoji turns and mirrors on its bead, about the bead's centre (the bead and its cord hole stay put)
       if (t.rot || t.mirror) { paths = xfPaths(paths, t.rot || 0, !!t.mirror); if (baseRef) baseRef = xfPaths(baseRef, t.rot || 0, !!t.mirror); }
-      paths = fitGlyph(paths, p, beadBody(p), baseRef);
-      beadCache.set(key, buildBead(paths, p, t.label));
+      paths = fitGlyph(paths, fitP, beadBody(p, kind), baseRef);
+      beadCache.set(key, buildBead(paths, p, t.label, kind));
       done++;
       if (slow && performance.now() - lastYield > 60) {
         progress(`Building beads: ${done} of ${todo}`, done, todo);
@@ -3669,14 +3763,8 @@ $('projForm').addEventListener('submit', async ev => {
     $('projOk').textContent = is3mf ? 'Export 3MF' : 'Export STLs (zip)';
   }
 });
-document.querySelectorAll('[data-ins]').forEach(b => b.onclick = () => {
-  if (b.dataset.dragged) return;
-  const el = $('name'), s = el.selectionStart ?? el.value.length, e = el.selectionEnd ?? s;
-  const t = newSpacerTok(b.dataset.ins);
-  el.value = el.value.slice(0, s) + t + el.value.slice(e);
-  el.focus(); el.selectionStart = el.selectionEnd = s + t.length;
-  onChange('name');
-});
+document.querySelectorAll('[data-ins]').forEach(b => b.onclick = () => { if (!b.dataset.dragged) insertTok(newSpacerTok(b.dataset.ins)); });
+document.querySelectorAll('[data-soc]').forEach(b => b.onclick = () => { if (!b.dataset.dragged) insertTok(socialTok(b.dataset.soc)); });
 // the Emoji tab: one button per emoji, grouped; a click types it into the name where the cursor is
 $('emojiList').innerHTML = Object.entries(EMOJI).map(([g, list]) => `<section><h3>${g}</h3><div class="grid">${list.split('|').map(x => {
   const e = [...x][0], n = x.slice(e.length);
