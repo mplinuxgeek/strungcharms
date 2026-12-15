@@ -46,9 +46,10 @@
   .beadlogo .w::before { display: none; }
   #top #nameCol { flex: 0 1 720px; min-width: 260px; display: flex; flex-direction: column; gap: 6px; }
   #top #nameWrap { position: relative; width: 100%; }
-  #nameWrap #name { width: 100%; padding-right: 112px; }
-  #textBeadBtn { position: absolute; top: 5px; right: 34px; height: 24px; padding: 0 8px; border-radius: 12px; font-size: 12px; line-height: 1; white-space: nowrap; }
-  #nameClear { position: absolute; top: 5px; right: 5px; width: 24px; height: 24px; padding: 0; border-radius: 50%; font-size: 16px; line-height: 1; }
+  #nameWrap #name { width: 100%; padding-right: 168px; }
+  #nameActs { position: absolute; top: 5px; right: 5px; display: flex; gap: 4px; align-items: center; }
+  #textBeadBtn, #qrBeadBtn { height: 24px; padding: 0 8px; border-radius: 12px; font-size: 12px; line-height: 1; white-space: nowrap; }
+  #nameClear { width: 24px; height: 24px; padding: 0; border-radius: 50%; font-size: 16px; line-height: 1; }
   #quickStyles { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
   #quickStyles .qsLabel { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; margin-right: 2px; white-space: nowrap; }
   #quickStyles button { height: 26px; padding: 0 9px; font-size: 12px; display: inline-flex; align-items: center; justify-content: center; gap: 5px; border-radius: 6px; white-space: nowrap; }
@@ -83,6 +84,23 @@
   #textPrev { flex: 0 0 96px; height: 96px; border-radius: 50%; background: var(--line); display: flex; align-items: center; justify-content: center;
     font-weight: 700; line-height: 1.15; text-align: center; white-space: pre; overflow: hidden; }
   #textDlg .btns { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; }
+  #qrDlg { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 10px; padding: 14px; width: min(500px, 94vw); }
+  #qrDlg::backdrop { background: #000a; }
+  #qrDlg h2 { margin: 0 0 4px; font-size: 16px; }
+  #qrDlg .qbody { display: flex; gap: 14px; align-items: flex-start; margin-top: 10px; }
+  #qrDlg .qfields { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+  #qrDlg .qfield { display: flex; flex-direction: column; gap: 3px; }
+  #qrDlg .qfield label { display: flex; justify-content: space-between; align-items: baseline; font-size: 12px; color: var(--muted); }
+  #qrDlg .qfield label output { color: var(--text); font-variant-numeric: tabular-nums; }
+  #qrDlg .qfield input, #qrDlg .qfield select { width: 100%; }
+  #qrDlg .qside { flex: 0 0 148px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  #qrPrev { width: 148px; height: 148px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); display: block; image-rendering: pixelated; }
+  #qrMeta { font-size: 11.5px; line-height: 1.35; color: var(--muted); text-align: center; min-height: 2.7em; }
+  #qrMeta.err { color: var(--err); }
+  #qrMeta.warn { color: var(--warn); }
+  #qrDlg .btns { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; }
+  #qrDlg [hidden] { display: none; }
+  @media (max-width: 520px) { #qrDlg .qbody { flex-direction: column; } #qrDlg .qside { align-self: center; } }
   .rowtext { display: flex; gap: 6px; min-width: 0; } .rowtext input { flex: 1; min-width: 0; }
   #wizDlg { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 10px; padding: 16px; width: min(760px, 94vw); }
   #wizBody { display: grid; grid-template-columns: 1fr 320px; gap: 16px; align-items: start; }
@@ -166,7 +184,7 @@
   .row { display: grid; grid-template-columns: 132px 1fr 62px 22px; gap: 8px; align-items: center; margin: 6px 0; }
   .row.wide { grid-template-columns: 132px 1fr; }
   .row label { color: var(--muted); }
-  input[type=text], input[type=number], select, textarea {
+  input[type=text], input[type=number], input[type=tel], input[type=email], select, textarea {
     width: 100%; background: #14151a; color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 5px 7px; font: inherit; }
   input[type=range] { width: 100%; accent-color: var(--accent); }
   input[type=file] { width: 100%; min-width: 0; font: inherit; color: var(--muted); }
@@ -255,8 +273,11 @@
   #modebtns { position: absolute; left: 50%; top: 10px; transform: translateX(-50%); display: flex; background: #000a; border: 1px solid var(--line); border-radius: 8px; padding: 3px; gap: 3px; backdrop-filter: blur(8px); }
   #modebtns button { background: transparent; color: var(--muted); padding: 6px 14px; font-weight: 600; border-radius: 6px; }
   #modebtns button.on { background: var(--accent); color: #fff; }
-  #beadPanel { position: absolute; left: 50%; bottom: 48px; transform: translateX(-50%); width: min(380px, calc(100% - 32px));
-    background: var(--panel); border: 1px solid var(--accent); border-radius: 10px; padding: 10px 12px; box-shadow: 0 8px 30px #0008; }
+  #beadPanel { position: absolute; left: 16px; bottom: 48px; transform: translateX(var(--bp-x, 0px)); width: min(380px, calc(100% - 32px));
+    max-height: calc(100% - 98px); overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--line) transparent;
+    background: var(--panel); border: 1px solid var(--accent); border-radius: 10px; padding: 10px 12px; box-shadow: 0 8px 30px #0008;
+    transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  #beadPanel.no-anim { transition: none !important; }
   #beadPanel[hidden] { display: none; }
   #beadPanel .head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
   #beadPanel .row.wide { grid-template-columns: 100px 1fr; }
@@ -300,7 +321,7 @@
     #status { right: 110px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     #modebtns { top: 8px; bottom: auto; }
     #dims { top: auto; bottom: 42px; left: 8px; font-size: 11px; }
-    #beadPanel { bottom: 44px; width: calc(100% - 16px); max-height: calc(100% - 56px); overflow-y: auto; }
+    #beadPanel { left: 8px; bottom: 44px; width: calc(100% - 16px); max-height: calc(100% - 56px); transform: none !important; overflow-y: auto; }
     input, select, textarea { font-size: 16px; } /* smaller text makes iPhone zoom in on focus */
     .pane .sec { padding: 8px 10px 12px; }
     .row { grid-template-columns: 110px 1fr 56px 22px; }
@@ -335,7 +356,7 @@ addEventListener('error', ev => {
     <div class="bar">
       <h1><a id="home" href="./?new" title="Start again: a blank page with the default settings (clears this name and its settings)" aria-label="StrungCharms: start again with the default settings"><span class="beadlogo" aria-hidden="true"><span class="w"><i>S</i><i>T</i><i>R</i><i>U</i><i>N</i><i>G</i></span><i class="sp"></i><span class="w"><i>C</i><i>H</i><i>A</i><i>R</i><i>M</i><i>S</i></span></span></a></h1>
       <div id="nameCol">
-        <div id="nameWrap"><textarea id="name" rows="1" maxlength="2000" spellcheck="false" aria-label="Name" title="One bead per letter. Enter starts the next cord. Spacer beads go in brackets, like [heart]. Several characters on one bead go in angle brackets, like &lt;2027&gt;; \n inside starts a new row, like &lt;20\n27&gt;." placeholder="Type a name… (Enter = next cord)">[heart-bead]C[puck]H[puck]E[puck]E[puck]R[bow]</textarea><button id="textBeadBtn" class="ghost" type="button" title="Add one bead with several letters or numbers on it, like 2027, in one or more rows" aria-haspopup="dialog">+ Text bead</button><button id="nameClear" class="ghost" type="button" title="Clear the name" aria-label="Clear the name">×</button></div>
+        <div id="nameWrap"><textarea id="name" rows="1" maxlength="2000" spellcheck="false" aria-label="Name" title="One bead per letter. Enter starts the next cord. Spacer beads go in brackets, like [heart]. Several characters on one bead go in angle brackets, like &lt;2027&gt;; \n inside starts a new row, like &lt;20\n27&gt;." placeholder="Type a name… (Enter = next cord)">[heart-bead]C[puck]H[puck]E[puck]E[puck]R[bow]</textarea><span id="nameActs"><button id="textBeadBtn" class="ghost" type="button" title="Add one bead with several letters or numbers on it, like 2027, in one or more rows" aria-haspopup="dialog">+ Text bead</button><button id="qrBeadBtn" class="ghost" type="button" title="Add a scannable V1–V3 QR code bead (URL, phone, Wi-Fi, email or text)" aria-haspopup="dialog">+ QR</button><button id="nameClear" class="ghost" type="button" title="Clear the name" aria-label="Clear the name">×</button></span></div>
         <div id="quickStyles" role="group" aria-label="Quick styles">
           <span class="qsLabel">Quick style</span>
           <button type="button" class="ghost small" data-style="1x" data-sides="1" data-axis="x" title="Letter on one side, cord runs side to side (name reads across)"><svg viewBox="0 0 16 16" aria-hidden="true"><line x1="1" y1="8" x2="15" y2="8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="8" r="4.5" fill="var(--panel)" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="8" r="1.4" fill="currentColor"/></svg>Single · Horizontal</button>
@@ -483,7 +504,7 @@ addEventListener('error', ev => {
           <button class="ghost small" data-ins="[basketball-bead]">Basketball</button>
           <button class="ghost small" data-ins="[soccer-bead]">Soccer ball</button>
           <button class="ghost small" data-ins="[baseball-bead]">Baseball</button><button class="ghost small" data-ins="[softball-bead]">Softball</button>
-          <button class="ghost small" data-ins="[smiley-bead]">Smiley</button> <button class="ghost small" data-ins="[duck-bead]">Duck</button> <button class="ghost small" data-ins="[roundbow-bead]">Round bow</button>
+          <button class="ghost small" data-ins="[smiley-bead]">Smiley</button> <button class="ghost small" data-ins="[duck-bead]">Duck</button> <button class="ghost small" data-ins="[roundbow-bead]">Round bow</button> <button class="ghost small" data-ins="[cheerbow-bead]">Cheer bow</button>
           <button class="ghost small" data-ins="[bear-bead]">Bear</button> <button class="ghost small" data-ins="[cat-bead]">Cat</button> <button class="ghost small" data-ins="[bunny-bead]">Bunny</button> <button class="ghost small" data-ins="[ladybug-bead]">Ladybug</button> <button class="ghost small" data-ins="[cupcake-bead]">Cupcake</button> <button class="ghost small" data-ins="[fire-bead]">Fire</button> <button class="ghost small" data-ins="[bulldog-bead]">Bulldog</button> <button class="ghost small" data-ins="[ibis-bead]">Ibis</button> <button class="ghost small" data-ins="[plover-bead]">Plover</button>
         </div>
         <div class="hint" title="You can also type them: [puck], [barrel], [heart-bead] (or ♥), [bow], [cube], [star-bead] (or ★), [flower-bead], [soccer-bead] and so on.">Click a bead to add it where the cursor is in the name box, or drag it onto the cord in the preview. It shows up in the name as a word in brackets, like <code>[puck]</code>. A barrel or donut prints standing up, with the cord through its length.</div>
@@ -577,7 +598,7 @@ addEventListener('error', ev => {
     </div>
     <div id="beadPanel" role="group" aria-labelledby="bpTitle" hidden>
       <div class="head"><b id="bpTitle">Bead</b><button class="ghost small" id="bpClose" title="Close (Esc)" aria-label="Close bead editor">×</button></div>
-      <div class="row wide"><label for="bpText" title="A letter, a spacer bead in brackets like [puck], or several characters in angle brackets like &lt;2027&gt; (\n starts a new row: &lt;20\n27&gt;)">Letter or [bead]</label><span class="rowtext"><input id="bpText" type="text" maxlength="40"><button class="ghost small" id="bpTextBtn" type="button" title="Put several letters or numbers on this bead, in one or more rows" aria-haspopup="dialog">Text…</button></span></div>
+      <div class="row wide"><label for="bpText" title="A letter, a spacer bead in brackets like [puck], a QR code like [qr:https://…], or several characters in angle brackets like &lt;2027&gt;">Letter or [bead]</label><span class="rowtext"><input id="bpText" type="text" maxlength="120"><button class="ghost small" id="bpTextBtn" type="button" title="Put several letters or numbers on this bead, in one or more rows" aria-haspopup="dialog">Text…</button><button class="ghost small" id="bpQrBtn" type="button" title="Put a QR code on this bead (URL, phone, Wi-Fi, email or text)" aria-haspopup="dialog">QR…</button></span></div>
       <div class="row wide"><label for="bpBody">Colour</label><span class="bpCols">
         <input type="color" id="bpBody" title="Bead colour (this bead only)"><input type="color" id="bpLetter" title="Letter / marking colour (this bead only)" aria-label="Letter / marking colour (this bead only)">
         <button class="ghost small" id="bpColReset" title="Back to the colours from the Colours tab">Reset</button></span></div>
@@ -611,7 +632,7 @@ addEventListener('error', ev => {
         <button class="ghost small" data-bp="[basketball-bead]">Basketball</button>
         <button class="ghost small" data-bp="[soccer-bead]">Soccer ball</button>
         <button class="ghost small" data-bp="[baseball-bead]">Baseball</button><button class="ghost small" data-bp="[softball-bead]">Softball</button>
-        <button class="ghost small" data-bp="[smiley-bead]">Smiley</button> <button class="ghost small" data-bp="[duck-bead]">Duck</button> <button class="ghost small" data-bp="[roundbow-bead]">Round bow</button>
+        <button class="ghost small" data-bp="[smiley-bead]">Smiley</button> <button class="ghost small" data-bp="[duck-bead]">Duck</button> <button class="ghost small" data-bp="[roundbow-bead]">Round bow</button> <button class="ghost small" data-bp="[cheerbow-bead]">Cheer bow</button>
         <button class="ghost small" data-bp="[bear-bead]">Bear</button> <button class="ghost small" data-bp="[cat-bead]">Cat</button> <button class="ghost small" data-bp="[bunny-bead]">Bunny</button> <button class="ghost small" data-bp="[ladybug-bead]">Ladybug</button> <button class="ghost small" data-bp="[cupcake-bead]">Cupcake</button> <button class="ghost small" data-bp="[fire-bead]">Fire</button> <button class="ghost small" data-bp="[bulldog-bead]">Bulldog</button> <button class="ghost small" data-bp="[ibis-bead]">Ibis</button> <button class="ghost small" data-bp="[plover-bead]">Plover</button>
         <button class="ghost small" data-bp="[blank]">Blank</button>
       </div>
@@ -688,6 +709,46 @@ addEventListener('error', ev => {
     </div>
   </form>
 </dialog>
+<dialog id="qrDlg" aria-labelledby="qrTitle">
+  <form id="qrForm" method="dialog">
+    <h2 id="qrTitle">QR code bead</h2>
+    <p class="hint">Creates a scannable QR code (V1–V3, up to 29×29 squares) shaped like your main beads. Larger beads and Square shape scan best.</p>
+    <div class="qbody">
+      <div class="qfields">
+        <div class="qfield"><label for="qrType">QR type</label>
+          <select id="qrType">
+            <option value="url">Website / URL</option>
+            <option value="phone">Phone number</option>
+            <option value="wifi">Wi-Fi network</option>
+            <option value="email">Email address</option>
+            <option value="text">Plain text</option>
+          </select>
+        </div>
+        <div class="qfield" data-qr-grp="url"><label for="qrUrl">Website URL</label><input id="qrUrl" type="text" maxlength="120" spellcheck="false" placeholder="strungcharms.com"></div>
+        <div class="qfield" data-qr-grp="phone" hidden><label for="qrPhone">Phone number</label><input id="qrPhone" type="tel" maxlength="40" spellcheck="false" placeholder="+61 412 345 678"></div>
+        <div data-qr-grp="wifi" hidden>
+          <div class="qfields">
+            <div class="qfield"><label for="qrWifiSsid">Network name (SSID)</label><input id="qrWifiSsid" type="text" maxlength="40" spellcheck="false" placeholder="MyWiFi"></div>
+            <div class="qfield" id="qrWifiPassRow"><label for="qrWifiPass">Password</label><input id="qrWifiPass" type="text" maxlength="40" spellcheck="false" placeholder="Password"></div>
+            <div class="qfield"><label for="qrWifiSec">Security</label><select id="qrWifiSec"><option value="WPA">WPA / WPA2 / WPA3</option><option value="nopass">None (open)</option><option value="WEP">WEP</option></select></div>
+          </div>
+        </div>
+        <div class="qfield" data-qr-grp="email" hidden><label for="qrEmail">Email address</label><input id="qrEmail" type="email" maxlength="60" spellcheck="false" placeholder="hello@example.com"></div>
+        <div class="qfield" data-qr-grp="text" hidden><label for="qrText">Text</label><input id="qrText" type="text" maxlength="80" spellcheck="false" placeholder="Short message…"></div>
+        <div class="qfield"><label for="qrPad">Padding <output id="qrPadV" for="qrPad">1.5 mm</output></label><input id="qrPad" type="range" min="0" max="8" step="0.5" value="1.5"></div>
+        <label class="check"><input type="checkbox" id="qrRound"> Round QR (decorative outer squares)</label>
+      </div>
+      <div class="qside">
+        <canvas id="qrPrev" width="148" height="148" aria-hidden="true"></canvas>
+        <div id="qrMeta">V1–V3 (up to 53 bytes)</div>
+      </div>
+    </div>
+    <div class="btns">
+      <button type="button" class="ghost" id="qrCancel">Cancel</button>
+      <button type="submit" id="qrOk">Add bead</button>
+    </div>
+  </form>
+</dialog>
 <dialog id="shotDlg" aria-label="Screenshot">
   <img id="shotImg" alt="Screenshot of the preview">
   <div class="btns">
@@ -725,6 +786,7 @@ addEventListener('error', ev => {
     <dt><kbd>Enter</kbd></dt><dd>Start the next cord</dd>
     <dt><kbd>[heart]</kbd></dt><dd>Extra and icon beads go in brackets (e.g. <kbd>[instagram]</kbd> as a letter bead, <kbd>[instagram-bead]</kbd> as a spacer)</dd>
     <dt><kbd>&lt;20\n27&gt;</kbd></dt><dd>Several characters on one bead; <kbd>\n</kbd> starts a new row. Or press <b>+ Text bead</b> beside the name box (or <b>Text…</b> in the bead editor) and type them, with Enter for a new row</dd>
+    <dt><kbd>[qr:…]</kbd></dt><dd>A scannable V1–V3 QR code bead (URL, phone, Wi-Fi, email or text). Press <b>+ QR</b> beside the name box (or <b>QR…</b> in the bead editor) to build one</dd>
   </dl>
   <h3>Anywhere</h3>
   <dl>
@@ -1331,12 +1393,12 @@ function starParts(W) {
 }
 // more extra bead shapes: kind -> label. Typed as [flower-bead], [soccer-bead], …
 const SHAPES = { flower: 'Flower', cloud: 'Cloud', butterfly: 'Butterfly', gem: 'Gem', paw: 'Paw', crown: 'Crown', football: 'Football', basketball: 'Basketball', soccer: 'Soccer ball', baseball: 'Baseball', softball: 'Softball',
-  smiley: 'Smiley', duck: 'Duck', roundbow: 'Round bow', emerald: 'Emerald',
+  smiley: 'Smiley', duck: 'Duck', roundbow: 'Round bow', cheerbow: 'Cheer bow', emerald: 'Emerald',
   bear: 'Bear', cat: 'Cat', bunny: 'Bunny', ladybug: 'Ladybug', cupcake: 'Cupcake', fire: 'Fire', bulldog: 'Bulldog', ibis: 'Ibis', plover: 'Plover' };
 const holeSpan = p => p.holeAxis === 'none' ? 0 : p.holeShape === 'slot' ? Math.max(p.holeW, p.holeD) : p.holeD;
 // the donut's round hole: as wide as the cord hole's widest way, so a doubled cord (the slot) fits through it side by side
 const donutID = p => Math.max(holeSpan(p), p.holeD);
-const shapeW = (p, kind) => p.diameter * (kind === 'roundbow' ? p.decorPct : p.extraPct * (kind === 'softball' ? 4 / 3 : TRACED[kind]?.k || 1)) / 100; // the round bow sizes with the bow; a softball is 4/3 of a baseball (12 in round against 9 in)
+const shapeW = (p, kind) => p.diameter * (kind === 'roundbow' ? p.decorPct : kind === 'cheerbow' ? p.decorPct * 1.35 : p.extraPct * (kind === 'softball' ? 4 / 3 : TRACED[kind]?.k || 1)) / 100; // the round/cheer bows size with the bow; a softball is 4/3 of a baseball (12 in round against 9 in)
 const rot90 = paths => paths.map(path => path.map(({ X, Y }) => ({ X: -Y, Y: X }))); // clipper paths turned 90°
 // a bead's own turn and mirror (from the bead editor): mirrored left to right first, then turned rot° anticlockwise.
 // inv undoes it. A mirrored path is reversed too, so it keeps its winding.
@@ -1438,6 +1500,16 @@ function decorParts(kind, p) {
         part(c(s * 0.08, 0.02, nr), c(s * 0.3, 0.14, 0.18), c(s * 0.36, -0.01, 0.13)),
         part(c(s * 0.06, -0.02, 0.06), c(s * 0.22, -0.37, 0.05), c(s * 0.35, -0.29, 0.05))])];
       return p.bowRotate ? parts.map(rot90) : parts; // turned like the bow: the cord then only passes through the knot
+    }
+    case 'cheerbow': { // wide-ribbon cheer bow: radiused tall upper loops, rounded centre knot, radiused V-notched swallowtail tails
+      const cordY = turned(p, 'cheerbow') ? axisY : !axisY;
+      const kx = Math.max(0.10, cordY ? 0.10 : need), ky = Math.max(0.115, cordY ? need : 0.115), kr = 0.07;
+      const dx = Math.max(0, kx - kr), dy = Math.max(0, ky - kr);
+      const knot = part(c(-dx, dy, kr), c(dx, dy, kr), c(-dx, -dy, kr), c(dx, -dy, kr));
+      return [knot, ...[-1, 1].flatMap(s => [
+        part(c(s * 0.055, 0.065, 0.055), c(s * 0.055, -0.04, 0.055), c(s * 0.215, 0.39, 0.07), c(s * 0.425, 0.14, 0.07), c(s * 0.31, -0.03, 0.06)),
+        part(c(s * 0.10, -0.03, 0.045), c(s * 0.30, -0.04, 0.05), c(s * 0.255, -0.23, 0.03), c(s * 0.39, -0.355, 0.05)),
+        part(c(s * 0.06, -0.04, 0.045), c(s * 0.25, -0.05, 0.045), c(s * 0.255, -0.23, 0.03), c(s * 0.135, -0.415, 0.05))])];
     }
     case 'bear': // round face, round ears
       return [part(c(0, -0.06, 0.4)), ...[-1, 1].map(s => part(c(s * 0.3, 0.28, 0.15), c(s * 0.15, 0.1, 0.1)))];
@@ -1563,6 +1635,26 @@ function decorDetailUpright(kind, p, bc) {
     case 'roundbow': d = [disc(0, 0.02, 0.09), ...[-1, 1].map(s => line([s * 0.16, 0.06], [s * 0.3, 0.16]))];
       if (p.bowRotate) d = d.map(rot90);
       break;
+    case 'cheerbow': { // 5 separated rounded inset panels: centre knot, 2 upper loops (slotted in solid mode), 2 swallowtail tails
+      const rim = offset(bc.inner, -0.02 * W), gap = Math.max(1.8, 0.042 * W), cr = 0.018 * W;
+      const rnd = ps => { const r = offset(offset(ps, -cr), cr); return r.length ? r : ps; };
+      const knotP = toClip(hull2d([-1, 1].flatMap(sx => [-1, 1].flatMap(sy => circPts(sx * 0.045 * W, sy * 0.050 * W, 0.026 * W, 24)))));
+      const knotGuard = offset(knotP, gap);
+      const gy = gap / (2 * W);
+      d = [knotP, ...[-1, 1].flatMap(s => {
+        const half = s > 0 ? poly([[0.02, -0.6], [0.6, -0.6], [0.6, 0.6], [0.02, 0.6]]) : poly([[-0.6, -0.6], [-0.02, -0.6], [-0.02, 0.6], [-0.6, 0.6]]);
+        const above = s > 0 ? poly([[0, -0.015 + gy], [0.6, -0.057 + gy], [0.6, 0.6], [0, 0.6]]) : poly([[-0.6, -0.057 + gy], [0, -0.015 + gy], [0, 0.6], [-0.6, 0.6]]);
+        const below = s > 0 ? poly([[0, -0.6], [0.6, -0.6], [0.6, -0.057 - gy], [0, -0.015 - gy]]) : poly([[-0.6, -0.6], [0, -0.6], [0, -0.015 - gy], [-0.6, -0.057 - gy]]);
+        let loop = rnd(diff(boolOp(C.ClipType.ctIntersection, rim, boolOp(C.ClipType.ctIntersection, half, above)), knotGuard));
+        if (p.decorArt === 'solid') {
+          const slot = toClip(hull2d([...circPts(s * 0.18 * W, 0.095 * W, 0.022 * W, 24), ...circPts(s * 0.245 * W, 0.19 * W, 0.030 * W, 24)]));
+          loop = diff(loop, slot);
+        }
+        const tail = rnd(diff(boolOp(C.ClipType.ctIntersection, rim, boolOp(C.ClipType.ctIntersection, half, below)), knotGuard));
+        return [loop, tail];
+      })];
+      break;
+    }
     case 'butterfly': d = [-1, 1].flatMap(s => [disc(s * 0.33, 0.2, 0.075), disc(s * 0.26, -0.24, 0.055)]); break;
     case 'gem': d = [line([-0.5, 0.13], [0.5, 0.13]), line([-0.3, 0.36], [-0.17, 0.13], [0, 0.36], [0.17, 0.13], [0.3, 0.36]),
       line([-0.17, 0.13], [0, -0.42]), line([0.17, 0.13], [0, -0.42])]; break;
@@ -1718,7 +1810,7 @@ function beadBody(p, kind = 'main') {
     }
     const pts = local.map(([x, y]) => [cx + x, y - yc]);
     const cs = new M.CrossSection([pts], 'NonZero'), body = cs.revolve(Math.max(64, Math.round(p.donutD * 3))); cs.delete();
-    const bc = { key, hull: body, body, hole: null, outline, inner: [], bounds: ob, T };
+    const bc = { key, hull: body, body, hole: null, outline, inner: [], flat: [], bounds: ob, T };
     bodyCaches.set(key, bc);
     return bc;
   }
@@ -1745,8 +1837,9 @@ function beadBody(p, kind = 'main') {
   let hole = null, body = hull;
   if (p.holeAxis !== 'none') { hole = barrel ? barrelHole(p, T) : holeSolid(p, Math.max(ob.x1 - ob.x0, ob.y1 - ob.y0) * 2 + 20, T); body = hull.subtract(hole); }
   // safe area for letters: inside the flat face, 1 mm clear of the edge rounding
+  const flat = Math.max(e, gw) > 0.01 ? offset(outline, -Math.max(e, gw)) : outline;
   const inner = offset(outline, -(Math.max(eMax, gw) + (SHAPES[kind] || kind === 'iconspacer' ? 0.4 : 1)));
-  const bc = { key, hull, body, hole, outline, inner, bounds: ob, T };
+  const bc = { key, hull, body, hole, outline, inner, flat, bounds: ob, T };
   bodyCaches.set(key, bc);
   return bc;
 }
@@ -1940,14 +2033,231 @@ function taperSolid(paths, z0, z1, g0, g1) {
   const m = M.Manifold.union(parts); for (const q of parts) q.delete();
   return m;
 }
+// Self-contained ISO/IEC 18004 QR encoder for V1–V3 (21×21, 25×25, 29×29)
+const QR_ALNUM = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:';
+const QR_SPECS = [ // [ver, ec, ecBits, dataCw, ecCwPerBlock, blocks]
+  [1, 'H', 2, 9, 17, 1], [1, 'Q', 3, 13, 13, 1], [1, 'M', 0, 16, 10, 1], [1, 'L', 1, 19, 7, 1],
+  [2, 'H', 2, 16, 28, 1], [2, 'Q', 3, 22, 22, 1], [2, 'M', 0, 28, 16, 1], [2, 'L', 1, 34, 10, 1],
+  [3, 'H', 2, 26, 22, 2], [3, 'Q', 3, 34, 18, 2], [3, 'M', 0, 44, 26, 1], [3, 'L', 1, 55, 15, 1]
+];
+const QR_MAX_BYTES = 53; // V3-L byte capacity: 55 data cw - 2 byte header (4 mode + 8 count + 4 term = 16 bits)
+const QR_EXP = new Uint8Array(512), QR_LOG = new Uint8Array(256);
+for (let i = 0, x = 1; i < 255; i++) { QR_EXP[i] = QR_EXP[i + 255] = x; QR_LOG[x] = i; x = (x << 1) ^ (x >= 128 ? 0x11d : 0); }
+const qrMul = (a, b) => a && b ? QR_EXP[QR_LOG[a] + QR_LOG[b]] : 0;
+function qrRsGen(deg) {
+  let g = [1];
+  for (let i = 0; i < deg; i++) {
+    const nxt = new Array(g.length + 1).fill(0);
+    for (let j = 0; j < g.length; j++) { nxt[j] ^= g[j]; nxt[j + 1] ^= qrMul(g[j], QR_EXP[i]); }
+    g = nxt;
+  }
+  return g;
+}
+function qrRsRem(data, deg) {
+  const gen = qrRsGen(deg), rem = new Uint8Array(deg);
+  for (const b of data) {
+    const f = b ^ rem[0];
+    rem.copyWithin(0, 1); rem[deg - 1] = 0;
+    if (f) for (let j = 0; j < deg; j++) rem[j] ^= qrMul(gen[j + 1], f);
+  }
+  return rem;
+}
+function qrFormatBits(ecBits, mask) {
+  const d = (ecBits << 3) | mask;
+  let r = d << 10;
+  for (let b = 14; b >= 10; b--) if ((r >> b) & 1) r ^= 0x537 << (b - 10);
+  return ((d << 10) | r) ^ 0x5412;
+}
+function encodeQR(text) {
+  const s = String(text ?? '');
+  if (!s) return { error: 'empty', bytes: 0 };
+  const bytes = new TextEncoder().encode(s);
+  const isNum = /^[0-9]+$/.test(s);
+  const isAlnum = !isNum && [...s].every(ch => QR_ALNUM.includes(ch));
+  const mode = isNum ? 1 : isAlnum ? 2 : 4;
+  const count = mode === 4 ? bytes.length : s.length;
+  const countBits = mode === 1 ? 10 : mode === 2 ? 9 : 8;
+  const dataBitsLen = mode === 1 ? Math.floor(count / 3) * 10 + (count % 3 === 2 ? 7 : count % 3 === 1 ? 4 : 0)
+    : mode === 2 ? Math.floor(count / 2) * 11 + (count % 2 ? 6 : 0) : count * 8;
+  const needBits = 4 + countBits + dataBitsLen;
+  const spec = QR_SPECS.find(sp => sp[3] * 8 >= needBits);
+  if (!spec) return { error: 'tooLong', bytes: bytes.length };
+  const [ver, ec, ecBits, dataCw, ecCw, blocks] = spec;
+  const bits = [], push = (v, n) => { for (let i = n - 1; i >= 0; i--) bits.push((v >> i) & 1); };
+  push(mode, 4); push(count, countBits);
+  if (mode === 1) {
+    for (let i = 0; i < s.length; i += 3) { const sub = s.slice(i, i + 3); push(+sub, sub.length === 3 ? 10 : sub.length === 2 ? 7 : 4); }
+  } else if (mode === 2) {
+    for (let i = 0; i < s.length; i += 2) {
+      const a = QR_ALNUM.indexOf(s[i]);
+      if (i + 1 < s.length) push(a * 45 + QR_ALNUM.indexOf(s[i + 1]), 11); else push(a, 6);
+    }
+  } else {
+    for (const b of bytes) push(b, 8);
+  }
+  const capBits = dataCw * 8;
+  for (let i = 0; i < 4 && bits.length < capBits; i++) bits.push(0);
+  while (bits.length % 8) bits.push(0);
+  const data = new Uint8Array(dataCw);
+  for (let i = 0; i < bits.length; i += 8) { let v = 0; for (let j = 0; j < 8; j++) v = (v << 1) | bits[i + j]; data[i >> 3] = v; }
+  for (let i = bits.length >> 3, p = 0; i < dataCw; i++, p++) data[i] = p & 1 ? 0x11 : 0xec;
+  const blkLen = dataCw / blocks, blks = [], ecs = [];
+  for (let b = 0; b < blocks; b++) { const d = data.subarray(b * blkLen, (b + 1) * blkLen); blks.push(d); ecs.push(qrRsRem(d, ecCw)); }
+  const codeBits = [], pushC = (v, n) => { for (let i = n - 1; i >= 0; i--) codeBits.push((v >> i) & 1); };
+  for (let i = 0; i < blkLen; i++) for (let b = 0; b < blocks; b++) pushC(blks[b][i], 8);
+  for (let i = 0; i < ecCw; i++) for (let b = 0; b < blocks; b++) pushC(ecs[b][i], 8);
+  const N = 17 + 4 * ver;
+  const base = Array.from({ length: N }, () => new Uint8Array(N)), func = Array.from({ length: N }, () => new Uint8Array(N));
+  const setF = (r, c, v) => { if (r >= 0 && r < N && c >= 0 && c < N) { base[r][c] = v ? 1 : 0; func[r][c] = 1; } };
+  const finder = (r0, c0) => {
+    for (let dr = -1; dr <= 7; dr++) for (let dc = -1; dc <= 7; dc++) {
+      const inB = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+      setF(r0 + dr, c0 + dc, inB && (dr === 0 || dr === 6 || dc === 0 || dc === 6 || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4)));
+    }
+  };
+  finder(0, 0); finder(0, N - 7); finder(N - 7, 0);
+  if (ver >= 2) {
+    const a = ver === 2 ? 18 : 22;
+    for (let dr = -2; dr <= 2; dr++) for (let dc = -2; dc <= 2; dc++) setF(a + dr, a + dc, Math.max(Math.abs(dr), Math.abs(dc)) !== 1);
+  }
+  for (let i = 8; i <= N - 9; i++) { setF(6, i, !(i & 1)); setF(i, 6, !(i & 1)); }
+  setF(4 * ver + 9, 8, 1);
+  for (let i = 0; i <= 8; i++) { if (i !== 6) { func[8][i] = 1; func[i][8] = 1; } }
+  for (let i = N - 8; i < N; i++) func[8][i] = 1;
+  for (let i = N - 7; i < N; i++) func[i][8] = 1;
+  let bi = 0, dir = -1;
+  for (let c = N - 1; c > 0; c -= 2) {
+    if (c === 6) c--;
+    for (let step = 0; step < N; step++) {
+      const r = dir < 0 ? N - 1 - step : step;
+      for (const cc of [c, c - 1]) if (!func[r][cc]) base[r][cc] = bi < codeBits.length ? codeBits[bi++] : 0;
+    }
+    dir = -dir;
+  }
+  const maskFn = [
+    (r, c) => ((r + c) & 1) === 0, (r) => (r & 1) === 0, (r, c) => c % 3 === 0, (r, c) => (r + c) % 3 === 0,
+    (r, c) => ((Math.floor(r / 2) + Math.floor(c / 3)) & 1) === 0, (r, c) => ((r * c) & 1) + ((r * c) % 3) === 0,
+    (r, c) => ((((r * c) & 1) + ((r * c) % 3)) & 1) === 0, (r, c) => ((((r + c) & 1) + ((r * c) % 3)) & 1) === 0
+  ];
+  const penalty = g => {
+    let pen = 0, dark = 0;
+    for (let r = 0; r < N; r++) {
+      let lr = -1, rr = 0, lc = -1, rc = 0;
+      for (let c = 0; c < N; c++) {
+        dark += g[r][c];
+        if (g[r][c] === lr) { if (++rr === 5) pen += 3; else if (rr > 5) pen++; } else { lr = g[r][c]; rr = 1; }
+        if (g[c][r] === lc) { if (++rc === 5) pen += 3; else if (rc > 5) pen++; } else { lc = g[c][r]; rc = 1; }
+      }
+    }
+    for (let r = 0; r < N - 1; r++) for (let c = 0; c < N - 1; c++) {
+      const v = g[r][c];
+      if (v === g[r][c + 1] && v === g[r + 1][c] && v === g[r + 1][c + 1]) pen += 3;
+    }
+    const pat = (a, i) => (a(i) && !a(i + 1) && a(i + 2) && a(i + 3) && a(i + 4) && !a(i + 5) && a(i + 6)
+      && ((i + 10 < N && !a(i + 7) && !a(i + 8) && !a(i + 9) && !a(i + 10)) || (i >= 4 && !a(i - 1) && !a(i - 2) && !a(i - 3) && !a(i - 4)))) ? 40 : 0;
+    for (let r = 0; r < N; r++) for (let c = 0; c <= N - 7; c++) pen += pat(i => g[r][i], c) + pat(i => g[i][r], c);
+    return pen + Math.floor(Math.abs(dark * 100 / (N * N) - 50) / 5) * 10;
+  };
+  let best = null, bestPen = Infinity;
+  for (let m = 0; m < 8; m++) {
+    const g = base.map((row, r) => row.map((v, c) => func[r][c] ? v : v ^ (maskFn[m](r, c) ? 1 : 0)));
+    const fmt = qrFormatBits(ecBits, m);
+    for (let k = 0; k < 15; k++) {
+      const bit = (fmt >> (14 - k)) & 1;
+      if (k < 6) g[8][k] = bit; else if (k === 6) g[8][7] = bit; else if (k === 7) g[8][8] = bit;
+      else if (k === 8) g[7][8] = bit; else g[14 - k][8] = bit;
+      if (k < 7) g[N - 1 - k][8] = bit; else g[8][N - 15 + k] = bit;
+    }
+    const pen = penalty(g);
+    if (pen < bestPen) { bestPen = pen; best = g; }
+  }
+  return { ver, size: N, ec, bytes: bytes.length, modules: best };
+}
+const QR_PAD_DEF = 1.5;
+const qrDefRound = p => p.shape === 'circle';
+const clampQrPad = v => Math.max(0, Math.min(8, Math.round((parseFloat(v) || 0) * 2) / 2));
+function qrFitSize(N, p, bc, pad = QR_PAD_DEF) {
+  const safe = offset(bc.flat || bc.inner, -(0.4 + Math.max(0, pad)));
+  if (!safe.length) return 0;
+  let lo = 0, hi = p.diameter;
+  const fits = s => {
+    const h = Math.round((s / 2) * S);
+    const box = [[{ X: -h, Y: -h }, { X: h, Y: -h }, { X: h, Y: h }, { X: -h, Y: h }]];
+    return diff(box, safe).reduce((a, pp) => a + Math.abs(C.Clipper.Area(pp)), 0) / (S * S) <= 0.05;
+  };
+  for (let i = 0; i < 16; i++) { const mid = (lo + hi) / 2; if (fits(mid)) lo = mid; else hi = mid; }
+  return lo > 0.5 ? lo : 0;
+}
+function qrCircleRadius(p, bc, pad = QR_PAD_DEF) {
+  const safe = offset(bc.flat || bc.inner, -(0.4 + Math.max(0, pad)));
+  if (!safe.length) return 0;
+  let lo = 0, hi = p.diameter / 2;
+  const fits = r => diff(circle(0, 0, r, 48), safe).reduce((a, pp) => a + Math.abs(C.Clipper.Area(pp)), 0) / (S * S) <= 0.05;
+  for (let i = 0; i < 16; i++) { const mid = (lo + hi) / 2; if (fits(mid)) lo = mid; else hi = mid; }
+  return lo > 0.5 ? lo : 0;
+}
+function qrLayout(qr, p, bc, pad = QR_PAD_DEF, isRound = qrDefRound(p), seedStr = '') {
+  const N = qr.size;
+  if (!isRound) {
+    const side = qrFitSize(N, p, bc, pad);
+    if (side <= 0) return { side: 0, mod: 0, cells: [] };
+    const cells = [];
+    for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) if (qr.modules[r][c]) cells.push([r, c]);
+    return { side, mod: side / N, cells };
+  }
+  const R = qrCircleRadius(p, bc, pad);
+  if (R <= 0) return { side: 0, mod: 0, cells: [] };
+  const side = R * Math.SQRT2, mod = side / N, cells = [];
+  let seed = 2166136261;
+  const ss = seedStr || qr.ver + ':' + qr.ec;
+  for (let i = 0; i < ss.length; i++) { seed ^= ss.charCodeAt(i); seed = Math.imul(seed, 16777619); }
+  const fill = (r, c) => {
+    let h = Math.imul(seed ^ (Math.imul(r, 374761393) + Math.imul(c, 668265263)), 2246822519);
+    h = Math.imul(h ^ (h >>> 13), 3266489917);
+    return ((h ^ (h >>> 16)) >>> 0) / 4294967296 < 0.46;
+  };
+  const M2 = Math.ceil(R / mod - N / 2) + 1;
+  for (let r = -M2; r < N + M2; r++) {
+    const y1 = (N / 2 - r) * mod, y0 = y1 - mod, ym = Math.max(Math.abs(y0), Math.abs(y1));
+    for (let c = -M2; c < N + M2; c++) {
+      if (r >= 0 && r < N && c >= 0 && c < N) { if (qr.modules[r][c]) cells.push([r, c]); continue; }
+      if (r >= -1 && r <= N && c >= -1 && c <= N) continue; // quiet moat around whole QR
+      if ((r >= -2 && r <= 8 && c >= -2 && c <= 8) || (r >= -2 && r <= 8 && c >= N - 9 && c <= N + 1) || (r >= N - 9 && r <= N + 1 && c >= -2 && c <= 8)) continue;
+      const x0 = (c - N / 2) * mod, x1 = x0 + mod, xm = Math.max(Math.abs(x0), Math.abs(x1));
+      if (Math.hypot(xm, ym) > R) continue;
+      if (fill(r, c)) cells.push([r, c]);
+    }
+  }
+  return { side, mod, R, cells };
+}
+function qrToPaths(qr, p, bc, pad = QR_PAD_DEF, isRound = qrDefRound(p), seedStr = '') {
+  const lay = qrLayout(qr, p, bc, pad, isRound, seedStr);
+  if (lay.side <= 0) return { paths: [], modMm: 0, side: 0 };
+  const N = qr.size, mod = lay.mod, byRow = new Map(), rects = [];
+  for (const [r, c] of lay.cells) { if (!byRow.has(r)) byRow.set(r, []); byRow.get(r).push(c); }
+  for (const [r, cols] of byRow) {
+    cols.sort((a, b) => a - b);
+    const y1 = Math.round((N / 2 - r) * mod * S), y0 = Math.round((N / 2 - (r + 1)) * mod * S);
+    for (let i = 0; i < cols.length;) {
+      const c0 = cols[i];
+      let c1 = c0 + 1;
+      while (i + 1 < cols.length && cols[i + 1] === c1) { i++; c1++; }
+      i++;
+      const x0 = Math.round((c0 - N / 2) * mod * S), x1 = Math.round((c1 - N / 2) * mod * S);
+      rects.push([{ X: x0, Y: y0 }, { X: x1, Y: y0 }, { X: x1, Y: y1 }, { X: x0, Y: y1 }]);
+    }
+  }
+  // tiny inset separates diagonal checkerboard vertices so Manifold-3D always receives a clean 2-manifold
+  return { paths: offset(union(rects), -0.01), modMm: mod, side: lay.side };
+}
 // kind other than main: an extra bead with markings; its body prints in the accent filament
-function buildBead(paths, p, label, kind = 'main') {
+function buildBead(paths, p, label, kind = 'main', noMoat = false) {
   const bc = beadBody(p, kind), T = bc.T, bin = [];
   const keep = x => (x && bin.push(x), x);
   let body = bc.body, letter = null, moat = null;
   const add = (a, b) => !b ? a : a ? keep(a.add(b)) : b;
   const slope = p.letterEdge === 'angled' && p.letterMode !== 'inlay' ? Math.tan(p.edgeAngle * Math.PI / 180) : 0;
-  const withMoat = hasMoat(p) && kind === 'main';
+  const withMoat = hasMoat(p) && kind === 'main' && !noMoat;
   // the letter work on one face, built on the top face (z = T); the bottom face's is turned over onto z = 0
   const face = (pp, under) => {
     const turn = m => under ? keep(keep(m.mirror([0, 0, 1])).translate([0, 0, T])) : m;
@@ -2019,6 +2329,7 @@ function buildBead(paths, p, label, kind = 'main') {
 const DECOR = { blank: ['blank', 'Blank'], puck: ['puck', 'Puck'], barrel: ['barrel', 'Barrel'], donut: ['donut', 'Donut'], 'heart-bead': ['heartbead', 'Heart bead'], heartbead: ['heartbead', 'Heart bead'], bow: ['bow', 'Bow'], cube: ['cube', 'Cube'], 'star-bead': ['starbead', 'Star bead'], starbead: ['starbead', 'Star bead'] };
 for (const [k, l] of Object.entries(SHAPES)) DECOR[k + '-bead'] = DECOR[k + 'bead'] = [k, l];
 DECOR['soccerball-bead'] = DECOR.soccer;
+DECOR.cheerbow = DECOR['cheerbow-bead'];
 // every bead token keeps its source text (src) and the non-bead text before it (gap), so the name can be rewritten after edits
 // per-bead colours and size, written after the bead in the name: A{#ff0000} (bead), A{#ff0000,#ffffff} (bead, letter),
 // A{,#ffffff} (letter), A{,,80%} (size, % of the normal size; the thickness and cord hole stay the same),
@@ -2046,7 +2357,7 @@ function tokenize(name, p) {
   // each line of the name is its own cord; the newline is kept in the gap before the next bead so edits keep it
   const add = tk => { joined = false; tk.src = tk.src ?? ''; tk.mod = ''; tk.gap = gap; tk.line = line; gap = ''; out.push(tk); };
   // <…> is one bead with several characters, \n inside it starts a new row: <'27>, <2027>, <20\n27>
-  const re = /\[([^\]]*)\]|(\s)|(\{[#0-9a-fA-FrRmMhHvV,%]*\})|<([^<>\n]*)>|(.)/gsu;
+  const re = /\[((?:\\\]|[^\]\n])*)\]|(\s)|(\{[#0-9a-fA-FrRmMhHvV,%]*\})|<([^<>\n]*)>|(.)/gsu;
   for (const m of name.matchAll(re)) {
     if (m[3] !== undefined) { // colour modifier: belongs to the bead right before it
       const last = out[out.length - 1];
@@ -2057,6 +2368,15 @@ function tokenize(name, p) {
       continue;
     }
     if (m[1] !== undefined) {
+      const qm = m[1].match(/^qr(?:@(?:(\d+(?:\.\d+)?)([rs])?|([rs])))?:/i);
+      if (qm) {
+        const pad = qm[1] != null ? clampQrPad(qm[1]) : QR_PAD_DEF;
+        const st = (qm[2] || qm[3] || '').toLowerCase(), round = st === 'r' ? true : st === 's' ? false : null;
+        const payload = m[1].slice(qm[0].length).replace(/\\\]/g, ']').trim();
+        if (!payload) { warn.push('Empty [qr:] bead: use + QR to create a QR code.'); gap += m[0]; }
+        else add({ type: 'qr', value: payload, pad, round, label: 'QR: ' + (payload.length > 22 ? payload.slice(0, 21) + '…' : payload), src: m[0] });
+        continue;
+      }
       const raw = m[1].toLowerCase().trim(), d = DECOR[raw];
       if (d) { add(d[0] === 'blank' ? { type: 'blank', label: 'Blank', src: m[0] } : { type: 'decor', value: d[0], label: d[1], src: m[0] }); continue; }
       const sp = raw.endsWith('-bead'), e = findIcon(sp ? raw.slice(0, -5) : raw);
@@ -2162,6 +2482,7 @@ showTab('extras'); // every visit starts on the spacer beads
 function resize() {
   const w = view.clientWidth, h = view.clientHeight; renderer.setSize(w, h, false);
   perspCam.aspect = w / h; perspCam.updateProjectionMatrix(); isoFrustum();
+  positionBeadPanel(false, true);
 }
 function useCamera(cam) {
   if (camera === cam) return;
@@ -2249,7 +2570,7 @@ function fitView(mode = 'persp', force = false) {
 function screenshot() {
   const box = new THREE.Box3().setFromObject(modelGroup); if (box.isEmpty()) return status('Nothing to take a picture of yet: type a name in the box at the top first.', true);
   clearTimeout(isoTimer); isoAnim = null;
-  const sel = selected; selected = null; showSelection();
+  const sel = selected, side = bpSide; selected = null; showSelection();
   fitCurrent(); controls.update(); camera.updateMatrixWorld();
   let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
   // screen extent from each object's own box: the corners of one box around everything overshoot in perspective
@@ -2295,7 +2616,7 @@ function screenshot() {
     lines.forEach((l, i) => ctx.fillText(l, W / 2, H + fs * (1.35 + 1.5 * i)));
   }
   camera.clearViewOffset(); renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); resize();
-  selected = sel; showSelection();
+  bpSide = side; selected = sel; showSelection();
   cv.toBlob(b => {
     if (!b) return status('Could not make the screenshot.', true);
     shotBlob = b;
@@ -2510,6 +2831,42 @@ function selMat(mat) {
   const m = selMats.get(mat); m.color.copy(mat.color); return m;
 }
 function realTokens() { return (built?.tokens || []).filter(t => !t.auto); }
+let bpSide = null;
+function positionBeadPanel(allowFlip = true, snapNow = false) {
+  const panel = $('beadPanel');
+  if (panel.hidden || selected == null || !$('colPop').hidden) return;
+  const viewW = view.clientWidth;
+  if (viewW <= 800) { panel.style.setProperty('--bp-x', '0px'); return; }
+  const pad = 16, panelW = panel.offsetWidth || Math.min(380, viewW - 32), rightX = Math.max(0, viewW - panelW - 2 * pad);
+  const g = beadGroups.find(o => o.userData.ri === selected && !o.userData.auto);
+  if (g) {
+    modelGroup.updateMatrixWorld(true); camera.updateMatrixWorld();
+    const bb = new THREE.Box3().setFromObject(g);
+    if (!bb.isEmpty()) {
+      let bx0 = Infinity, bx1 = -Infinity;
+      for (let i = 0; i < 8; i++) {
+        const v = new THREE.Vector3(i & 1 ? bb.max.x : bb.min.x, i & 2 ? bb.max.y : bb.min.y, i & 4 ? bb.max.z : bb.min.z).project(camera);
+        const x = (v.x + 1) * 0.5 * viewW;
+        bx0 = Math.min(bx0, x); bx1 = Math.max(bx1, x);
+      }
+      bx0 = Math.max(0, Math.min(viewW, bx0)); bx1 = Math.max(0, Math.min(viewW, bx1));
+      const bx = (bx0 + bx1) / 2;
+      if (bpSide == null) bpSide = bx < viewW / 2 ? 'right' : 'left';
+      else if (allowFlip) {
+        const buf = 24;
+        const hitLeft = bx0 < pad + panelW + buf, hitRight = bx1 > viewW - pad - panelW - buf;
+        const leftClear = bx0 - (pad + panelW), rightClear = (viewW - pad - panelW) - bx1;
+        if (bpSide === 'left' && hitLeft && rightClear > leftClear + 20) bpSide = 'right';
+        else if (bpSide === 'right' && hitRight && leftClear > rightClear + 20) bpSide = 'left';
+      }
+    } else if (bpSide == null) bpSide = 'right';
+  } else if (bpSide == null) bpSide = 'right';
+  const target = (bpSide === 'right' ? rightX : 0) + 'px';
+  if (snapNow) {
+    panel.classList.add('no-anim'); panel.style.setProperty('--bp-x', target);
+    panel.offsetWidth; panel.classList.remove('no-anim');
+  } else panel.style.setProperty('--bp-x', target);
+}
 function showSelection() {
   const real = realTokens();
   if (selected != null && selected >= real.length) selected = null;
@@ -2517,8 +2874,8 @@ function showSelection() {
     const on = selected != null && g.userData.ri === selected && !g.userData.auto;
     for (const m of g.children) m.material = on ? selMat(m.userData.mat) : m.userData.mat;
   }
-  const panel = $('beadPanel');
-  if (selected == null) { panel.hidden = true; return; }
+  const panel = $('beadPanel'), wasHidden = panel.hidden;
+  if (selected == null) { panel.hidden = true; bpSide = null; return; }
   const tk = real[selected];
   panel.hidden = false;
   const nl = new Set(real.map(t => t.line)).size, inLine = real.filter(t => t.line === tk.line), k = inLine.indexOf(tk);
@@ -2533,12 +2890,13 @@ function showSelection() {
   $('bpColInfo').textContent = it ? `Filament slot: bead ${partExt(it, baseKey(it), bp)}` + (hasLetter ? `, ${isSp ? 'marking' : 'letter'} ${partExt(it, 'letter', bp)}` : '') + (tk.col ? ' (own colour)' : '') : '';
   if (document.activeElement !== $('bpSize')) { $('bpSize').value = tk.size || 100; $('bpSizeV').value = (tk.size || 100) + '%'; }
   const xfOk = tk.type !== 'blank' && !(tk.type === 'decor' && !XF_KINDS(tk.value));
-  $('bpRot').disabled = $('bpMirror').disabled = !xfOk; $('bpXfReset').disabled = !tk.rot && !tk.mirror;
+  $('bpRot').disabled = !xfOk; $('bpMirror').disabled = !xfOk || tk.type === 'qr'; $('bpXfReset').disabled = !tk.rot && !tk.mirror;
   $('bpXfV').value = !xfOk ? 'Not for this bead' : [tk.rot ? tk.rot + '°' : '', tk.mirror ? 'mirrored' : ''].filter(Boolean).join(', ');
   $('bpXfInfo').hidden = !$('bpXfV').value;
   const noHole = bp.holeAxis === 'none';
   $('bpAxis').value = noHole ? 'x' : tk.axis || bp.holeAxis; $('bpAxis').disabled = $('bpAxisCord').disabled = noHole;
   $('bpLeft').disabled = selected === 0; $('bpRight').disabled = selected === real.length - 1;
+  positionBeadPanel(true, wasHidden);
 }
 // rewrite the name from a new list of beads {src, line}: each line (cord) keeps its line break, and non-bead text
 // (spaces) stays at the same positions within its line
@@ -3310,7 +3668,9 @@ async function buildItems(p, token) {
   const base = p;
   // a bead whose cord hole runs the other way from the rest (A{,,,v} on a side-to-side name): its own hole direction
   const crossOf = t => t.axis && base.holeAxis !== 'none' && t.axis !== base.holeAxis ? t.axis : null;
-  const keyOf = t => t.type + (t.spacer ? ':sp:' : ':') + (t.type === 'icon' ? t.value[0] : t.value || '') + ((t.size || 100) === 100 ? '' : '@' + t.size)
+  const keyOf = t => t.type + (t.spacer ? ':sp:' : ':') + (t.type === 'icon' ? t.value[0] : t.value || '')
+    + (t.type === 'qr' ? (t.pad !== QR_PAD_DEF ? '/p' + t.pad : '') + (t.round != null ? (t.round ? '/qr' : '/qs') : '') : '')
+    + ((t.size || 100) === 100 ? '' : '@' + t.size)
     + (t.rot ? '/r' + t.rot : '') + (t.mirror ? '/m' : '') + (crossOf(t) ? '/' + crossOf(t) : '');
   // many new beads (a quick set, a pasted list) take seconds: show a progress bar and let the page draw it between beads
   const todo = new Set(tokens.map(keyOf).filter(k => !beadCache.has(k))).size, slow = todo > 6;
@@ -3328,8 +3688,24 @@ async function buildItems(p, token) {
     if (t.type === 'char' && lacks(t.value)) missing.add(t.label);
     if (!beadCache.has(key) && t.type === 'decor') beadCache.set(key, buildDecor(t.value, p, t.label));
     if (!beadCache.has(key)) {
-      let paths = [], baseRef = null, kind = 'main', fitP = p;
-      if (t.type === 'char') {
+      let paths = [], baseRef = null, kind = 'main', fitP = p, skipFit = false, noMoat = false;
+      if (t.type === 'qr') {
+        skipFit = true; noMoat = true;
+        const qr = encodeQR(t.value);
+        if (qr.error) {
+          warn.push(qr.error === 'tooLong'
+            ? `QR code is too long for V3 (${qr.bytes} bytes; max ${QR_MAX_BYTES} bytes): shorten it or use + QR.`
+            : 'Empty QR code bead: that bead is left blank.');
+        } else {
+          const bc = beadBody(p, 'main'), res = qrToPaths(qr, p, bc, t.pad, t.round != null ? t.round : qrDefRound(p), t.value);
+          paths = res.paths;
+          if (!paths.length) warn.push('QR padding is too large for this bead size: lower Padding under QR…, or raise Bead size.');
+          else {
+            if (t.rot) { paths = xfPaths(paths, t.rot, false); if (t.rot % 90) paths = fitGlyph(paths, { ...p, letterY: 0, fitPct: 92 }, bc); }
+            if (res.modMm < 0.6) warn.push(`QR code squares are ${res.modMm.toFixed(2)} mm wide (under 0.6 mm may not scan cleanly on a 0.4 mm nozzle): raise Bead size, pick Square shape, or enlarge that bead.`);
+          }
+        }
+      } else if (t.type === 'char') {
         const opt = { sizeBy: 'cap', textHeight: capH, letterSpacing: 0, wordSpacing: 0, curveSeg: p.curveSeg, textBold: p.textBold,
           baseline: /[\p{L}\p{N}]/u.test(t.value) }; // letters and digits line up on the baseline (É, Ñ, Q, g); symbols are centred
         if (t.multi) {
@@ -3361,9 +3737,9 @@ async function buildItems(p, token) {
         }
       }
       // a letter or emoji turns and mirrors on its bead, about the bead's centre (the bead and its cord hole stay put)
-      if (t.rot || t.mirror) { paths = xfPaths(paths, t.rot || 0, !!t.mirror); if (baseRef) baseRef = xfPaths(baseRef, t.rot || 0, !!t.mirror); }
-      paths = fitGlyph(paths, fitP, beadBody(p, kind), baseRef);
-      beadCache.set(key, buildBead(paths, p, t.label, kind));
+      if (!skipFit && (t.rot || t.mirror)) { paths = xfPaths(paths, t.rot || 0, !!t.mirror); if (baseRef) baseRef = xfPaths(baseRef, t.rot || 0, !!t.mirror); }
+      if (!skipFit) paths = fitGlyph(paths, fitP, beadBody(p, kind), baseRef);
+      beadCache.set(key, buildBead(paths, p, t.label, kind, noMoat));
       done++;
       if (slow && performance.now() - lastYield > 60) {
         progress(`Building beads: ${done} of ${todo}`, done, todo);
@@ -3610,7 +3986,7 @@ async function currentItems() { const p = readParams(); return { ...(await build
 // file name: strungcharms_<letters only: no [tokens], no per-bead {colours}>[_<project>][_<yyyymmdd>]
 const fname = (p, project, dated) => {
   const d = new Date(), ymd = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
-  return ['strungcharms', safeName(p.name.replace(/\[[^\]]*\]|\{[^}]*\}/g, '').trim() || 'name'), project && safeName(project), dated && ymd].filter(Boolean).join('_');
+  return ['strungcharms', safeName(p.name.replace(/\[(?:\\\]|[^\]])*\]|\{[^}]*\}/g, '').trim() || 'name'), project && safeName(project), dated && ymd].filter(Boolean).join('_');
 };
 const NOTHING = 'Nothing to export yet: type a name in the box at the top first.';
 let expKind = '3mf';
@@ -3876,6 +4252,175 @@ $('textForm').addEventListener('submit', ev => {
 });
 $('textBeadBtn').onclick = () => openTextDlg(null);
 $('bpTextBtn').onclick = () => { if (selected == null) return; const tk = realTokens()[selected]; openTextDlg(selected, tk ? srcRows(tk.src) : []); };
+// QR code bead dialog (V1-V3): URL default, Phone, Wi-Fi, Email or Plain text
+const qrEscWifi = s => s.replace(/([\\;,:"])/g, '\\$1');
+const qrUnescWifi = s => s.replace(/\\([\\;,:"])/g, '$1');
+function qrPayload() {
+  const t = $('qrType').value;
+  if (t === 'url') {
+    const v = $('qrUrl').value.trim();
+    return !v ? '' : /^[a-z][a-z0-9+.-]*:/i.test(v) ? v : 'https://' + v;
+  }
+  if (t === 'phone') {
+    const v = $('qrPhone').value.trim().replace(/[^\d+]/g, '');
+    return v && /\d/.test(v) ? 'tel:' + v : '';
+  }
+  if (t === 'wifi') {
+    const ssid = $('qrWifiSsid').value, sec = $('qrWifiSec').value, pass = $('qrWifiPass').value;
+    if (!ssid) return '';
+    return sec === 'nopass' ? `WIFI:T:nopass;S:${qrEscWifi(ssid)};;` : `WIFI:T:${sec};S:${qrEscWifi(ssid)};P:${qrEscWifi(pass)};;`;
+  }
+  if (t === 'email') { const v = $('qrEmail').value.trim(); return v ? 'mailto:' + v : ''; }
+  return $('qrText').value.trim();
+}
+const qrSrc = (payload, pad = QR_PAD_DEF, round = null) => {
+  const ps = Math.abs(pad - QR_PAD_DEF) < 1e-6 ? '' : String(+pad.toFixed(1));
+  const rs = round === true ? 'r' : round === false ? 's' : '';
+  const opt = ps || rs ? '@' + ps + rs : '';
+  return `[qr${opt}:${payload.replace(/\]/g, '\\]')}]`;
+};
+function parseQrSrc(src) {
+  const m = src && src.endsWith(']') ? src.slice(1, -1).match(/^qr(?:@(?:(\d+(?:\.\d+)?)([rs])?|([rs])))?:/i) : null;
+  const pad = m ? (m[1] != null ? clampQrPad(m[1]) : QR_PAD_DEF) : null;
+  const st = (m && (m[2] || m[3]) || '').toLowerCase(), round = st === 'r' ? true : st === 's' ? false : null;
+  const raw = m ? src.slice(1, -1).slice(m[0].length).replace(/\\\]/g, ']').trim() : '';
+  if (/^tel:/i.test(raw)) return { type: 'phone', phone: raw.slice(4), pad, round };
+  if (/^mailto:/i.test(raw)) return { type: 'email', email: raw.slice(7), pad, round };
+  if (/^WIFI:/i.test(raw)) {
+    const pick = k => { const u = raw.slice(5).match(new RegExp(`(?:^|;)${k}:((?:\\\\.|[^;])*)`, 'i')); return u ? qrUnescWifi(u[1]) : ''; };
+    return { type: 'wifi', sec: pick('T') || 'WPA', ssid: pick('S'), pass: pick('P'), pad, round };
+  }
+  if (!raw || /^https?:\/\//i.test(raw)) return { type: 'url', url: raw, pad, round };
+  return { type: 'text', text: raw, pad, round };
+}
+let qrTarget = null, lastQrPad = QR_PAD_DEF;
+function syncQrType() {
+  const t = $('qrType').value;
+  document.querySelectorAll('#qrDlg [data-qr-grp]').forEach(g => g.hidden = g.dataset.qrGrp !== t);
+  $('qrWifiPassRow').hidden = t === 'wifi' && $('qrWifiSec').value === 'nopass';
+}
+function qrPreview() {
+  const pad = clampQrPad($('qrPad').value), isRound = $('qrRound').checked;
+  $('qrPadV').textContent = pad.toFixed(1) + ' mm';
+  const payload = qrPayload(), meta = $('qrMeta'), cv = $('qrPrev'), ctx = cv.getContext('2d');
+  let p = built?.p || readParams();
+  if (qrTarget != null) {
+    const tk = realTokens()[qrTarget];
+    if (tk?.col?.body || tk?.col?.letter || tk?.size) {
+      const k = (tk.size || 100) / 100;
+      p = { ...p, diameter: p.diameter * k, beadColor: tk.col?.body || p.beadColor, letterColor: tk.col?.letter || p.letterColor };
+    }
+  }
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  ctx.fillStyle = '#15161a'; ctx.fillRect(0, 0, cv.width, cv.height);
+  const bc = typeof M !== 'undefined' && M ? beadBody(p, 'main') : null;
+  let scale = 1, cx = cv.width / 2, cy = cv.height / 2, mx = 0, my = 0;
+  if (bc) {
+    const b = bc.bounds, bw = Math.max(1, b.x1 - b.x0), bh = Math.max(1, b.y1 - b.y0);
+    scale = (cv.width - 12) / Math.max(bw, bh);
+    mx = (b.x0 + b.x1) / 2; my = (b.y0 + b.y1) / 2;
+    const trace = paths => {
+      ctx.beginPath();
+      for (const pp of paths) pp.forEach((q, i) => {
+        const x = cx + (q.X / S - mx) * scale, y = cy - (q.Y / S - my) * scale;
+        i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+      });
+      ctx.closePath();
+    };
+    trace(bc.outline); ctx.fillStyle = p.beadColor || '#f4f1ea'; ctx.fill();
+    ctx.strokeStyle = 'rgba(0,0,0,0.35)'; ctx.lineWidth = 1; ctx.stroke();
+    if (bc.flat?.length && bc.flat !== bc.outline) {
+      trace(bc.flat); ctx.strokeStyle = 'rgba(0,0,0,0.16)'; ctx.lineWidth = 1; ctx.stroke();
+    }
+  } else {
+    ctx.beginPath();
+    if (p.shape === 'square' || p.shape === 'cube') ctx.roundRect(6, 6, cv.width - 12, cv.height - 12, 10);
+    else ctx.arc(cx, cy, cv.width / 2 - 6, 0, Math.PI * 2);
+    ctx.fillStyle = p.beadColor || '#f4f1ea'; ctx.fill();
+    scale = (cv.width - 12) / Math.max(1, p.diameter);
+  }
+  if (!payload) {
+    meta.className = ''; meta.textContent = `V1–V3 (up to ${QR_MAX_BYTES} bytes)`;
+    $('qrOk').disabled = true; return;
+  }
+  const qr = encodeQR(payload);
+  if (qr.error) {
+    meta.className = 'err'; meta.textContent = `Too long for V3 (${qr.bytes}/${QR_MAX_BYTES} B). Shorten it.`;
+    $('qrOk').disabled = true; return;
+  }
+  const N = qr.size;
+  let lay;
+  if (bc) {
+    lay = qrLayout(qr, p, bc, pad, isRound, payload);
+  } else {
+    const lim = (p.shape === 'square' || p.shape === 'cube' ? p.diameter - 2 * p.edgeSize : (p.diameter - 2 * p.edgeSize) * Math.SQRT1_2) - 2 * (0.4 + pad);
+    const side = Math.max(0, lim), cells = [];
+    for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) if (qr.modules[r][c]) cells.push([r, c]);
+    lay = { side, mod: side / N, cells };
+  }
+  if (lay.side <= 0) {
+    meta.className = 'err'; meta.textContent = 'Padding is too large for this bead size.';
+    $('qrOk').disabled = true; return;
+  }
+  const modPx = lay.mod * scale, qx0 = cx - mx * scale - (N / 2) * modPx, qy0 = cy + my * scale - (N / 2) * modPx;
+  ctx.fillStyle = p.letterColor || '#1c1c1f';
+  for (const [r, c] of lay.cells) {
+    const x0 = Math.round(qx0 + c * modPx), x1 = Math.round(qx0 + (c + 1) * modPx);
+    const y0 = Math.round(qy0 + r * modPx), y1 = Math.round(qy0 + (r + 1) * modPx);
+    ctx.fillRect(x0, y0, Math.max(1, x1 - x0), Math.max(1, y1 - y0));
+  }
+  const modMm = lay.mod;
+  meta.className = modMm < 0.6 ? 'warn' : '';
+  meta.textContent = `V${qr.ver} (${N}×${N}${isRound ? ' round' : ''}) · EC ${qr.ec} · ${qr.bytes}/${QR_MAX_BYTES} B · ~${modMm.toFixed(2)} mm/sq`
+    + (modMm < 0.6 ? ' (thin for 0.4 mm nozzle)' : '');
+  $('qrOk').disabled = false;
+}
+function openQrDlg(target, src = '') {
+  qrTarget = target;
+  const d = parseQrSrc(src), p = built?.p || readParams();
+  $('qrType').value = d.type;
+  $('qrUrl').value = d.url || '';
+  $('qrPhone').value = d.phone || '';
+  $('qrWifiSsid').value = d.ssid || '';
+  $('qrWifiPass').value = d.pass || '';
+  $('qrWifiSec').value = d.sec || 'WPA';
+  $('qrText').value = d.text || '';
+  $('qrEmail').value = d.email || '';
+  $('qrPad').value = d.pad ?? lastQrPad;
+  $('qrRound').checked = d.round != null ? d.round : qrDefRound(p);
+  $('qrOk').textContent = target == null ? 'Add bead' : 'Change bead';
+  syncQrType(); qrPreview();
+  $('qrDlg').showModal();
+  const focusEl = $('qrDlg').querySelector(`[data-qr-grp="${d.type}"] input:not([type=hidden])`);
+  focusEl?.focus(); focusEl?.select();
+}
+$('qrType').addEventListener('change', () => {
+  syncQrType(); qrPreview();
+  const focusEl = $('qrDlg').querySelector(`[data-qr-grp="${$('qrType').value}"] input`);
+  focusEl?.focus();
+});
+$('qrWifiSec').addEventListener('change', () => { syncQrType(); qrPreview(); });
+$('qrPad').addEventListener('input', qrPreview);
+$('qrRound').addEventListener('change', qrPreview);
+for (const id of ['qrUrl', 'qrPhone', 'qrWifiSsid', 'qrWifiPass', 'qrEmail', 'qrText']) $(id).addEventListener('input', qrPreview);
+$('qrCancel').onclick = () => $('qrDlg').close();
+$('qrForm').addEventListener('submit', ev => {
+  ev.preventDefault();
+  const payload = qrPayload(), pad = clampQrPad($('qrPad').value), isRound = $('qrRound').checked;
+  if (!payload || encodeQR(payload).error) return;
+  const p = built?.p || readParams(), roundFlag = isRound === qrDefRound(p) ? null : isRound;
+  if (typeof M !== 'undefined' && M && qrLayout(encodeQR(payload), p, beadBody(p, 'main'), pad, isRound, payload).side <= 0) return;
+  lastQrPad = pad;
+  $('qrDlg').close();
+  const t = qrSrc(payload, pad, roundFlag);
+  if (qrTarget != null) { const i = qrTarget; editBeads(s => { if (s[i]) s[i].src = t; return i; }); return; }
+  const el = $('name'), a = el.selectionStart ?? el.value.length, b = el.selectionEnd ?? a;
+  el.value = el.value.slice(0, a) + t + el.value.slice(b);
+  el.focus(); el.selectionStart = el.selectionEnd = a + t.length;
+  onChange('name'); snap();
+});
+$('qrBeadBtn').onclick = () => openQrDlg(null);
+$('bpQrBtn').onclick = () => { if (selected == null) return; const tk = realTokens()[selected]; openQrDlg(selected, tk ? tk.src : ''); };
 // common filament colours (roughly Bambu PLA Basic and Matte), shown as a grid by every colour picker
 const FILAMENT = [['White', '#ffffff'], ['Ivory', '#f4f1ea'], ['Beige', '#f7e6de'], ['Light grey', '#d1d3d5'], ['Silver', '#a6a9aa'], ['Grey', '#8e9089'], ['Dark grey', '#545454'], ['Black', '#1c1c1f'],
   ['Red', '#c12e1f'], ['Maroon', '#9d2235'], ['Pink', '#f55a74'], ['Sakura pink', '#e8afcf'], ['Magenta', '#ec008c'], ['Purple', '#5e43b7'], ['Lilac', '#ae96d4'], ['Indigo', '#482960'],
@@ -4024,7 +4569,7 @@ $('resetCfg').onclick = () => { if (histTimer) snap(); writeParams({ ...defaults
 }
 
 /* debug hook */
-window.beads = { get built() { return built; }, export3mf, readParams, editBeads, moveBead, get hist() { return [hi, hist.length]; } };
+window.beads = { get built() { return built; }, export3mf, readParams, editBeads, moveBead, encodeQR, get hist() { return [hi, hist.length]; } };
 
 /* ---------------- init ---------------- */
 // a "turned 90°" box for each spacer bead that can turn; together they fill the hidden turn setting
