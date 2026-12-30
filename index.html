@@ -165,7 +165,12 @@
   #tabs button { background: transparent; color: var(--muted); border-radius: 7px 7px 0 0; padding: 7px 14px; font-weight: 600; white-space: nowrap; border-bottom: 2px solid transparent; }
   #tabs button:hover { color: var(--text); background: #ffffff0a; }
   #tabs button.on { color: var(--accent2); border-bottom-color: var(--accent2); background: var(--panel2); }
-  #tabs .hide { margin-left: auto; padding: 7px 10px; }
+  #tabs .hide { padding: 7px 10px; }
+  #tabs .next { margin-left: auto; align-self: center; height: 28px; padding: 0 12px; font-size: 12px; font-weight: 600; background: var(--accent); color: #fff; border: 0; border-radius: 6px; white-space: nowrap; }
+  #tabs .next:hover { filter: brightness(1.12); }
+  #tabs .tabgrp { display: inline-flex; align-items: center; gap: 6px; padding: 0 6px 0 2px; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+  #tabs .tabgrp b { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: #ffffff14; color: var(--text); font-size: 11px; letter-spacing: 0; }
+  #tabs .tabgrp.on b { background: var(--accent); color: #fff; }
   #tabs .tabsep { width: 1px; margin: 8px 6px; background: var(--line); flex: none; }
   .pane h3.sub { margin: 14px 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); break-after: avoid; }
   .pane h3.sub.first { margin-top: 2px; }
@@ -314,7 +319,21 @@
   #view canvas { touch-action: none; }
   @media (max-width: 800px) { #warn { top: 48px; left: 8px; right: 8px; max-width: none; } }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } #colPop .grid button:hover { transform: none; } }
-  #moreBtn { display: none; }
+  /* desktop: the quick-fill sets open from a button, and the face-down box lives only under Printer & export */
+  @media (min-width: 801px) {
+    #top:not(.qs) #quickSets { display: none; }
+    #expTop .check { display: none; }
+    #qsToggle { margin-left: 8px; }
+    #qsToggle[aria-expanded=true] { border-color: var(--accent); color: var(--accent2); }
+  }
+  @media (max-width: 800px) { #quickStyles #qsToggle { display: none; } }
+  #sheetHead { display: none; }
+  #moreBtn { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: var(--bh); padding: 0; font-size: 18px; }
+  /* screenshot, link and support live in a dropdown under the ☰ button */
+  #top { position: relative; }
+  #moreMenu { display: none; position: absolute; right: 14px; top: 46px; z-index: 50; flex-direction: column; gap: 6px; min-width: 210px; padding: 8px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 10px 28px #000a; }
+  #top.more #moreMenu { display: flex; }
+  #moreMenu > * { height: 34px; display: inline-flex; align-items: center; justify-content: flex-start; padding: 0 12px; font-size: 13px; white-space: nowrap; margin: 0 !important; }
   /* phones: one short row (title, undo, Export, ☰), then the name; everything else opens from ☰ so the preview keeps its room */
   @media (max-width: 800px) {
     #top { padding: 6px 8px 0; }
@@ -329,7 +348,8 @@
     #top .undo { order: 2; }
     #expTop { order: 3; margin: 0; }
     #expTop .check { display: none; } /* also under Printer & export */
-    #moreBtn { display: inline-flex; order: 4; height: var(--bh); width: 40px; padding: 0; align-items: center; justify-content: center; font-size: 18px; }
+    #moreBtn { order: 4; width: 40px; }
+    #top #moreMenu, #top.more #moreMenu { display: contents; }
     #top #nameCol { flex: 1 1 100%; min-width: 0; order: 5; }
     #quickStyles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px; }
     #quickStyles .qsLabel { display: none; }
@@ -342,9 +362,32 @@
     #top:not(.more) :is(#quickSets, #wizBtn, #shot, #copyLink, #donate, #makerworld, .terms) { display: none; }
     #firstHint { flex-wrap: wrap; font-size: 12px; padding: 6px 8px; gap: 6px; }
     #firstHint span { flex: 1 1 100%; }
-    #tabs { margin-top: 6px; }
-    #tabs button { padding: 8px 12px; }
-    #panel { max-height: 34vh; max-height: 34dvh; }
+    #tabs { margin-top: 0; }
+    /* phone workflow: the tabs become a bar along the bottom, and each one opens a scrolling sheet above it (bead, social and emoji pickers, colours, export) while the preview stays in view */
+    #app { grid-template-rows: auto minmax(0, 1fr); padding-bottom: 48px; }
+    #tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 42; height: 48px; margin: 0; padding: 0 4px; align-items: stretch; background: var(--panel); border-top: 1px solid var(--line); }
+    #tabs [role=tablist] { align-items: stretch; }
+    #tabs button[role=tab] { border-radius: 0; border-bottom: 0; border-top: 3px solid transparent; padding: 0 13px; font-size: 13px; }
+    #tabs button.on { border-top-color: var(--accent2); }
+    #tabs .tabgrp { font-size: 10px; padding: 0 4px 0 8px; }
+    #tabs .tabsep { margin: 10px 2px; }
+    #tabNext, #tabHide { display: none; }
+    #panel { position: fixed; left: 0; right: 0; bottom: 48px; z-index: 41; max-height: 52vh; max-height: 52dvh; border-radius: 14px 14px 0 0; border: 1px solid var(--line); border-bottom: 0; box-shadow: 0 -8px 28px #000a; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+    #sheetHead { display: flex; align-items: center; gap: 8px; position: sticky; top: 0; z-index: 2; padding: 8px 12px; background: var(--panel2); border-bottom: 1px solid var(--line); }
+    #sheetHead::before { content: ""; position: absolute; left: 50%; top: 3px; width: 36px; height: 4px; margin-left: -18px; border-radius: 2px; background: var(--line); }
+    #sheetHead b { font-size: 14px; }
+    #sheetHead .sp { flex: 1; }
+    #sheetHead button { height: 32px; padding: 0 14px; font-size: 13px; border-radius: 8px; }
+    #sheetNext { background: var(--accent); color: #fff; border: 0; font-weight: 600; }
+    #app:not(.collapsed) #view { margin-bottom: 52vh; margin-bottom: 52dvh; } /* the preview shrinks into the space above the open sheet */
+    #app:not(.collapsed) :is(#quickStyles, #firstHint, #quickSets) { display: none; } /* make room for the preview while a sheet is open */
+    .pane .sec, .pane[data-tab="extras"] .sec, .pane[data-tab="social"] .sec, .pane[data-tab="emoji"] .sec { display: block; columns: auto; padding: 10px 12px 18px; }
+    .pickGrid > .btns, .pickGrid #emojiList .grid { grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); gap: 8px; }
+    .pickGrid button.thumb, #emojiList button, #socialGrid button { width: 100%; height: auto; aspect-ratio: 1; }
+    .pickSide { margin-top: 12px; }
+    #emojiFind { width: 100%; font-size: 16px; }
+    input, select, textarea { font-size: 16px; } /* stops the browser zooming in when a field is tapped */
+    button.ghost, select { min-height: 36px; }
     #view { min-height: 240px; }
     #status { right: 110px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     #modebtns { top: 8px; bottom: auto; }
@@ -391,30 +434,34 @@ addEventListener('error', ev => {
           <button type="button" class="ghost small" data-style="1y" data-sides="1" data-axis="y" title="Letter on one side, cord runs top to bottom (name hangs vertically)"><svg viewBox="0 0 16 16" aria-hidden="true"><line x1="8" y1="1" x2="8" y2="15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="8" r="4.5" fill="var(--panel)" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="8" r="1.4" fill="currentColor"/></svg>Single · Vertical</button>
           <button type="button" class="ghost small" data-style="2x" data-sides="2" data-axis="x" title="Letter on both sides, cord runs side to side (name reads across)"><svg viewBox="0 0 16 16" aria-hidden="true"><line x1="1" y1="8" x2="15" y2="8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="6.2" cy="8" r="4" fill="var(--panel)" stroke="currentColor" stroke-width="1.4"/><circle cx="9.8" cy="8" r="4" fill="var(--panel)" stroke="currentColor" stroke-width="1.4"/><circle cx="9.8" cy="8" r="1.3" fill="currentColor"/></svg>Double · Horizontal</button>
           <button type="button" class="ghost small" data-style="2y" data-sides="2" data-axis="y" title="Letter on both sides, cord runs top to bottom (name hangs vertically)"><svg viewBox="0 0 16 16" aria-hidden="true"><line x1="8" y1="1" x2="8" y2="15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="6.2" r="4" fill="var(--panel)" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="9.8" r="4" fill="var(--panel)" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="9.8" r="1.3" fill="currentColor"/></svg>Double · Vertical</button>
+          <button type="button" class="ghost small" id="qsToggle" aria-expanded="false" aria-controls="quickSets" title="Fill the name with a ready-made set: A to Z, 0 to 9, symbols, spacer beads or random emoji">Quick fill ▾</button>
         </div>
       </div>
-      <div id="quickSets" role="group" aria-label="Quick sets"><button class="ghost small" data-set="common" title="Replaces the name with a stock of the most used letters (30 beads): A A A A E E E L L L L I I I O O O R R R S S N N T T M M C H">Common letters</button><button class="ghost small" data-set="az" title="Replaces the name with A to Z (two cords: A to M and N to Z)">A to Z</button><button class="ghost small" data-set="digits" title="Replaces the name with 0 to 9">0 to 9</button><button class="ghost small" data-set="symbols" title="Replaces the name with the symbols ! @ # $ ? &amp; * = - &apos; ’ . , + /">Symbols</button><button class="ghost small" data-set="spacers" title="Replaces the name with one of every spacer bead: puck, barrel, heart, bow, cube, star and the other shapes">Spacer beads</button><button class="ghost small" data-set="all" title="Replaces the name with A to Z, 0 to 9, the symbols, 2026–2028 year beads and one of every spacer bead">Every bead</button><button class="ghost small" data-set="emoji" title="Replaces the name with 60 smileys and people emoji picked at random from the Emoji tab (four cords of 15, about four build plates). Press again for a different 60.">Random emoji</button><button class="ghost small" data-set="emo:Smileys and Emotion" title="Replaces the name with 60 emoji picked at random from Smileys and Emotion on the Emoji tab (four cords of 15, about four build plates). Press again for a different 60.">🎲 Smileys</button><button class="ghost small" data-set="emo:People and Body" title="Replaces the name with 60 emoji picked at random from People and Body on the Emoji tab (four cords of 15, about four build plates). Press again for a different 60.">🎲 People</button><button class="ghost small" data-set="emo:Animals and Nature" title="Replaces the name with 60 emoji picked at random from Animals and Nature on the Emoji tab (four cords of 15, about four build plates). Press again for a different 60.">🎲 Animals</button><button class="ghost small" data-set="emo:Food and Drink" title="Replaces the name with 60 emoji picked at random from Food and Drink on the Emoji tab (four cords of 15, about four build plates). Press again for a different 60.">🎲 Food</button><button class="ghost small" data-set="emo:Travel and Places" title="Replaces the name with 60 emoji picked at random from Travel and Places on the Emoji tab (four cords of 15, about four build plates). Press again for a different 60.">🎲 Travel</button><button class="ghost small" data-set="emo:Activities" title="Replaces the name with 60 emoji picked at random from Activities on the Emoji tab (four cords of 15, about four build plates). Press again for a different 60.">🎲 Activities</button><button class="ghost small" data-set="emo:Objects" title="Replaces the name with 60 emoji picked at random from Objects on the Emoji tab (four cords of 15, about four build plates). Press again for a different 60.">🎲 Objects</button><button class="ghost small" data-set="emo:Symbols" title="Replaces the name with 60 emoji picked at random from Symbols on the Emoji tab (four cords of 15, about four build plates). Press again for a different 60.">🎲 Symbols</button></div>
+      <div id="quickSets" role="group" aria-label="Quick sets"><button class="ghost small" data-set="common" title="Replaces the name with a stock of the most used letters (30 beads): A A A A E E E L L L L I I I O O O R R R S S N N T T M M C H">Common letters</button><button class="ghost small" data-set="az" title="Replaces the name with A to Z (two cords: A to M and N to Z)">A to Z</button><button class="ghost small" data-set="greek" title="Replaces the name with the Greek alphabet, capitals and lowercase (4 cords). Switches the font to Lato Black, which has Greek letters, and turns UPPERCASE off so the lowercase ones stay">Greek</button><button class="ghost small" data-set="digits" title="Replaces the name with 0 to 9">0 to 9</button><button class="ghost small" data-set="symbols" title="Replaces the name with the symbols ! @ # $ ? &amp; * = - &apos; ’ . , + /">Symbols</button><button class="ghost small" data-set="spacers" title="Replaces the name with one of every spacer bead: puck, barrel, heart, bow, cube, star and the other shapes">Spacer beads</button><button class="ghost small" data-set="all" title="Replaces the name with A to Z, 0 to 9, the symbols, 2026–2028 year beads and one of every spacer bead">Every bead</button><button class="ghost small" data-set="emoji" title="Replaces the name with 60 smileys and people emoji picked at random from the Emoji tab (four cords of 15, about four build plates). Press again for a different 60.">Random emoji</button><button class="ghost small" data-set="emo:Smileys and Emotion" title="Replaces the name with 60 emoji picked at random from Smileys and Emotion on the Emoji tab (four cords of 15, about four build plates). Press again for a different 60.">🎲 Smileys</button><button class="ghost small" data-set="emo:People and Body" title="Replaces the name with 60 emoji picked at random from People and Body on the Emoji tab (four cords of 15, about four build plates). Press again for a different 60.">🎲 People</button><button class="ghost small" data-set="emo:Animals and Nature" title="Replaces the name with 60 emoji picked at random from Animals and Nature on the Emoji tab (four cords of 15, about four build plates). Press again for a different 60.">🎲 Animals</button><button class="ghost small" data-set="emo:Food and Drink" title="Replaces the name with 60 emoji picked at random from Food and Drink on the Emoji tab (four cords of 15, about four build plates). Press again for a different 60.">🎲 Food</button><button class="ghost small" data-set="emo:Travel and Places" title="Replaces the name with 60 emoji picked at random from Travel and Places on the Emoji tab (four cords of 15, about four build plates). Press again for a different 60.">🎲 Travel</button><button class="ghost small" data-set="emo:Activities" title="Replaces the name with 60 emoji picked at random from Activities on the Emoji tab (four cords of 15, about four build plates). Press again for a different 60.">🎲 Activities</button><button class="ghost small" data-set="emo:Objects" title="Replaces the name with 60 emoji picked at random from Objects on the Emoji tab (four cords of 15, about four build plates). Press again for a different 60.">🎲 Objects</button><button class="ghost small" data-set="emo:Symbols" title="Replaces the name with 60 emoji picked at random from Symbols on the Emoji tab (four cords of 15, about four build plates). Press again for a different 60.">🎲 Symbols</button></div>
       <div class="hint namehint">One bead per letter, one cord per line. Spacer beads in brackets, e.g. <code>MIA [heart]</code> or <code>[star] SAM</code>. Several characters on one bead: <b>+ Text bead</b>, or type <code>&lt;2027&gt;</code>, in rows <code>&lt;20\n27&gt;</code>.</div>
       <div id="topRight"><div class="row1">
       <button id="wizBtn" class="ghost" title="Answer a few questions to set the bead size, spacer beads, cord, letter sides, thickness and direction" aria-haspopup="dialog">Setup wizard</button>
       <div class="undo">
         <button id="undoBtn" class="ghost" title="Undo (Ctrl+Z)" aria-label="Undo" disabled>↶</button><button id="redoBtn" class="ghost" title="Redo (Ctrl+Shift+Z or Ctrl+Y)" aria-label="Redo" disabled>↷</button>
       </div>
-      <button id="shot" class="ghost" title="Take a picture of the preview to copy or download">Screenshot</button>
-      <button id="copyLink" class="ghost" title="Copy a link that opens this name with these settings">Copy link</button>
-      <a id="donate" href="https://www.paypal.com/donate/?hosted_button_id=PZVZSNGSJVZF8" target="_blank" rel="noopener" title="Support StrungCharms via PayPal">♥ Donate</a>
-      <a id="makerworld" href="https://makerworld.com/en/@user_4006107580" target="_blank" rel="noopener" title="Free ways to help: like, rate or boost my models on MakerWorld">Like &amp; boost on MakerWorld</a>
+      <div id="moreMenu" role="group" aria-label="More">
+        <button id="shot" class="ghost" title="Take a picture of the preview to copy or download">Screenshot</button>
+        <button id="copyLink" class="ghost" title="Copy a link that opens this name with these settings">Copy link</button>
+        <a id="donate" href="https://www.paypal.com/donate/?hosted_button_id=PZVZSNGSJVZF8" target="_blank" rel="noopener" title="Support StrungCharms via PayPal">♥ Donate</a>
+        <a id="makerworld" href="https://makerworld.com/en/@user_4006107580" target="_blank" rel="noopener" title="Free ways to help: like, rate or boost my models on MakerWorld">Like &amp; boost on MakerWorld</a>
+      </div>
       <div id="expTop">
         <label class="check" title="Turns every bead over so the letter face prints on the bed and comes out smooth (not for raised letters)"><input type="checkbox" id="faceDownTop"> Print face down</label>
-        <button id="moreBtn" class="ghost" aria-expanded="false" aria-label="More: quick sets, setup wizard, screenshot, link and support" title="More">☰</button>
+        <button id="moreBtn" class="ghost" aria-expanded="false" aria-label="More: screenshot, copy link and support" title="More: screenshot, copy link, support">☰</button>
         <button id="exp3mfTop" title="Choose your printer and download the print file (3MF) to open in your slicer">Export 3MF</button>
       </div>
       </div><p class="terms">You may sell the beads you print. Do not upload the exported files (3MF or STL) to MakerWorld or any other model-sharing site that pays or rewards uploads, and do not share or sell the files for profit.</p></div>
     </div>
-    <div id="firstHint" class="hint" role="note" hidden><span><b>Start here:</b> type a name in the box above, pick a <b>Quick style</b> below it, adjust the tabs, then press <b>Export 3MF</b> to choose your printer and download.</span><button class="ghost small" id="firstHintWiz">Setup wizard</button><button class="ghost small" id="firstHintOk">Got it</button></div>
-    <nav id="tabs" aria-label="Settings"><div role="tablist" aria-label="Settings sections"><button data-tab="extras" role="tab" title="Add spacer beads to the name">Spacer beads</button><button data-tab="social" role="tab" title="Add social media and brand icons as letter beads or spacer beads">Social</button><button data-tab="emoji" role="tab" title="Add emoji beads to the name">Emoji</button><span class="tabsep" aria-hidden="true"></span><button data-tab="bead" role="tab" title="Shape, size and thickness of the beads, and the cord they go on">Bead &amp; cord</button><button data-tab="letter" role="tab" title="Font and letter style">Letter</button><button data-tab="colours" role="tab" title="Colours and filament slots">Colours</button><span class="tabsep" aria-hidden="true"></span><button data-tab="export" role="tab" title="Printer, export, and saving your design">Printer &amp; export</button></div><button id="tabHide" class="hide" title="Hide settings (click a tab to reopen)" aria-label="Hide settings">▴</button></nav>
+    <div id="firstHint" class="hint" role="note" hidden><span><b>Start here:</b> <b>1</b> type a name above and add spacer, social or emoji beads, <b>2</b> pick a style and colours, <b>3</b> press <b>Export 3MF</b> and choose your printer.</span><button class="ghost small" id="firstHintWiz" hidden>Setup wizard</button><button class="ghost small" id="firstHintOk">Got it</button></div>
+    <nav id="tabs" aria-label="Settings"><div role="tablist" aria-label="Settings sections"><span class="tabgrp" aria-hidden="true"><b>1</b>Add beads</span><button data-tab="extras" role="tab" title="Add spacer beads to the name">Spacer beads</button><button data-tab="social" role="tab" title="Add social media and brand icons as letter beads or spacer beads">Social</button><button data-tab="emoji" role="tab" title="Add emoji beads to the name">Emoji</button><span class="tabsep" aria-hidden="true"></span><span class="tabgrp" aria-hidden="true"><b>2</b>Style</span><button data-tab="bead" role="tab" title="Shape, size and thickness of the beads, and the cord they go on">Bead &amp; cord</button><button data-tab="letter" role="tab" title="Font and letter style">Letter</button><button data-tab="colours" role="tab" title="Colours and filament slots">Colours</button><span class="tabsep" aria-hidden="true"></span><span class="tabgrp" aria-hidden="true"><b>3</b>Print</span><button data-tab="export" role="tab" title="Printer, export, and saving your design">Printer &amp; export</button></div><button id="tabNext" class="next" title="Go to the next tab">Next ▸</button><button id="tabHide" class="hide" title="Hide settings (click a tab to reopen)" aria-label="Hide settings">▴</button></nav>
   </header>
   <div id="panel">
+    <div id="sheetHead"><b id="sheetTitle"></b><span class="sp"></span><button type="button" id="sheetNext" class="next">Next ▸</button><button type="button" id="sheetDone" class="ghost" aria-label="Close this panel">Done</button></div>
     <section class="pane" data-tab="bead" role="tabpanel" hidden>
       <div class="sec">
         <h3 class="sub first">Bead</h3>
@@ -2513,8 +2560,17 @@ function showTab(id) {
     b.tabIndex = b.dataset.tab === (id || app.dataset.tab || 'bead') ? 0 : -1; // roving tabindex: one tab stop, arrows move between tabs
   });
   document.querySelectorAll('.pane').forEach(s => s.hidden = s.dataset.tab !== id);
+  const order = [...document.querySelectorAll('#tabs [role=tab]')].map(b => b.dataset.tab), at = id ? order.indexOf(id) : -1, nxt = order[at + 1];
+  const nb = $('tabNext'); nb.dataset.go = at < 0 ? order[0] : nxt || ''; // Next walks the tabs in order; on the last one it becomes Export
+  nb.textContent = at < 0 ? 'Start ▸' : nxt ? 'Next: ' + document.querySelector(`#tabs [data-tab="${nxt}"]`).textContent + ' ▸' : 'Export 3MF';
+  $('sheetTitle').textContent = id ? document.querySelector(`#tabs [data-tab="${id}"]`).textContent : '';
+  $('sheetNext').textContent = nxt ? 'Next ▸' : 'Export 3MF'; $('sheetNext').dataset.go = nb.dataset.go;
+  document.querySelectorAll('#tabs .tabgrp').forEach(g => { const btns = []; for (let e = g.nextElementSibling; e && !e.classList.contains('tabsep'); e = e.nextElementSibling) btns.push(e); g.classList.toggle('on', btns.some(b => b.classList.contains('on'))); });
   document.querySelector('#tabs .on')?.scrollIntoView({ block: 'nearest', inline: 'nearest' }); // phone: the tab strip scrolls sideways
 }
+$('sheetDone').addEventListener('click', () => showTab(null));
+$('sheetNext').addEventListener('click', () => { const g = $('sheetNext').dataset.go; if (g) { showTab(g); $('panel').scrollTop = 0; } else $('exp3mf').click(); });
+$('tabNext').addEventListener('click', () => { const g = $('tabNext').dataset.go; if (g) showTab(g); else $('exp3mf').click(); });
 document.querySelectorAll('#tabs [data-tab]').forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
 $('tabHide').addEventListener('click', () => showTab(null));
 { // tab semantics: each tab names its pane; Left/Right/Home/End move between tabs and open them
@@ -2541,7 +2597,7 @@ $('exp3mfTop').addEventListener('click', () => $('exp3mf').click());
   fd.addEventListener('change', () => { top.checked = fd.checked; });
   top.addEventListener('change', () => { fd.checked = top.checked; fd.dispatchEvent(new Event('input', { bubbles: true })); fd.dispatchEvent(new Event('change', { bubbles: true })); });
 }
-showTab('extras'); // every visit starts on the spacer beads
+showTab(matchMedia('(max-width: 800px)').matches ? null : 'extras'); // every visit starts on the spacer beads (on a phone, with the sheet closed so the preview shows)
 function resize() {
   const w = view.clientWidth, h = view.clientHeight; renderer.setSize(w, h, false);
   perspCam.aspect = w / h; perspCam.updateProjectionMatrix(); isoFrustum();
@@ -3176,9 +3232,13 @@ cv.addEventListener('pointerup', ev => {
 });
 $('bpClose').onclick = () => { selected = null; showSelection(); };
 // phones: ☰ shows the quick sets and the other top-bar buttons; picking one closes it again
+$('qsToggle').onclick = () => { const on = !$('top').classList.contains('qs'); $('top').classList.toggle('qs', on); $('qsToggle').setAttribute('aria-expanded', on); $('qsToggle').textContent = on ? 'Quick fill ▴' : 'Quick fill ▾'; };
+$('quickSets').addEventListener('click', ev => { if (ev.target.closest('button') && matchMedia('(min-width: 801px)').matches) { $('top').classList.remove('qs'); $('qsToggle').setAttribute('aria-expanded', false); $('qsToggle').textContent = 'Quick fill ▾'; } });
 const moreSet = on => { $('top').classList.toggle('more', on); $('moreBtn').setAttribute('aria-expanded', on); };
 $('moreBtn').onclick = () => moreSet(!$('top').classList.contains('more'));
 $('top').addEventListener('click', ev => { if (ev.target.closest('#quickSets button, #wizBtn, #shot, #copyLink, #donate, #makerworld')) moreSet(false); });
+document.addEventListener('pointerdown', ev => { if ($('top').classList.contains('more') && !ev.target.closest('#moreMenu, #moreBtn, #quickSets, #wizBtn')) moreSet(false); });
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && $('top').classList.contains('more')) { moreSet(false); $('moreBtn').focus(); } });
 addEventListener('pointerdown', ev => {
   const t = ev.target;
   if (selected == null || t === cv || modalOpen() || $('beadPanel').contains(t) || $('colPop').contains(t)) return;
@@ -4219,6 +4279,7 @@ const QUICK_SETS = {
   // one cord per group: letters, digits, symbols, year beads, then the spacer beads
   all: () => ['ABCDEFGHIJKLM', 'NOPQRSTUVWXYZ', '0123456789', QUICK_SETS.symbols(), "<2026><'26><20\\n26><2027><'27><20\\n27><2028><'28><20\\n28>", QUICK_SETS.spacers()].join('\n'),
   az: () => 'ABCDEFGHIJKLM\nNOPQRSTUVWXYZ',
+  greek: () => 'ΑαΒβΓγΔδΕεΖζ\nΗηΘθΙιΚκΛλΜμ\nΝνΞξΟοΠπΡρΣσς\nΤτΥυΦφΧχΨψΩω',
   digits: () => '0123456789',
   symbols: () => "!@#$?&*=-'’.,+/",
   // 60 different smileys and people emoji at random from the Emoji tab, four cords of 15 (about 15 fit a plate) (all 1,356 at once would take minutes to build)
@@ -4246,6 +4307,7 @@ document.querySelectorAll('[data-set]').forEach(b => b.onclick = () => {
   snap(); // keep the old name as its own undo step
   const k = b.dataset.set;
   $('name').value = k.startsWith('emo:') ? randomEmoji([k.slice(4)]) : QUICK_SETS[k]();
+  if (k === 'greek') { $('font').value = 'Lato Black'; $('upper').checked = false; $('upper').dispatchEvent(new Event('change', { bubbles: true })); $('font').dispatchEvent(new Event('change', { bubbles: true })); } // Lato Black is the heavy font with Greek letters; uppercase would turn the lowercase ones into capitals
   onChange('name');
   snap();
 });
