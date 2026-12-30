@@ -133,33 +133,33 @@
   #makerworld:hover { border-color: var(--accent2); color: var(--accent2); }
   #expTop { display: flex; align-items: center; gap: 8px; }
   #expTop .check { font-size: 12px; white-space: nowrap; margin: 0; }
-  #emojiFind { width: min(320px, 100%); margin: 8px 0 2px; }
-  #emojiCols { margin-top: 8px; gap: 10px; }
+  #emojiFind { width: min(320px, 100%); margin: 10px 0 2px; }
   #emojiList button[hidden], #emojiList section[hidden] { display: none; }
-  #emojiList h3 { font-size: 12px; margin: 10px 0 4px; color: var(--muted); font-weight: 600; }
-  #emojiList .grid { display: grid; grid-template-columns: repeat(auto-fill, 34px); gap: 2px; }
-  /* social tab: mode toggle and note on the left, live-tinted bead thumbnails on the right */
-  .pane[data-tab="social"] .sec { columns: auto; display: grid; grid-template-columns: minmax(0, 320px) 1fr; column-gap: 28px; align-items: start; }
-  @media (max-width: 1000px) { .pane[data-tab="social"] .sec { display: block; } }
+  #emojiList h3 { font-size: 12px; margin: 14px 0 6px; color: var(--muted); font-weight: 600; }
+  #emojiList section:first-child h3 { margin-top: 0; }
+  /* Spacer beads, Social and Emoji share one layout: the picker on the left, ten 48 px cells to a row, and the notes and options on the right */
+  .pane[data-tab="extras"] .sec, .pane[data-tab="social"] .sec, .pane[data-tab="emoji"] .sec { columns: auto; display: grid; grid-template-columns: 552px minmax(0, 1fr); column-gap: 32px; align-items: start; }
+  @media (max-width: 1150px) { .pane[data-tab="extras"] .sec, .pane[data-tab="social"] .sec, .pane[data-tab="emoji"] .sec { display: block; } }
+  .pickGrid > .btns, .pickGrid #emojiList .grid { display: grid; grid-template-columns: repeat(10, 48px); gap: 8px; margin: 0; }
+  .pickGrid > .btns { align-content: start; }
+  .pickSide { min-width: 0; }
+  .pickSide > .hint:first-child { margin-top: 0; }
+  #emojiList button { width: 48px; height: 48px; padding: 4px; font-size: 28px; line-height: 1; border-radius: 6px; background: transparent; border: 1px solid var(--line); font-family: "Noto Color Emoji", "Apple Color Emoji", "Segoe UI Emoji", sans-serif; }
+  #emojiList button:hover { border-color: var(--accent); }
+  #socialMode { margin-top: 10px; }
   #socialMode { display: inline-flex; gap: 4px; background: #14151a; border: 1px solid var(--line); border-radius: 8px; padding: 3px; margin-bottom: 6px; }
   #socialMode button { height: 28px; padding: 0 11px; font-size: 12px; border: 0; border-radius: 6px; background: transparent; color: var(--muted); font-weight: 500; }
   #socialMode button:hover { color: var(--text); }
   #socialMode button.on { background: var(--accent); color: #fff; font-weight: 600; }
-  #socialGrid { margin-top: 0; gap: 6px; }
   #socialGrid button.thumb { display: inline-flex; align-items: center; justify-content: center; }
   .siBead { width: 38px; height: 38px; border-radius: 50%; background: var(--c-bead); display: flex; align-items: center; justify-content: center; box-shadow: inset 0 -1px 0 #0004, 0 0 0 1px #0008; pointer-events: none; transition: width .12s, height .12s, border-radius .12s, background-color .12s; }
   .siGlyph { width: 22px; height: 22px; background: var(--c-letter); -webkit-mask: var(--ic) center / contain no-repeat; mask: var(--ic) center / contain no-repeat; pointer-events: none; transition: width .12s, height .12s; }
   .sq:not(.spacer) .siBead { border-radius: 22%; }
+  .spacer .siGlyph { background: var(--c-detail); }
   .spacer .siBead { width: 30px; height: 30px; border-radius: 50%; background: var(--c-new); }
   .spacer .siGlyph { width: 17px; height: 17px; }
   #palGhost { display: flex; align-items: center; justify-content: center; }
   #palGhost .siBead { transform: scale(1.2); }
-  /* emoji tab: the hint and search on the left, the emoji beside them, 27 to a row */
-  .pane[data-tab="emoji"] .sec { columns: auto; display: grid; grid-template-columns: minmax(0, 380px) auto; grid-template-rows: auto 1fr; column-gap: 32px; align-items: start; }
-  .pane[data-tab="emoji"] #emojiList { grid-column: 2; grid-row: 1 / span 2; width: min(970px, 100%); }
-  @media (max-width: 1400px) { .pane[data-tab="emoji"] .sec { display: block; } }
-  #emojiList button { background: transparent; border: 1px solid transparent; padding: 2px; width: 34px; height: 34px; font-size: 22px; line-height: 1; border-radius: 6px; font-family: "Noto Color Emoji", "Apple Color Emoji", "Segoe UI Emoji", sans-serif; }
-  #emojiList button:hover { border-color: var(--line); background: #ffffff0a; }
   #tabs { display: flex; gap: 2px; margin-top: 8px; overflow-x: auto; scrollbar-width: none; }
   #tabs [role=tablist] { display: flex; gap: 2px; }
   #tabs button { background: transparent; color: var(--muted); border-radius: 7px 7px 0 0; padding: 7px 14px; font-weight: 600; white-space: nowrap; border-bottom: 2px solid transparent; }
@@ -175,6 +175,11 @@
   #app.collapsed #panel { display: none; }
   .pane .sec { padding: 10px 16px 14px; columns: 380px 3; column-gap: 32px; max-width: 1500px; }
   .pane .sec > *, .pane .sec .row { break-inside: avoid; }
+  /* one row: the AMS, then the slot picker for each part, then the notes */
+  .pane[data-tab="colours"] .sec { columns: auto; display: grid; grid-template-columns: minmax(0, 300px) auto minmax(0, 1fr); column-gap: 32px; align-items: start; }
+  .pane[data-tab="colours"] .ams, .pane[data-tab="colours"] #amsView { display: contents; }
+  .pane[data-tab="colours"] #amsPickers { position: absolute; }
+  @media (max-width: 1000px) { .pane[data-tab="colours"] .sec { display: block; } }
   .pane .sec .row { max-width: 560px; }
   #top { grid-row: 1; } #panel { grid-row: 2; }
   #view { grid-row: 3; position: relative; min-width: 0; min-height: 0;
@@ -184,7 +189,7 @@
   .row { display: grid; grid-template-columns: 132px 1fr 62px 22px; gap: 8px; align-items: center; margin: 6px 0; }
   .row.wide { grid-template-columns: 132px 1fr; }
   .row label { color: var(--muted); }
-  input[type=text], input[type=number], input[type=tel], input[type=email], select, textarea {
+  input[type=text], input[type=number], input[type=tel], input[type=email], input[type=search], select, textarea {
     width: 100%; background: #14151a; color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 5px 7px; font: inherit; }
   input[type=range] { width: 100%; accent-color: var(--accent); }
   input[type=file] { width: 100%; min-width: 0; font: inherit; color: var(--muted); }
@@ -203,6 +208,23 @@
   input.colNative { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
   .colBtn { width: 44px; height: 26px; padding: 0; border-radius: 6px; border: 1px solid #0006; box-shadow: inset 0 0 0 1px #fff3; cursor: pointer; }
   .colBtn:disabled { opacity: 0.35; }
+  .ams .box, .ams .parts { display: flex; flex-direction: column; gap: 10px; }
+  .ams .parts { gap: 0; }
+  .ams .unit { background: #14151a; border: 1px solid var(--line); border-radius: 12px; padding: 12px 10px 10px; }
+  .ams .slots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .ams .slot { display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 0; }
+  .ams .spool { position: relative; width: 46px; height: 46px; border-radius: 50%; border: 1px solid #0008; padding: 0; cursor: pointer; box-shadow: inset 0 0 0 5px #0003, inset 0 0 0 6px #fff3; }
+  .ams .spool::after { content: ''; position: absolute; inset: 17px; border-radius: 50%; background: #14151a; box-shadow: 0 0 0 1px #fff2; }
+  .ams .spool:hover { transform: scale(1.06); }
+  .ams .slot .no { font-size: 11px; font-weight: 700; color: var(--muted); }
+  .ams .slot .nm { font-size: 10px; color: var(--muted); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ams .slot .use { font-size: 10px; color: var(--text); text-align: center; line-height: 1.25; min-height: 12px; }
+  .ams .ctl { display: flex; gap: 6px; }
+  .ams .part { display: flex; align-items: center; gap: 8px; padding: 4px 0; flex-wrap: wrap; }
+  .ams .part .lab { width: 92px; font-size: 13px; flex: none; }
+  .ams .part .pick { display: flex; gap: 5px; flex-wrap: wrap; }
+  .ams .part .pick button { position: relative; width: 26px; height: 26px; border-radius: 50%; padding: 0; border: 1px solid #0008; cursor: pointer; font-size: 10px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; text-shadow: 0 0 2px #000, 0 0 2px #000; color: #fff; box-shadow: inset 0 0 0 1px #fff3; }
+  .ams .part .pick button.on { outline: 2px solid var(--accent2, #2fbfa5); outline-offset: 2px; }
   #colPop { position: fixed; z-index: 50; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px; box-shadow: 0 8px 24px #0008; }
   #colPop[hidden] { display: none; }
   #colPop .grid { display: grid; grid-template-columns: repeat(8, 24px); gap: 5px; }
@@ -214,6 +236,12 @@
   .btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
   button.thumb { width: 48px; height: 48px; min-width: 48px; padding: 4px; touch-action: none; }
   .thumb[data-ins] { cursor: grab; }
+  /* hover zoom: a bigger copy of a picker bead, social icon or emoji */
+  #hoverZoom { position: fixed; z-index: 60; pointer-events: none; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px 8px; box-shadow: 0 10px 28px #000a; text-align: center; }
+  #hoverZoom[hidden] { display: none; }
+  #hoverZoom .big { position: relative; margin: 0 auto; overflow: visible; }
+  #hoverZoom .big > * { position: absolute; left: 0; top: 0; transform-origin: 0 0; pointer-events: none; margin: 0; }
+  #hoverZoom .cap { margin-top: 6px; font-size: 12px; color: var(--muted); max-width: 190px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .thumb svg { width: 100%; height: 100%; display: block; pointer-events: none; }
   #palGhost { position: fixed; z-index: 50; width: 56px; height: 56px; margin: -28px 0 0 -28px; pointer-events: none; opacity: 0.85; }
   #palGhost svg { width: 100%; height: 100%; }
@@ -461,30 +489,31 @@ addEventListener('error', ev => {
     </section>
     <section class="pane" data-tab="social" role="tabpanel" hidden>
       <div class="sec">
-        <div>
-          <div id="socialMode" role="group" aria-label="Insert social icon as">
-            <button type="button" data-socmode="letter" class="on" aria-pressed="true">Letter bead</button>
-            <button type="button" data-socmode="spacer" aria-pressed="false">Spacer bead</button>
-          </div>
-          <div class="hint" id="socialHint">Click an icon to add it where the cursor is in the name box, or drag it onto the cord. As a letter bead, it matches your Bead &amp; cord shape and size (e.g. <code>[instagram]</code>).</div>
-          <div class="hint">Brand logos are trademarks of their owners: fine for personal charms, check before selling.</div>
+        <div class="pickGrid">
+  <div id="socialGrid" class="btns"></div>
         </div>
-        <div id="socialGrid" class="btns"></div>
+        <div class="pickSide">
+        <div class="hint" id="socialHint">Click an icon to add it where the cursor is in the name box, or drag it onto the cord. As a letter bead, it matches your Bead &amp; cord shape and size (e.g. <code>[instagram]</code>).</div>
+        <div class="hint">Brand logos are trademarks of their owners: fine for personal charms, check before selling.</div>
+        <div id="socialMode" role="group" aria-label="Insert social icon as">
+        <button type="button" data-socmode="letter" class="on" aria-pressed="true">Letter bead</button>
+        <button type="button" data-socmode="spacer" aria-pressed="false">Spacer bead</button>
+        </div>
+        </div>
       </div>
     </section>
     <section class="pane" data-tab="emoji" role="tabpanel" hidden>
       <div class="sec">
+        <div class="pickGrid"><div id="emojiList"></div></div>
+        <div class="pickSide">
         <div class="hint">Click an emoji to add it where the cursor is in the name box, or type or paste emoji straight into the name. Each one becomes a bead with the emoji inlaid like a letter, in one colour: the shape comes from Google's Noto Emoji font, so it prints as an outline drawing, not in colour. Emoji made of several joined emoji (families, flags) show only the first one.</div>
-        <div class="row wide" id="emojiCols"><span title="Emoji you add from here (and the 🎲 quick sets) get these colours. The Colours tab sets the colours of beads without their own.">Colours for new emoji</span><span class="bpCols">
-          <label for="newEmoBody">Bead</label><input type="color" id="newEmoBody" value="#f4f1ea">
-          <label for="newEmoLetter">Emoji</label><input type="color" id="newEmoLetter" value="#1c1c1f">
-          <button class="ghost small" id="emojiColAll" title="Give every emoji bead on the cords these colours">Apply to all emoji beads</button></span></div>
         <input id="emojiFind" type="search" placeholder="Find an emoji: cat, heart, ball…" aria-label="Find an emoji" autocomplete="off">
-        <div id="emojiList"></div>
+        </div>
       </div>
     </section>
     <section class="pane" data-tab="extras" role="tabpanel" hidden>
       <div class="sec">
+        <div class="pickGrid">
         <div class="btns">
           <button class="ghost small" data-ins="[puck]">Puck</button>
           <button class="ghost small" data-ins="[barrel]">Barrel</button>
@@ -502,15 +531,15 @@ addEventListener('error', ev => {
           <button class="ghost small" data-ins="[crown-bead]">Crown</button>
           <button class="ghost small" data-ins="[football-bead]">Football</button>
           <button class="ghost small" data-ins="[basketball-bead]">Basketball</button>
-          <button class="ghost small" data-ins="[netball-bead]">Netball</button>
+          <button class="ghost small" data-ins="[volleyball-bead]">Volleyball</button>
           <button class="ghost small" data-ins="[soccer-bead]">Soccer ball</button>
           <button class="ghost small" data-ins="[baseball-bead]">Baseball</button><button class="ghost small" data-ins="[softball-bead]">Softball</button>
           <button class="ghost small" data-ins="[smiley-bead]">Smiley</button> <button class="ghost small" data-ins="[duck-bead]">Duck</button> <button class="ghost small" data-ins="[roundbow-bead]">Round bow</button> <button class="ghost small" data-ins="[cheerbow-bead]">Cheer bow</button>
-          <button class="ghost small" data-ins="[bear-bead]">Bear</button> <button class="ghost small" data-ins="[cat-bead]">Cat</button> <button class="ghost small" data-ins="[bunny-bead]">Bunny</button> <button class="ghost small" data-ins="[ladybug-bead]">Ladybug</button> <button class="ghost small" data-ins="[cupcake-bead]">Cupcake</button> <button class="ghost small" data-ins="[fire-bead]">Fire</button> <button class="ghost small" data-ins="[bulldog-bead]">Bulldog</button> <button class="ghost small" data-ins="[ibis-bead]">Ibis</button> <button class="ghost small" data-ins="[plover-bead]">Plover</button>
+          <button class="ghost small" data-ins="[bear-bead]">Bear</button> <button class="ghost small" data-ins="[cat-bead]">Cat</button> <button class="ghost small" data-ins="[bunny-bead]">Bunny</button> <button class="ghost small" data-ins="[ladybug-bead]">Ladybug</button> <button class="ghost small" data-ins="[cupcake-bead]">Cupcake</button> <button class="ghost small" data-ins="[fire-bead]">Fire</button> <button class="ghost small" data-ins="[bulldog-bead]">Bulldog</button> <button class="ghost small" data-ins="[ibis-bead]">Ibis</button> <button class="ghost small" data-ins="[plover-bead]">Plover</button> <button class="ghost small" data-ins="[australia-bead]">Australia</button>
         </div>
+        </div>
+        <div class="pickSide">
         <div class="hint" title="You can also type them: [puck], [barrel], [heart-bead] (or ♥), [bow], [cube], [star-bead] (or ★), [flower-bead], [soccer-bead] and so on.">Click a bead to add it where the cursor is in the name box, or drag it onto the cord in the preview. It shows up in the name as a word in brackets, like <code>[puck]</code>. A barrel or donut prints standing up, with the cord through its length.</div>
-        <div class="row wide"><label for="newSpacerCol" title="Spacer beads you add from here get this colour. The Colours tab sets the colour of spacer beads without their own.">Colour for new beads</label><span class="bpCols">
-          <input type="color" id="newSpacerCol" value="#d64545"><button class="ghost small" id="spacerColAll" title="Give every spacer bead on the cords this colour">Apply to all spacer beads</button></span></div>
         <div class="row wide"><span></span><label class="check"><input type="checkbox" id="spacerPuck"> Puck spacer between every bead</label></div>
         <div class="row wide"><label for="decorArt" title="The lines on shapes like the balls, paw and gem. They print in the letter colour, in the letter style.">Markings</label>
           <select id="decorArt"><option value="outline">Outline</option><option value="solid">Solid</option><option value="none">None (plain shapes)</option></select></div>
@@ -521,16 +550,23 @@ addEventListener('error', ev => {
         </div>
         <input type="hidden" id="turn">
         <details class="adv" id="advExtras"><summary>Advanced: spacer bead sizes</summary><div id="extraCtl"></div></details>
+        </div>
       </div>
     </section>
     <section class="pane" data-tab="colours" role="tabpanel" hidden>
       <div class="sec">
+        <div id="ams" class="ams"><div id="amsView"></div><div id="amsPickers"></div></div>
+        <div hidden id="amsLegacy">
         <div><div class="row"><label for="beadColor">Bead</label><input type="color" id="beadColor" value="#f4f1ea"><input type="number" id="beadExt" min="1" max="16" value="1" title="Filament slot this colour prints from (AMS slot / extruder number)" aria-label="Bead filament slot"></div></div>
         <div><div class="row"><label for="letterColor">Letter</label><input type="color" id="letterColor" value="#1c1c1f"><input type="number" id="letterExt" min="1" max="16" value="2" title="Filament slot this colour prints from (AMS slot / extruder number)" aria-label="Letter filament slot"></div></div>
         <div id="moatColorRow"><div class="row"><label for="moatColor">Outline</label><input type="color" id="moatColor" value="#1c1c1f"><input type="number" id="moatExt" min="1" max="16" value="4" title="Filament slot this colour prints from (AMS slot / extruder number)" aria-label="Outline filament slot"></div></div>
         <div><div class="row"><label for="accentColor">Spacer beads</label><input type="color" id="accentColor" value="#d64545"><input type="number" id="accentExt" min="1" max="16" value="3" title="Filament slot this colour prints from (AMS slot / extruder number)" aria-label="Spacer beads filament slot"></div></div>
-        <div class="hint">Click a colour to choose from common filament colours. The number beside each colour is its filament slot: load that colour in that slot of your printer (AMS slot 1, 2, 3…). Click a bead in the preview to give that one bead its own colours; a new colour takes the next free slot.</div>
-        <div class="hint">One filament only? Choose Engraved under Letter and set every slot to 1. Beads of another colour then go on their own plate, so you can change filament between plates.</div>
+        <div><div class="row"><label for="detailOwn">Spacer detail</label><input type="checkbox" id="detailOwn"><input type="color" id="detailColor" value="#1c1c1f"><input type="number" id="detailExt" min="1" max="16" value="2" aria-label="Spacer detail filament slot"></div></div>
+        </div>
+        <div class="notes">
+          <div class="hint">Set each slot to the filament you have loaded in your AMS (click a spool to change its colour). Then pick the slot every part prints from: the colour and the filament slot follow from that choice. Add an AMS unit if you load more than four filaments.</div>
+          <div class="hint">One filament only? Choose Engraved under Letter and give every part slot 1. Beads of another colour then go on their own plate, so you can change filament between plates.</div>
+        </div>
       </div>
     </section>
     <section class="pane" data-tab="export" role="tabpanel" hidden>
@@ -600,9 +636,6 @@ addEventListener('error', ev => {
     <div id="beadPanel" role="group" aria-labelledby="bpTitle" hidden>
       <div class="head"><b id="bpTitle">Bead</b><button class="ghost small" id="bpClose" title="Close (Esc)" aria-label="Close bead editor">×</button></div>
       <div class="row wide"><label for="bpText" title="A letter, a spacer bead in brackets like [puck], a QR code like [qr:https://…], or several characters in angle brackets like &lt;2027&gt;">Letter or [bead]</label><span class="rowtext"><input id="bpText" type="text" maxlength="120"><button class="ghost small" id="bpTextBtn" type="button" title="Put several letters or numbers on this bead, in one or more rows" aria-haspopup="dialog">Text…</button><button class="ghost small" id="bpQrBtn" type="button" title="Put a QR code on this bead (URL, phone, Wi-Fi, email or text)" aria-haspopup="dialog">QR…</button></span></div>
-      <div class="row wide"><label for="bpBody">Colour</label><span class="bpCols">
-        <input type="color" id="bpBody" title="Bead colour (this bead only)"><input type="color" id="bpLetter" title="Letter / marking colour (this bead only)" aria-label="Letter / marking colour (this bead only)">
-        <button class="ghost small" id="bpColReset" title="Back to the colours from the Colours tab">Reset</button></span></div>
       <div class="hint" id="bpColInfo"></div>
       <div class="row wide"><label for="bpSize" title="This bead only: 100% is the normal size. The thickness and cord hole stay the same.">Size</label><span class="bpSize">
         <input type="range" id="bpSize" min="50" max="200" step="5"><output id="bpSizeV" for="bpSize"></output></span></div>
@@ -631,11 +664,11 @@ addEventListener('error', ev => {
         <button class="ghost small" data-bp="[crown-bead]">Crown</button>
         <button class="ghost small" data-bp="[football-bead]">Football</button>
         <button class="ghost small" data-bp="[basketball-bead]">Basketball</button>
-          <button class="ghost small" data-bp="[netball-bead]">Netball</button>
+          <button class="ghost small" data-bp="[volleyball-bead]">Volleyball</button>
         <button class="ghost small" data-bp="[soccer-bead]">Soccer ball</button>
         <button class="ghost small" data-bp="[baseball-bead]">Baseball</button><button class="ghost small" data-bp="[softball-bead]">Softball</button>
         <button class="ghost small" data-bp="[smiley-bead]">Smiley</button> <button class="ghost small" data-bp="[duck-bead]">Duck</button> <button class="ghost small" data-bp="[roundbow-bead]">Round bow</button> <button class="ghost small" data-bp="[cheerbow-bead]">Cheer bow</button>
-        <button class="ghost small" data-bp="[bear-bead]">Bear</button> <button class="ghost small" data-bp="[cat-bead]">Cat</button> <button class="ghost small" data-bp="[bunny-bead]">Bunny</button> <button class="ghost small" data-bp="[ladybug-bead]">Ladybug</button> <button class="ghost small" data-bp="[cupcake-bead]">Cupcake</button> <button class="ghost small" data-bp="[fire-bead]">Fire</button> <button class="ghost small" data-bp="[bulldog-bead]">Bulldog</button> <button class="ghost small" data-bp="[ibis-bead]">Ibis</button> <button class="ghost small" data-bp="[plover-bead]">Plover</button>
+        <button class="ghost small" data-bp="[bear-bead]">Bear</button> <button class="ghost small" data-bp="[cat-bead]">Cat</button> <button class="ghost small" data-bp="[bunny-bead]">Bunny</button> <button class="ghost small" data-bp="[ladybug-bead]">Ladybug</button> <button class="ghost small" data-bp="[cupcake-bead]">Cupcake</button> <button class="ghost small" data-bp="[fire-bead]">Fire</button> <button class="ghost small" data-bp="[bulldog-bead]">Bulldog</button> <button class="ghost small" data-bp="[ibis-bead]">Ibis</button> <button class="ghost small" data-bp="[plover-bead]">Plover</button> <button class="ghost small" data-bp="[australia-bead]">Australia</button>
         <button class="ghost small" data-bp="[blank]">Blank</button>
       </div>
       <div class="row wide"><label for="bpIcon">Icon</label><select id="bpIcon"><option value="">Choose icon…</option></select></div>
@@ -656,6 +689,7 @@ addEventListener('error', ev => {
     </div>
   </main>
 </div>
+<div id="hoverZoom" hidden><div class="big"></div><div class="cap"></div></div>
 <div id="colPop" role="dialog" aria-label="Choose a colour" hidden><div class="grid"></div><div class="foot"><span class="name"></span><button class="ghost small" type="button" id="colCustom" title="Pick any colour">Custom…</button></div></div>
 <dialog id="done" aria-labelledby="doneHeading">
   <div class="doneWrap">
@@ -1096,7 +1130,7 @@ const clampNum = (el, def) => { const v = parseFloat(el.value); return isFinite(
 const OTHER_DEFAULTS = {
   name: '[heart-bead]C[puck]H[puck]E[puck]E[puck]R[bow]', sizePreset: '50', shape: 'circle', edgeStyle: 'printable', bottomEdge: 'printable', cord: 'paracord2', holeAxis: 'x', holeShape: 'slot', teardrop: true, spacerPuck: false, bowRotate: true, gemRotate: false, turn: '', decorArt: 'outline', splitPlates: true, faceDown: false,
   font: 'Archivo Black', letterMode: 'inlay', letterEdge: 'straight', moat: false, upper: true, backLetter: false, blankSpace: false,
-  beadColor: '#f4f1ea', letterColor: '#1c1c1f', beadExt: 1, letterExt: 2, accentColor: '#d64545', accentExt: 3, moatColor: '#1c1c1f', moatExt: 4,
+  beadColor: '#f4f1ea', letterColor: '#1c1c1f', beadExt: 1, letterExt: 2, accentColor: '#d64545', accentExt: 3, moatColor: '#1c1c1f', moatExt: 4, detailOwn: false, detailColor: '#1c1c1f', detailExt: 2,
   fmt: 'bambu', bblPrinter: 'auto', bedType: 'Textured PEI Plate', primeTower: true, colorMode: 'paint', plate: 'a1', plateW: 200, plateD: 200, batchCols: 6,
 };
 // recommended hole for each cord: cord + clearance (d = diameter or slot height, w = slot width)
@@ -1107,6 +1141,8 @@ function matchCord() {
   return Object.entries(CORDS).find(([, c]) => Math.abs(c.d - d) < 1e-6 && (c.shape || 'round') === sh && (sh !== 'slot' || Math.abs(c.w - w) < 1e-6))?.[0] || 'custom';
 }
 
+// the AMS strip on the Colours tab: the colour loaded in each filament slot (remembered in this browser), and one hidden picker per slot
+let amsSlots = null; const amsInputs = [];
 function defaultOf(id) { const n = NUM.find(x => x[0] === id); return n ? n[5] : OTHER_DEFAULTS[id]; }
 function defaults() { const p = { ...OTHER_DEFAULTS }; for (const [id, , , , , d] of NUM) p[id] = d; return p; }
 
@@ -1214,6 +1250,7 @@ function syncUi() {
     b.classList.toggle('on', on);
     b.setAttribute('aria-pressed', on);
   });
+  renderAms();
 }
 
 /* ---------------- 2D geometry (Clipper) ---------------- */
@@ -1237,16 +1274,18 @@ function boolOp(type, a, b) {
 }
 const diff = (a, b) => b.length ? boolOp(C.ClipType.ctDifference, a, b) : a;
 const unite = (a, b) => boolOp(C.ClipType.ctUnion, a, b);
+// how far (mm) a rounded corner may sit from the true arc: finer makes smoother but much bigger 3MF files
+const ARC_TOL = 0.03;
 function offset(paths, mm, endType = C.EndType.etClosedPolygon) {
   if (Math.abs(mm) < 1e-6 && endType === C.EndType.etClosedPolygon) return paths;
-  const co = new C.ClipperOffset(2, 0.01 * S);
+  const co = new C.ClipperOffset(2, ARC_TOL * S);
   co.AddPaths(paths, C.JoinType.jtRound, endType);
   const out = new C.Paths();
   co.Execute(out, mm * S);
   return out;
 }
 function circle(cx, cy, r, n = 0) {
-  n = n || Math.max(32, Math.ceil(r * 12));
+  n = n || Math.max(32, Math.ceil(r * 5)); // 125 sides on a 25 mm radius: the curve sits within 0.01 mm of a true circle
   const pts = [];
   for (let i = 0; i < n; i++) {
     const a = (i / n) * Math.PI * 2;
@@ -1394,9 +1433,9 @@ function starParts(W) {
   });
 }
 // more extra bead shapes: kind -> label. Typed as [flower-bead], [soccer-bead], …
-const SHAPES = { flower: 'Flower', cloud: 'Cloud', butterfly: 'Butterfly', gem: 'Gem', paw: 'Paw', crown: 'Crown', football: 'Football', basketball: 'Basketball', soccer: 'Soccer ball', baseball: 'Baseball', softball: 'Softball', netball: 'Netball',
+const SHAPES = { flower: 'Flower', cloud: 'Cloud', butterfly: 'Butterfly', gem: 'Gem', paw: 'Paw', crown: 'Crown', football: 'Football', basketball: 'Basketball', soccer: 'Soccer ball', baseball: 'Baseball', softball: 'Softball', volleyball: 'Volleyball',
   smiley: 'Smiley', duck: 'Duck', roundbow: 'Round bow', cheerbow: 'Cheer bow', emerald: 'Emerald',
-  bear: 'Bear', cat: 'Cat', bunny: 'Bunny', ladybug: 'Ladybug', cupcake: 'Cupcake', fire: 'Fire', bulldog: 'Bulldog', ibis: 'Ibis', plover: 'Plover' };
+  bear: 'Bear', cat: 'Cat', bunny: 'Bunny', ladybug: 'Ladybug', cupcake: 'Cupcake', fire: 'Fire', bulldog: 'Bulldog', ibis: 'Ibis', plover: 'Plover', australia: 'Australia' };
 const holeSpan = p => p.holeAxis === 'none' ? 0 : p.holeShape === 'slot' ? Math.max(p.holeW, p.holeD) : p.holeD;
 // the donut's round hole: as wide as the cord hole's widest way, so a doubled cord (the slot) fits through it side by side
 const donutID = p => Math.max(holeSpan(p), p.holeD);
@@ -1425,6 +1464,11 @@ const EMERALD_CROWN = 0.2; // how far in the table starts, as a fraction of the 
 // px: the drawing's width; sw: its thinnest lines, px; k: the bead's width against the other shapes;
 // sil: the outline, art: the black lines and fills ('x,y,x,y,…')
 const TRACED = {
+  australia: { px: 1000, sw: 29, k: 1.3, g: 0.03, e: 0.02, cl: 0.006, cut: '90,479,201,479,197,356,192,318,186,299,181,280,167,261,162,248,155,259,119,279,83,298,55,317,63,337,72,356,85,375,98,394,90,417', // a cartoon map: the black outline line (art; mainland and Tasmania meet) and its outer edge (sil). g: how far the body grows round the silhouette; e: the edge rounding, as a fraction of the width, small so the line stays on the flat face; cl: how big a gap the body fills in (the rest is cut open); cut: the Gulf of Carpentaria, cut down to the line
+    sil: '223,451,233,451,241,448,249,442,254,435,266,395,282,357,286,350,300,342,308,332,316,314,318,295,329,285,334,276,337,263,337,244,341,232,352,217,363,206,392,183,411,163,424,142,431,129,440,106,446,85,464,67,477,48,487,27,495,2,500,-30,500,-53,496,-79,490,-99,477,-127,424,-220,404,-259,400,-269,398,-287,393,-302,385,-310,377,-315,363,-319,340,-321,331,-325,324,-331,315,-348,323,-353,327,-360,329,-366,323,-398,314,-420,305,-435,294,-444,285,-449,276,-451,258,-450,252,-447,243,-439,233,-422,224,-395,219,-363,219,-355,224,-345,233,-340,241,-341,272,-351,298,-351,280,-336,268,-319,245,-330,238,-331,227,-330,198,-318,156,-296,148,-289,145,-281,149,-260,148,-257,145,-252,140,-251,128,-250,120,-247,115,-242,111,-233,101,-233,92,-229,87,-221,87,-214,67,-225,60,-225,53,-222,48,-217,37,-193,26,-179,13,-166,-9,-154,-28,-148,-42,-146,-72,-146,-100,-150,-140,-162,-168,-175,-178,-181,-184,-195,-192,-207,-198,-214,-213,-225,-232,-231,-254,-233,-265,-235,-302,-258,-314,-263,-332,-267,-357,-267,-382,-260,-398,-252,-404,-246,-406,-241,-406,-233,-402,-222,-402,-215,-406,-201,-469,-59,-498,13,-500,23,-500,39,-495,59,-488,73,-478,89,-465,105,-442,126,-420,141,-392,157,-340,181,-330,190,-319,207,-315,222,-311,252,-307,263,-302,271,-293,279,-283,286,-268,291,-253,293,-245,312,-237,324,-230,333,-219,344,-199,354,-186,357,-178,357,-168,355,-158,351,-140,338,-133,336,-120,336,-119,351,-115,370,-110,384,-102,395,-92,405,-78,413,-64,416,-51,416,-44,419,-40,422,-33,431,-26,435,-18,435,27,425,81,416,90,412,97,403,97,392,81,370,71,355,60,332,54,315,149,264,159,259,163,258,172,267,178,275,183,287,189,309,195,346,197,378,196,407,199,425,206,440,214,447',
+    art: ['223,451,233,451,241,448,249,442,254,435,266,395,282,357,286,350,300,342,308,332,316,314,318,295,329,285,334,276,337,263,337,244,341,232,352,217,363,206,392,183,411,163,424,142,431,129,440,106,446,85,464,67,477,48,487,27,495,2,500,-30,500,-53,496,-79,490,-99,477,-127,424,-220,404,-259,400,-269,398,-287,393,-302,385,-310,377,-315,363,-319,340,-321,331,-325,324,-331,315,-348,323,-353,327,-360,329,-366,323,-398,314,-420,305,-435,294,-444,285,-449,276,-451,258,-450,252,-447,243,-439,233,-422,224,-395,219,-363,219,-355,224,-345,233,-340,241,-341,272,-351,298,-351,280,-336,268,-319,245,-330,238,-331,227,-330,198,-318,156,-296,148,-289,145,-281,149,-260,148,-257,145,-252,140,-251,128,-250,120,-247,115,-242,111,-233,101,-233,92,-229,87,-221,87,-214,67,-225,60,-225,53,-222,48,-217,37,-193,26,-179,13,-166,-9,-154,-28,-148,-42,-146,-72,-146,-100,-150,-140,-162,-168,-175,-178,-181,-184,-195,-192,-207,-198,-214,-213,-225,-232,-231,-254,-233,-265,-235,-302,-258,-314,-263,-332,-267,-357,-267,-382,-260,-398,-252,-404,-246,-406,-241,-406,-233,-402,-222,-402,-215,-406,-201,-469,-59,-498,13,-500,23,-500,39,-495,59,-488,73,-478,89,-465,105,-442,126,-420,141,-392,157,-340,181,-330,190,-319,207,-315,222,-311,252,-307,263,-302,271,-293,279,-283,286,-268,291,-253,293,-245,312,-237,324,-230,333,-219,344,-199,354,-186,357,-178,357,-168,355,-158,351,-140,338,-133,336,-120,336,-119,351,-115,370,-110,384,-102,395,-92,405,-78,413,-64,416,-51,416,-44,419,-40,422,-33,431,-26,435,-18,435,27,425,81,416,90,412,97,403,97,392,81,370,71,355,60,332,54,315,149,264,159,259,163,258,172,267,178,275,183,287,189,309,195,346,197,378,196,407,199,425,206,440,214,447',
+      '225,433,219,427,214,409,213,348,210,323,204,295,199,277,193,265,178,247,172,242,164,239,158,240,69,287,35,306,34,314,41,337,60,374,72,388,73,393,70,397,60,401,36,405,-13,415,-20,415,-38,401,-50,398,-70,397,-78,393,-87,385,-96,370,-100,357,-101,338,-100,325,-115,319,-133,318,-149,323,-167,335,-179,339,-187,339,-195,337,-209,329,-218,319,-230,302,-236,288,-238,275,-256,275,-268,273,-280,267,-288,259,-294,246,-298,217,-304,198,-314,182,-321,174,-335,164,-384,141,-425,117,-440,105,-452,93,-466,76,-475,60,-481,45,-482,26,-480,15,-448,-64,-390,-191,-384,-217,-384,-223,-388,-236,-387,-238,-379,-242,-360,-248,-350,-249,-332,-249,-322,-247,-311,-243,-285,-225,-271,-219,-260,-215,-232,-213,-220,-208,-213,-203,-207,-197,-200,-188,-194,-173,-187,-166,-176,-159,-154,-148,-121,-137,-89,-130,-71,-128,-35,-129,-12,-134,-1,-138,23,-152,41,-169,48,-178,63,-207,71,-202,89,-189,114,-163,119,-163,119,-172,116,-189,106,-215,121,-212,129,-212,132,-213,135,-218,130,-232,141,-233,149,-235,159,-240,164,-247,166,-254,166,-268,164,-277,165,-280,191,-295,227,-312,233,-313,243,-312,273,-296,291,-321,303,-332,313,-317,325,-308,340,-303,364,-300,372,-298,378,-293,381,-285,382,-267,388,-249,402,-223,460,-121,472,-97,479,-75,482,-55,482,-29,478,-5,471,19,461,41,447,60,431,75,418,113,408,134,400,147,391,159,381,170,355,190,337,208,327,222,320,239,319,262,317,270,312,277,300,284,299,309,295,320,289,328,282,333,272,336,250,387,244,406,239,425,235,431,231,433',
+      '238,-359,237,-361,238,-369,245,-402,253,-422,260,-430,268,-434,279,-432,286,-428,296,-416,305,-396,310,-366,309,-365,296,-370,279,-370,259,-366'] },
   ibis: { px: 840, sw: 14, k: 1.3,
     sil: '168,436,180,436,193,434,207,429,216,423,229,411,242,393,298,354,315,340,341,314,369,277,386,246,401,206,405,187,405,178,403,174,399,172,394,172,390,175,367,224,350,252,330,277,310,297,293,311,255,336,219,352,210,354,199,354,189,351,182,346,173,332,169,320,166,300,166,293,174,270,179,234,178,211,174,188,168,168,160,149,119,70,86,-17,71,-44,60,-60,51,-71,31,-91,8,-107,-27,-123,-42,-135,-51,-148,-95,-229,-96,-240,-93,-271,-77,-343,-70,-362,-65,-368,-52,-377,13,-399,18,-404,18,-410,13,-413,4,-413,-93,-399,-128,-400,-166,-400,-171,-395,-169,-389,-121,-376,-116,-372,-114,-363,-115,-349,-121,-316,-142,-216,-145,-185,-151,-171,-159,-164,-171,-159,-191,-155,-213,-155,-238,-161,-288,-181,-317,-189,-330,-191,-353,-191,-381,-186,-395,-195,-406,-196,-411,-192,-413,-184,-412,-166,-421,-167,-429,-166,-432,-164,-434,-160,-434,-154,-431,-145,-416,-125,-425,-122,-430,-117,-431,-112,-428,-102,-417,-86,-400,-67,-384,-54,-378,-46,-363,-36,-360,-31,-353,-25,-316,0,-277,18,-261,38,-233,66,-210,84,-172,108,-131,127,-66,150,-1,165,34,169,61,171,76,175,90,183,100,193,106,203,111,220,113,235,114,249,114,276,118,291,112,322,109,346,108,365,111,386,119,404,132,420,148,431',
     art: ['168,436,181,436,193,434,206,429,216,423,229,411,242,393,252,385,277,369,297,355,315,340,341,314,361,289,371,274,387,244,393,230,401,206,405,187,405,178,403,174,399,172,394,172,390,175,367,224,350,252,331,276,310,297,293,311,273,325,256,335,234,346,219,352,210,354,199,354,189,351,182,346,176,338,173,332,169,320,166,301,166,293,169,287,174,270,178,247,179,238,179,235,178,211,174,188,168,168,161,151,152,133,137,106,119,70,108,43,96,7,86,-17,71,-44,60,-60,51,-71,31,-91,22,-98,9,-106,-27,-123,-37,-130,-42,-135,-51,-148,-95,-229,-96,-241,-96,-244,-95,-257,-93,-271,-85,-310,-77,-343,-73,-356,-70,-362,-65,-368,-52,-377,14,-400,18,-404,18,-410,14,-413,4,-413,-53,-405,-92,-399,-99,-399,-123,-400,-127,-400,-166,-400,-169,-398,-171,-395,-171,-392,-169,-389,-165,-387,-138,-381,-121,-376,-117,-373,-114,-364,-115,-349,-121,-316,-142,-216,-144,-198,-145,-185,-146,-180,-151,-171,-159,-164,-171,-159,-191,-155,-214,-155,-241,-162,-288,-181,-317,-189,-329,-191,-354,-191,-366,-189,-381,-186,-394,-195,-398,-196,-406,-196,-411,-192,-413,-184,-411,-165,-420,-167,-423,-167,-431,-165,-434,-161,-434,-155,-431,-145,-417,-127,-415,-124,-425,-122,-430,-117,-431,-112,-428,-102,-417,-86,-400,-67,-393,-61,-382,-53,-381,-52,-383,-51,-378,-46,-372,-41,-362,-36,-361,-35,-362,-33,-361,-32,-353,-25,-317,-1,-291,12,-278,17,-261,38,-248,52,-233,66,-210,84,-173,107,-131,127,-94,141,-66,150,-27,160,-1,165,33,169,53,170,61,171,76,175,90,183,100,193,106,204,111,220,113,234,114,248,114,277,118,291,112,322,109,345,108,366,108,369,109,376,111,386,113,392,119,404,124,411,132,420,149,431,161,435',
@@ -1534,10 +1578,11 @@ function decorParts(kind, p) {
       return [part(c(-0.11, 0.08, 0.27), c(0.11, 0.08, 0.27)), part(c(-0.22, -0.1, 0.16), c(0.22, -0.1, 0.16)),
         part(c(-0.25, -0.12, 0.1), c(0.25, -0.12, 0.1), c(-0.22, -0.27, 0.1), c(0.22, -0.27, 0.1)),
         ...[-1, 1].map(s => part(c(s * 0.42, 0.31, 0.05), c(s * 0.41, 0.2, 0.05), c(s * 0.22, 0.36, 0.04), c(s * 0.32, 0.22, 0.05)))];
-    case 'ibis': case 'plover': { // the drawing's outline grown by a margin, so a thin beak, neck and legs print solid; narrow gaps
+    case 'ibis': case 'plover': case 'australia': { // the drawing's outline grown by a margin, so a thin beak, neck and legs print solid; narrow gaps
       // (between the beak and the neck, between the legs) fill in. Not convex: shapeParts marks it to be built in layers.
-      const g = 0.055 * W, cl = 0.03 * W, t = TRACED[kind];
-      const out = offset(offset(union(toClip(tracedPts(t, t.sil, W))), g + cl), -cl);
+      const t = TRACED[kind], g = (t.g ?? 0.055) * W, cl = (t.cl ?? 0.03) * W, sil = union([].concat(t.sil).flatMap(sl => toClip(tracedPts(t, sl, W))));
+      let out = offset(offset(sil, g + cl), -cl);
+      if (t.cut) out = diff(out, diff(toClip(tracedPts(t, t.cut, W)), offset(sil, g + 0.5))); // an inlet kept open; the same wall of body is left along its line as along the coast, so the line stays whole
       if (p.holeAxis === 'none') return [out];
       // a band round the cord hole where the body is thinner than the hole and its walls; it ends inside the outline
       const r = need * W, L = 2 * W, strip = toClip(axisY ? [[-0.05, -L], [0.05, -L], [0.05, L], [-0.05, L]] : [[-L, -0.05], [L, -0.05], [L, 0.05], [-L, 0.05]]);
@@ -1629,7 +1674,7 @@ function decorDetailUpright(kind, p, bc) {
       line([-0.07, 0.088], [0.07, 0.088]), disc(-0.045, -0.015, 0.035), disc(0.045, -0.015, 0.035), disc(0, -0.045, 0.035), disc(0, -0.01, 0.04), // muzzle top, nose
       line([0, -0.088], [0, -0.15]), line([-0.175, -0.3], [-0.15, -0.23], [-0.09, -0.17], [0, -0.155], [0.09, -0.17], [0.15, -0.23], [0.175, -0.3])]; break; // frowning mouth
     case 'emerald': return null; // its facets are real slopes (see beadBody), not markings
-    case 'ibis': case 'plover': { // the drawing's black lines and fills as they are (never hollowed), widened to the thinnest line that prints
+    case 'ibis': case 'plover': case 'australia': { // the drawing's black lines and fills as they are (never hollowed), widened to the thinnest line that prints
       const t = TRACED[kind], art = union(t.art.map(r => toClip(tracedPts(t, r, W))[0]), C.PolyFillType.pftEvenOdd), sw = t.sw * W / t.px;
       const a = lw > sw ? offset(art, (lw - sw) / 2) : art;
       return face ? boolOp(C.ClipType.ctIntersection, a, face) : a;
@@ -1678,7 +1723,7 @@ function decorDetailUpright(kind, p, bc) {
         ...Array.from({ length: 9 }, (_, i) => 140 + i * 10).map(a => line(at(s, 0.385, a - 5 * s), at(s, 0.495, a + 5 * s)))]);
       break;
     }
-    case 'netball': { // the nine panels of a volleyball-style ball, traced from a photo (the seams between them are the marking)
+    case 'volleyball': { // the nine panels of a volleyball, traced from a photo (the seams between them are the marking)
       const PANELS = [[[-0.035,0.481],[-0.019,0.481],[-0.013,0.471],[-0.038,0.415],[-0.061,0.341],[-0.069,0.287],[-0.071,0.221],[-0.055,0.134],[-0.019,0.037],[-0.063,-0.026],[-0.137,-0.096],[-0.152,-0.103],[-0.165,-0.094],[-0.198,-0.011],[-0.228,0.117],[-0.234,0.239],[-0.222,0.338],[-0.202,0.409],[-0.183,0.441],[-0.121,0.466],[-0.035,0.481]],
 [[0.02,0.481],[0.064,0.479],[0.152,0.462],[0.253,0.415],[0.335,0.35],[0.384,0.296],[0.388,0.281],[0.381,0.278],[0.269,0.337],[0.188,0.369],[0.071,0.397],[-0.01,0.409],[-0.016,0.416],[-0.016,0.426],[0.009,0.474],[0.02,0.481]],
 [[-0.234,0.42],[-0.226,0.419],[-0.222,0.412],[-0.243,0.343],[-0.255,0.261],[-0.254,0.142],[-0.234,0.031],[-0.183,-0.117],[-0.202,-0.135],[-0.259,-0.159],[-0.315,-0.175],[-0.329,-0.16],[-0.353,-0.088],[-0.377,0.028],[-0.383,0.131],[-0.373,0.258],[-0.362,0.309],[-0.353,0.324],[-0.299,0.374],[-0.234,0.42]],
@@ -1707,7 +1752,7 @@ function decorDetailUpright(kind, p, bc) {
   // outline: filled areas lose their inside, one line width in from the edge. Strokes are too thin to have an
   // inside, so they stay as they are; so do dots whose hole would be under 2 mm across (too small to print cleanly).
   const solid = union(d.flat());
-  const inside = p.decorArt === 'solid' || kind === 'netball' ? [] : offset(solid, -lw).filter(pp => { const b = bounds([pp]); return Math.min(b.x1 - b.x0, b.y1 - b.y0) >= 2; });
+  const inside = p.decorArt === 'solid' || kind === 'volleyball' ? [] : offset(solid, -lw).filter(pp => { const b = bounds([pp]); return Math.min(b.x1 - b.x0, b.y1 - b.y0) >= 2; });
   // keep the markings on the flat face, clear of the edge rounding
   const art = inside.length ? diff(solid, inside) : solid;
   return face ? boolOp(C.ClipType.ctIntersection, art, face) : art;
@@ -1750,7 +1795,7 @@ function shapeOutline(p) {
     }
     case 'hexagon': return poly(6, Math.PI / 6);
     case 'octagon': return poly(8, Math.PI / 8);
-    default: return circle(0, 0, R, Math.max(96, Math.round(p.diameter * 3)));
+    default: return circle(0, 0, R, Math.max(72, Math.round(p.diameter * 2)));
   }
 }
 
@@ -1781,7 +1826,7 @@ function beadBody(p, kind = 'main') {
   // barrel: always the 45° chamfer into radius on both ends, and the end faces keep a 1 mm rim around the hole
   const edgeStyle = barrel ? 'printable' : cube ? (p.bottomEdge === 'printable' ? 'printable' : 'round') : p.edgeStyle;
   // shapes with markings keep a small edge rounding, so the flat face stays big enough for the markings
-  const eMax = Math.max(0, Math.min(cube ? Math.min(p.cornerR, p.diameter / 2 * 0.98) : p.edgeSize, T / 2 - 0.05, kind === 'cube' ? T / 4 : Infinity, minDim / 4, SHAPES[kind] || kind === 'iconspacer' ? shapeW(p, kind) * 0.05 : Infinity,
+  const eMax = Math.max(0, Math.min(cube ? Math.min(p.cornerR, p.diameter / 2 * 0.98) : p.edgeSize, T / 2 - 0.05, kind === 'cube' ? T / 4 : Infinity, minDim / 4, SHAPES[kind] || kind === 'iconspacer' ? shapeW(p, kind) * (TRACED[kind]?.e ?? 0.05) : Infinity,
     barrel ? ((p.barrelD - holeSpan(p)) / 2 - 1) / (2 - Math.SQRT2) : Infinity));
   const e = edgeStyle === 'none' ? 0 : eMax;
   // edge profile as [inset, height from that face]; top and bottom can differ
@@ -1793,10 +1838,11 @@ function beadBody(p, kind = 'main') {
       // 45° chamfer from the bed, meeting the radius tangentially at 45°: never overhangs more than 45°
       const k = 1 - Math.SQRT1_2;
       out.push([2 * k * r, 0]);
-      for (let i = 0; i <= 6; i++) { const th = (45 + i * 7.5) * Math.PI / 180; out.push([r - r * Math.sin(th), r - r * Math.cos(th)]); }
+      for (let i = 0; i <= 3; i++) { const th = (45 + i * 15) * Math.PI / 180; // 15° steps: on a 2 mm radius the facets sit within 0.02 mm of the curve
+        out.push([r - r * Math.sin(th), r - r * Math.cos(th)]); }
       return out;
     }
-    for (let i = 0; i <= 8; i++) { const th = i / 8 * Math.PI / 2; out.push([r - r * Math.sin(th), r - r * Math.cos(th)]); }
+    for (let i = 0; i <= 4; i++) { const th = i / 4 * Math.PI / 2; out.push([r - r * Math.sin(th), r - r * Math.cos(th)]); }
     return out;
   };
   if (kind === 'donut') {
@@ -2344,6 +2390,7 @@ function buildBead(paths, p, label, kind = 'main', noMoat = false) {
 const DECOR = { blank: ['blank', 'Blank'], puck: ['puck', 'Puck'], barrel: ['barrel', 'Barrel'], donut: ['donut', 'Donut'], 'heart-bead': ['heartbead', 'Heart bead'], heartbead: ['heartbead', 'Heart bead'], bow: ['bow', 'Bow'], cube: ['cube', 'Cube'], 'star-bead': ['starbead', 'Star bead'], starbead: ['starbead', 'Star bead'] };
 for (const [k, l] of Object.entries(SHAPES)) DECOR[k + '-bead'] = DECOR[k + 'bead'] = [k, l];
 DECOR['soccerball-bead'] = DECOR.soccer;
+DECOR['netball-bead'] = DECOR.netballbead = DECOR.netball = DECOR['volleyball-bead']; // old name, kept so shared links and saved names still work
 DECOR.cheerbow = DECOR['cheerbow-bead'];
 // every bead token keeps its source text (src) and the non-bead text before it (gap), so the name can be rewritten after edits
 // per-bead colours and size, written after the bead in the name: A{#ff0000} (bead), A{#ff0000,#ffffff} (bead, letter),
@@ -2444,6 +2491,7 @@ const fill = new THREE.DirectionalLight(0xffffff, 0.5); fill.position.set(-80, 6
 const modelGroup = new THREE.Group(); scene.add(modelGroup);
 const matBody = new THREE.MeshStandardMaterial({ color: 0xf4f1ea, roughness: 0.55 });
 const matLetter = new THREE.MeshStandardMaterial({ color: 0x1c1c1f, roughness: 0.5 });
+const matDetail = new THREE.MeshStandardMaterial({ color: 0x1c1c1f, roughness: 0.5 });
 const matAccent = new THREE.MeshStandardMaterial({ color: 0xd64545, roughness: 0.55 });
 const matMoat = new THREE.MeshStandardMaterial({ color: 0x1c1c1f, roughness: 0.6 });
 const matCord = new THREE.MeshStandardMaterial({ color: 0xc0392b, roughness: 0.8 });
@@ -2571,12 +2619,18 @@ function fitView(mode = 'persp', force = false) {
   const R = Math.max(s.x, s.y, 20);
   if (!force && Math.abs(R - lastFitSize) / R < 0.25) return;
   lastFitSize = R;
-  const d = R / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))) * 1.2;
+  const dir = (mode === 'top' ? new THREE.Vector3(0, -0.001, 1) : mode === 'front' ? new THREE.Vector3(0, -1, 0.001) : new THREE.Vector3(0, -0.75, 0.65)).normalize(); // 3D: about 40° up, square on so the plate sits level
+  // back off until every corner of the model fits the preview with a small margin, whatever its shape (wide or tall)
+  const corners = [0, 1].flatMap(i => [0, 1].flatMap(j => [0, 1].map(k => new THREE.Vector3(i ? box.max.x : box.min.x, j ? box.max.y : box.min.y, k ? box.max.z : box.min.z))));
+  camera.aspect = view.clientWidth / Math.max(1, view.clientHeight); camera.updateProjectionMatrix();
+  let d = R / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))) * 2;
   controls.target.copy(c);
-  if (mode === 'top') camera.position.set(c.x, c.y - 0.001, c.z + d);
-  else if (mode === 'front') camera.position.set(c.x, c.y - d, c.z + 0.001);
-  else camera.position.set(c.x - d * 0.2, c.y - d * 0.75, c.z + d * 0.65);
-  camera.lookAt(c);
+  for (let it = 0; it < 8; it++) {
+    camera.position.copy(c).addScaledVector(dir, d); camera.lookAt(c); camera.updateMatrixWorld();
+    let m = 0;
+    for (const q of corners) { const v = q.clone().project(camera); m = Math.max(m, Math.abs(v.x), Math.abs(v.y)); }
+    d *= Math.min(2, Math.max(0.3, m / 0.94));
+  }
 }
 // screenshot: snap to the default view, then render the model cropped to its width. A single cord would give a thin
 // strip, so the picture is four times as tall as the model (up to 4:3), with the model centred. A tall model (a cord
@@ -2899,9 +2953,6 @@ function showSelection() {
     : `Bead ${selected + 1} of ${real.length}: ${tk.label}`;
   if (document.activeElement !== $('bpText')) $('bpText').value = tk.src;
   const bp = built.p, it = built.items[built.tokens.indexOf(tk)], hasLetter = !!it?.letter.idx.length, isSp = tk.type === 'decor' || tk.spacer;
-  $('bpBody').value = tk.col?.body || (isSp ? bp.accentColor : bp.beadColor);
-  $('bpLetter').value = tk.col?.letter || bp.letterColor;
-  $('bpLetter').disabled = !hasLetter; $('bpColReset').disabled = !tk.col;
   $('bpColInfo').textContent = it ? `Filament slot: bead ${partExt(it, baseKey(it), bp)}` + (hasLetter ? `, ${isSp ? 'marking' : 'letter'} ${partExt(it, 'letter', bp)}` : '') + (tk.col ? ' (own colour)' : '') : '';
   if (document.activeElement !== $('bpSize')) { $('bpSize').value = tk.size || 100; $('bpSizeV').value = (tk.size || 100) + '%'; }
   const xfOk = tk.type !== 'blank' && !(tk.type === 'decor' && !XF_KINDS(tk.value));
@@ -2972,7 +3023,7 @@ function thumbSvg(tok, p) {
     outline = diff(circle(0, 0, p.donutD / 2, n), circle(0, 0, Math.min(donutID(p), p.donutD - 2) / 2, n));
   } else outline = union(shapeParts(p, kind).parts.flat());
   const b = bounds(outline);
-  const e = Math.max(0, Math.min(kind === 'cube' ? p.cornerR : p.edgeSize, Math.min(b.x1 - b.x0, b.y1 - b.y0) / 4, SHAPES[kind] ? shapeW(p, kind) * 0.05 : Infinity));
+  const e = Math.max(0, Math.min(kind === 'cube' ? p.cornerR : p.edgeSize, Math.min(b.x1 - b.x0, b.y1 - b.y0) / 4, SHAPES[kind] ? shapeW(p, kind) * (TRACED[kind]?.e ?? 0.05) : Infinity));
   let detail = blank ? null : decorDetail(kind, p, { outline, inner: offset(outline, -(e + (SHAPES[kind] ? 0.4 : 1))) });
   if (kind === 'emerald') { // the facets are slopes in 3D: draw their edges
     const W = shapeW(p), r = p.gemRotate ? ([x, y]) => [-y, x] : q => q, at = i => emeraldPts(...EMERALD[i]).map(r).map(([x, y]) => [x * W, y * W]);
@@ -2982,15 +3033,14 @@ function thumbSvg(tok, p) {
   const side = Math.max(b.x1 - b.x0, b.y1 - b.y0) * 1.08, cx = (b.x0 + b.x1) / 2, cy = (b.y0 + b.y1) / 2;
   return `<svg viewBox="${(cx - side / 2).toFixed(2)} ${(-cy - side / 2).toFixed(2)} ${side.toFixed(2)} ${side.toFixed(2)}" aria-hidden="true"><g transform="scale(1,-1)">`
     + `<path d="${pathD(outline)}" fill="var(${blank ? '--c-bead' : '--c-new'})" stroke="#0008" stroke-width="${(side / 60).toFixed(2)}"/>`
-    + (detail?.length ? `<path d="${pathD(detail)}" fill="var(--c-letter)"/>` : '') + '</g></svg>';
+    + (detail?.length ? `<path d="${pathD(detail)}" fill="var(${blank ? '--c-letter' : '--c-detail'})"/>` : '') + '</g></svg>';
 }
-let thumbKey = '', newColTouched = false, newEmoTouched = false;
+let thumbKey = '';
 function updateThumbs(p) {
   const rs = document.documentElement.style;
   rs.setProperty('--c-bead', p.beadColor); rs.setProperty('--c-letter', p.letterColor); rs.setProperty('--c-accent', p.accentColor);
-  if (!newColTouched) $('newSpacerCol').value = p.accentColor;
-  if (!newEmoTouched) { $('newEmoBody').value = p.beadColor; $('newEmoLetter').value = p.letterColor; }
-  rs.setProperty('--c-new', $('newSpacerCol').value); // picker beads show the colour they will be added in
+  rs.setProperty('--c-detail', p.detailOwn ? p.detailColor : p.letterColor); // the lines on spacer beads: the Colours tab's Spacer detail slot
+  rs.setProperty('--c-new', p.accentColor); // picker beads show the colour they will be added in
   $('socialGrid')?.classList.toggle('sq', p.shape === 'square' || p.shape === 'cube');
   const key = JSON.stringify([p.diameter, p.thick, p.shape, p.cornerR, p.edgeStyle, p.edgeSize, p.puckD, p.barrelD, p.barrelL, p.donutD, p.donutL, p.cubeD, p.cubeT, p.heartPct, p.decorPct, p.starPct, p.extraPct, p.bowRotate, p.gemRotate, p.turn, p.decorArt, p.holeAxis, p.holeShape, p.holeD, p.holeW]);
   if (key === thumbKey) return;
@@ -3017,32 +3067,9 @@ function dropSlot(ev, skip) {
   const mark = vert ? { pos: [h.x, h.y - sg * (sh / 2 + 1), T / 2], scale: [sw + 8, 1.5, T + 6] } : { pos: [h.x + sg * (sw / 2 + 1), h.y, T / 2], scale: [1.5, sh + 8, T + 6] };
   return { at: best.userData.ri + (after ? 1 : 0), line: realTokens()[best.userData.ri]?.line ?? 0, mark };
 }
-// spacer beads added from the picker get the "Colour for new beads"; it follows the Colours tab until it is changed here
-const newSpacerTok = tok => { const c = $('newSpacerCol').value.toLowerCase(); return c === $('accentColor').value.toLowerCase() ? tok : tok + fmtMod({ body: c }); };
-
-for (const ev of ['input', 'change']) $('newSpacerCol').addEventListener(ev, () => { newColTouched = true; document.documentElement.style.setProperty('--c-new', $('newSpacerCol').value); });
-// emoji added from the Emoji tab or a 🎲 quick set get the "Colours for new emoji"; they follow the Colours tab until changed there
-const emoCols = () => { const b = $('newEmoBody').value.toLowerCase(), l = $('newEmoLetter').value.toLowerCase();
-  return { body: b === $('beadColor').value.toLowerCase() ? undefined : b, letter: l === $('letterColor').value.toLowerCase() ? undefined : l }; };
-const newEmojiTok = e => e + fmtMod(emoCols());
-for (const id of ['newEmoBody', 'newEmoLetter']) for (const ev of ['input', 'change']) $(id).addEventListener(ev, () => { newEmoTouched = true; });
-$('emojiColAll').onclick = () => {
-  const real = realTokens(), isEmo = t => String(t.value?.[0]).startsWith('emoji:');
-  if (!real.some(isEmo)) { status('There are no emoji beads on the cords yet.'); return; }
-  const c = emoCols();
-  editBeads(s => {
-    s.forEach((b, i) => { if (!isEmo(real[i])) return; const m = parseMod(b.mod) || {}; m.body = c.body; m.letter = c.letter; b.mod = fmtMod(m); });
-    return selected;
-  });
-};
-$('spacerColAll').onclick = () => {
-  const real = realTokens(), c = $('newSpacerCol').value.toLowerCase(), own = c !== $('accentColor').value.toLowerCase();
-  if (!real.some(t => t.type === 'decor' || t.spacer)) { status('There are no spacer beads on the cords yet.'); return; }
-  editBeads(s => {
-    s.forEach((b, i) => { if (real[i].type !== 'decor' && !real[i].spacer) return; const m = parseMod(b.mod) || {}; m.body = own ? c : undefined; b.mod = fmtMod(m); });
-    return selected;
-  });
-};
+// spacer beads added from the picker take the Colours tab's spacer colour; colours are only chosen on the Colours tab
+const newSpacerTok = tok => tok;
+const newEmojiTok = e => e;
 let socialAsSpacer = false;
 const socialTok = id => socialAsSpacer ? newSpacerTok('[' + id + '-bead]') : '[' + id + ']';
 const socialSrc = id => socialAsSpacer ? '[' + id + '-bead]' : '[' + id + ']';
@@ -3163,10 +3190,6 @@ $('bpText').addEventListener('change', () => editBeads(s => {
   if (v.trim()) { s[selected].src = v; return selected; }
   s.splice(selected, 1); return null;
 }));
-const setBeadCol = (which, v) => editBeads(s => { const b = s[selected], c = parseMod(b.mod) || {}; c[which] = v.toLowerCase(); b.mod = fmtMod(c); return selected; });
-$('bpBody').onchange = ev => setBeadCol('body', ev.target.value);
-$('bpLetter').onchange = ev => setBeadCol('letter', ev.target.value);
-$('bpColReset').onclick = () => editBeads(s => { const b = s[selected], c = parseMod(b.mod); b.mod = fmtMod(c && { size: c.size, rot: c.rot, mirror: c.mirror, axis: c.axis }); return selected; });
 // cord hole direction of one bead, or of every bead on its cord; the same as the Bead & cord tab leaves nothing in the name
 const setAxis = (b, v) => { const c = parseMod(b.mod) || {}; c.axis = v === built.p.holeAxis ? undefined : v; b.mod = fmtMod(c); };
 $('bpAxis').onchange = () => editBeads(s => { setAxis(s[selected], $('bpAxis').value); return selected; });
@@ -3207,16 +3230,17 @@ addEventListener('keydown', ev => {
 
 /* ---------------- layout, plate, export (shared with keychain generator) ---------------- */
 // part key, display name, extruder param, colour param
-const PARTS = [['body', 'Bead', 'beadExt', 'beadColor'], ['letter', 'Letter', 'letterExt', 'letterColor'], ['accent', 'Spacer bead', 'accentExt', 'accentColor'], ['moat', 'Outline', 'moatExt', 'moatColor']];
+const PARTS = [['body', 'Bead', 'beadExt', 'beadColor'], ['letter', 'Letter', 'letterExt', 'letterColor'], ['accent', 'Spacer bead', 'accentExt', 'accentColor'], ['moat', 'Outline', 'moatExt', 'moatColor'], ['detail', 'Spacer detail', 'detailExt', 'detailColor']];
 // colour and filament slot of one part of a bead. A bead's own colour reuses the slot of a matching colour from the
 // Colours tab; any other colour gets the next free slot (extraSlots, in name order).
-const partRole = key => key === 'letter' ? 1 : key === 'accent' ? 2 : key === 'moat' ? 3 : 0;
+// a spacer bead's markings are its 'letter' mesh; with Spacer detail set to its own colour they print in that colour and slot
+const partRole = (key, it, p) => key === 'letter' ? (it && p?.detailOwn && isExtra(it) ? 4 : 1) : key === 'accent' ? 2 : key === 'moat' ? 3 : 0;
 const ownColor = (it, key) => key === 'moat' ? null : key === 'letter' ? it.col?.letter : it.col?.body; // the moat always uses its Colours tab colour
-const globalPart = (hex, p) => PARTS.findIndex(d => (d[0] !== 'moat' || hasMoat(p)) && String(p[d[3]]).toLowerCase() === hex);
+const globalPart = (hex, p) => PARTS.findIndex(d => (d[0] !== 'moat' || hasMoat(p)) && (d[0] !== 'detail' || p.detailOwn) && String(p[d[3]]).toLowerCase() === hex);
 let extraSlots = new Map();
 function assignSlots(items, p) {
   extraSlots = new Map();
-  const taken = new Set([p.beadExt, p.letterExt, p.accentExt, ...(hasMoat(p) ? [p.moatExt] : [])]);
+  const taken = new Set([p.beadExt, p.letterExt, p.accentExt, ...(hasMoat(p) ? [p.moatExt] : []), ...(p.detailOwn ? [p.detailExt] : [])]);
   let n = 1;
   for (const it of items) for (const c of [it.col?.body, it.col?.letter]) {
     if (!c || extraSlots.has(c) || globalPart(c, p) >= 0) continue;
@@ -3226,14 +3250,14 @@ function assignSlots(items, p) {
 }
 function partExt(it, key, p) {
   const c = ownColor(it, key);
-  if (!c) return p[PARTS[partRole(key)][2]];
+  if (!c) return p[PARTS[partRole(key, it, p)][2]];
   const g = globalPart(c, p);
   return g >= 0 ? p[PARTS[g][2]] : extraSlots.get(c) ?? 1;
 }
 // index into the 3MF base materials: the PARTS, then one per extra colour
 function partMat(it, key, p) {
   const c = ownColor(it, key);
-  if (!c) return partRole(key);
+  if (!c) return partRole(key, it, p);
   const g = globalPart(c, p);
   return g >= 0 ? g : PARTS.length + [...extraSlots.keys()].indexOf(c);
 }
@@ -3294,9 +3318,9 @@ function towerFor(its, p) {
   return { w, d: TOWER_D };
 }
 // printers with a no-print corner: bounding box of bed_exclude_area. The P1S / X1C preset marks the front-left corner
-// (by the purge chute), but beads print fine there, so plates use the whole bed like the A1 and the exported project
-// clears the area (see bblProject). Set USE_BED_EXCLUDE to keep beads out of it again.
-const USE_BED_EXCLUDE = false;
+// (by the purge chute). MakerWorld rejects a project with beads inside it as incompatible with those printers, so plates keep
+// beads out of it and the exported project keeps the printer's own exclude area (see bblProject). The A1, P2S and H2S have none.
+const USE_BED_EXCLUDE = true;
 function bedExclude(p) {
   const k = bblKey(p); if (!k || !USE_BED_EXCLUDE) return null;
   const pts = (bblCfg(k).bed_exclude_area || []).map(s => s.split('x').map(Number));
@@ -3352,14 +3376,15 @@ function packGroup(its, p, plate) {
     cur.push({ i, cx: px + w / 2, cy: top - h / 2, w, h });
     x = px + w + g; shelfH = Math.max(shelfH, h);
   }
-  // centre each plate's beads; they only ever move right and forwards, away from the tower corner,
+  // centre each plate's beads side to side and bring them to the front edge, so they are easy to reach and lever off;
+  // they only ever move right and forwards, away from the tower corner,
   // and only so far forwards that beads beside the no-print corner stay clear of it
   for (const sh of sheets) {
     if (sh.length === 1 && !sh[0].w) continue;
     const x0 = Math.min(...sh.map(q => q.cx - q.w / 2)), x1 = Math.max(...sh.map(q => q.cx + q.w / 2));
     const y0 = Math.min(...sh.map(q => q.cy - q.h / 2)), y1 = Math.max(...sh.map(q => q.cy + q.h / 2));
     const dx = Math.max(0, ((R - x1) - (x0 - L)) / 2);
-    let dy = Math.max(0, ((y0 - B) - (T - y1)) / 2);
+    let dy = Math.max(0, y0 - B);
     if (ex) for (const q of sh) if (q.cx + dx - q.w / 2 < ex.w + 3) dy = Math.max(0, Math.min(dy, q.cy - q.h / 2 - (ex.d + 3)));
     for (const q of sh) { q.cx += dx; q.cy -= dy; }
   }
@@ -3391,10 +3416,21 @@ function layout(items, p) {
       continue;
     }
     out.plate = plate;
-    const pk = packGroup(its, p, plate);
+    // the hole of each bead should open towards the front of the printer (-Y) so a tool can reach it: a bead whose hole runs
+    // along Y already does, one whose hole runs along X is turned 90° on the plate. Barrels and donuts print standing up
+    // (hole vertical) and beads without a hole keep their orientation.
+    const turn = it => p.holeAxis !== 'none' && !it.cord && (it.crossed ? p.holeAxis === 'y' : p.holeAxis !== 'y');
+    const turned = its.map(turn);
+    const view = (it, t) => {
+      if (!t) return it;
+      const b = it.bounds;
+      return { ...it, bounds: { x0: -b.y1, x1: -b.y0, y0: b.x0, y1: b.x1 }, size: { ...it.size, w: it.size.h, h: it.size.w } };
+    };
+    const vits = its.map((it, i) => view(it, turned[i]));
+    const pk = packGroup(vits, p, plate);
     out.overflow += pk.overflow;
     pk.sheets.forEach((sh, s) => {
-      for (const q of sh) out.placed[idxs[q.i]] = { ...centerIn(its[q.i], q.cx, q.cy), sheet: sheet + s };
+      for (const q of sh) out.placed[idxs[q.i]] = { ...centerIn(vits[q.i], q.cx, q.cy), item: its[q.i], rot: turned[q.i], sheet: sheet + s };
       if (pk.tower) out.towers[sheet + s] = { x: pk.tower.x + TOWER_BRIM, y: pk.tower.y + TOWER_BRIM, w: pk.tower.w - 2 * TOWER_BRIM, d: pk.tower.d - 2 * TOWER_BRIM };
     });
     sheet += pk.sheets.length;
@@ -3440,7 +3476,7 @@ $('fillPlate').onclick = () => {
   onChange('clones');
 };
 const esc = s => String(s).replace(/[<>&"']/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;', "'": '&apos;' }[c]));
-const f6 = v => (Math.round(v * 1e5) / 1e5).toString();
+const f6 = v => (Math.round(v * 1e3) / 1e3).toString();
 // TriangleSelector state code used by Bambu/Orca (paint_color) and PrusaSlicer (slic3rpe:mmu_segmentation)
 const paintCode = n => n < 3 ? (n << 2).toString(16).toUpperCase() : (n - 3).toString(16).toUpperCase() + 'C';
 function meshXml(m, ox = 0, oy = 0, paintAttr = null, paintExt = 0) {
@@ -3606,7 +3642,7 @@ function bblProject(k, p, lay) {
   const N = Math.max(1, ...used);
   const colour = Array.from({ length: N }, () => '#FFFFFF');
   // first colour wins per slot: bead, letter, extra
-  for (const [, , ext, col] of [...PARTS].reverse()) if (p[ext] >= 1 && p[ext] <= N) colour[p[ext] - 1] = String(p[col]).toUpperCase();
+  for (const [key, , ext, col] of [...PARTS].reverse()) if ((key !== 'detail' || p.detailOwn) && p[ext] >= 1 && p[ext] <= N) colour[p[ext] - 1] = String(p[col]).toUpperCase();
   for (const [h, n] of extraSlots) if (n <= N) colour[n - 1] = h.toUpperCase();
   for (const [key, v] of Object.entries(fil)) c[key] = Array.isArray(v) ? Array.from({ length: N }, () => v).flat() : v;
   const towers = lay.plates.map((_, s) => lay.towers[s]);
@@ -3623,7 +3659,7 @@ function bblProject(k, p, lay) {
     wipe_tower_x: towers.map(t => f6(t ? t.x : 15)), wipe_tower_y: towers.map(t => f6(t ? t.y : 15)),
   });
   if (!towers.length) { c.wipe_tower_x = ['15']; c.wipe_tower_y = ['15']; }
-  // beads may sit in the P1S / X1C front-left corner, so the slicer must not flag them there
+  // with USE_BED_EXCLUDE off, beads may sit in the P1S / X1C front-left corner, so the slicer must not flag them there
   if (!USE_BED_EXCLUDE && c.bed_exclude_area?.length) {
     c.bed_exclude_area = [];
     c.different_settings_to_system[N + 1] = 'bed_exclude_area'; // last entry: the printer preset
@@ -3864,7 +3900,7 @@ async function rebuild() {
   const token = ++buildToken;
   const p = readParams();
   saveLocal();
-  matBody.color.set(p.beadColor); matLetter.color.set(p.letterColor); matAccent.color.set(p.accentColor); matMoat.color.set(p.moatColor);
+  matBody.color.set(p.beadColor); matLetter.color.set(p.letterColor); matDetail.color.set(p.detailColor); matAccent.color.set(p.accentColor); matMoat.color.set(p.moatColor);
   if (!M) { status('Loading the 3D engine…'); await manifoldReady; }
   if (!M) return status(manifoldErr, true); // the engine never arrived: nothing can be built
   try { updateThumbs(p); } catch (e) { console.error(e); }
@@ -3953,10 +3989,10 @@ async function rebuild() {
     const grp = new THREE.Group();
     grp.position.set(pl.ox, pl.oy, pl.oz || 0);
     const tk = res.tokens[pl.ti], view = pl.view || pl.item;
-    if (view.turned) grp.rotation.z = Math.PI / 2; // a bead with its hole the other way, turned so its hole is on the cord
+    if (view.turned || pl.rot) grp.rotation.z = Math.PI / 2; // turned so its hole is on the cord, or (build plate) so the hole opens to the front
     grp.userData = { bead: true, ti: pl.ti, ri: tk?.ri, auto: !!tk?.auto, home: grp.position.clone(), sw: view.size.w, sh: view.size.h, col: !!pl.col };
     const oc = pl.item.col;
-    for (const [m, mat] of [[view.body, colMat(matBody, oc?.body)], [view.letter, colMat(matLetter, oc?.letter)], [view.accent, colMat(matAccent, oc?.body)], [view.moat || EMPTY, matMoat]]) {
+    for (const [m, mat] of [[view.body, colMat(matBody, oc?.body)], [view.letter, colMat(p.detailOwn && isExtra(pl.item) ? matDetail : matLetter, oc?.letter)], [view.accent, colMat(matAccent, oc?.body)], [view.moat || EMPTY, matMoat]]) {
       if (!m.idx.length) continue;
       const mesh = new THREE.Mesh(g(m), mat); mesh.userData.mat = mat; grp.add(mesh);
     }
@@ -4065,8 +4101,8 @@ function exportDone(file, items, p, stl) {
   const slots = new Map(), put = (n, hex, what) => { if (!slots.has(n)) slots.set(n, [hex, []]); if (!slots.get(n)[1].includes(what)) slots.get(n)[1].push(what); };
   for (const pl of lay.placed) {
     const it = pl.item, bk = baseKey(it);
-    put(partExt(it, bk, p), ownColor(it, bk) || p[PARTS[partRole(bk)][3]], ownColor(it, bk) ? 'own colour' : bk === 'accent' ? 'spacer beads' : 'beads');
-    if (it.letter.idx.length) put(partExt(it, 'letter', p), ownColor(it, 'letter') || p.letterColor, ownColor(it, 'letter') ? 'own colour' : 'letters');
+    put(partExt(it, bk, p), ownColor(it, bk) || p[PARTS[partRole(bk, it, p)][3]], ownColor(it, bk) ? 'own colour' : bk === 'accent' ? 'spacer beads' : 'beads');
+    if (it.letter.idx.length) put(partExt(it, 'letter', p), ownColor(it, 'letter') || (p.detailOwn && isExtra(it) ? p.detailColor : p.letterColor), ownColor(it, 'letter') ? 'own colour' : isExtra(it) ? 'spacer detail' : 'letters');
     if (it.moat?.idx.length) put(partExt(it, 'moat', p), p.moatColor, 'outlines');
   }
   $('doneTitle').textContent = `Export done: ${file} is downloaded`;
@@ -4452,6 +4488,18 @@ for (const [n, c] of FILAMENT) {
   $('colPop').querySelector('.grid').append(b);
 }
 $('colCustom').onclick = () => { const inp = colTarget.inp; colClose(); try { inp.showPicker(); } catch { inp.click(); } };
+function colOpen(inp, btn, label) {
+    if (colTarget?.inp === inp) { colClose(); return; }
+    colTarget = { inp, btn };
+    const pop = $('colPop'), cur = inp.value.toLowerCase();
+    pop.querySelectorAll('.grid button').forEach(b => b.classList.toggle('on', b.dataset.c === cur));
+    pop.querySelector('.name').textContent = label + ': ' + colName(cur);
+    pop.hidden = false;
+    const r = btn.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight;
+    pop.style.left = Math.max(8, Math.min(r.left, innerWidth - w - 8)) + 'px';
+    pop.style.top = (r.bottom + 6 + h > innerHeight - 8 ? Math.max(8, r.top - h - 6) : r.bottom + 6) + 'px';
+    (pop.querySelector('.grid button.on') || pop.querySelector('.grid button')).focus();
+}
 for (const inp of document.querySelectorAll('input[type=color]')) {
   const btn = document.createElement('button');
   btn.type = 'button'; btn.className = 'colBtn'; btn.setAttribute('aria-haspopup', 'dialog');
@@ -4464,18 +4512,7 @@ for (const inp of document.querySelectorAll('input[type=color]')) {
   btn.disabled = inp.disabled;
   inp.classList.add('colNative'); inp.tabIndex = -1; inp.after(btn);
   const lab = document.querySelector(`label[for="${inp.id}"]`); if (lab) lab.htmlFor = ''; // the label's click would open the native picker
-  btn.onclick = () => {
-    if (colTarget?.inp === inp) { colClose(); return; }
-    colTarget = { inp, btn };
-    const pop = $('colPop'), cur = inp.value.toLowerCase();
-    pop.querySelectorAll('.grid button').forEach(b => b.classList.toggle('on', b.dataset.c === cur));
-    pop.querySelector('.name').textContent = label + ': ' + colName(cur);
-    pop.hidden = false;
-    const r = btn.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight;
-    pop.style.left = Math.max(8, Math.min(r.left, innerWidth - w - 8)) + 'px';
-    pop.style.top = (r.bottom + 6 + h > innerHeight - 8 ? Math.max(8, r.top - h - 6) : r.bottom + 6) + 'px';
-    (pop.querySelector('.grid button.on') || pop.querySelector('.grid button')).focus();
-  };
+  btn.onclick = () => colOpen(inp, btn, label);
   paint();
 }
 addEventListener('pointerdown', ev => { if (colTarget && !$('colPop').contains(ev.target) && ev.target !== colTarget.btn) { $('colPop').hidden = true; colTarget = null; } }, true);
@@ -4494,6 +4531,120 @@ $('fontFile').onchange = async e => {
     onChange('font');
   } catch (err) { status('Could not read that font file. Use a .ttf, .otf or .woff font (' + err.message + ').', true); }
 };
+
+/* ---------------- hover zoom: a bigger look at a spacer bead, social icon or emoji in the pickers ---------------- */
+{
+  const zoom = $('hoverZoom'), big = zoom.querySelector('.big'), cap = zoom.querySelector('.cap');
+  const SEL = '[data-ins], [data-bp], #socialGrid button, #emojiList button';
+  let target = null, timer = 0;
+  const hide = () => { clearTimeout(timer); timer = 0; target = null; zoom.hidden = true; big.replaceChildren(); };
+  function show(b) {
+    const r = b.getBoundingClientRect(), k = Math.min(5, 150 / Math.max(r.width, r.height));
+    const clone = b.cloneNode(true), cs = getComputedStyle(b);
+    // the copy sits outside the picker, so it takes the original's own look (the emoji's font size, the cell's border and colours)
+    for (const pr of ['font', 'color', 'background', 'border', 'borderRadius', 'padding', 'lineHeight', 'display', 'alignItems', 'justifyContent']) clone.style[pr] = cs[pr];
+    clone.removeAttribute('id'); clone.hidden = false; clone.tabIndex = -1; Object.assign(clone.style, { width: r.width + 'px', height: r.height + 'px', margin: '0', transform: `scale(${k})`, transformOrigin: '0 0' });
+    const holder = document.createElement('div'); holder.className = b.parentElement?.className || ''; // keeps the grid's own look (square beads, spacer colours)
+    holder.style.cssText = 'position:absolute;left:0;top:0'; holder.append(clone);
+    big.style.cssText = `width:${r.width * k}px;height:${r.height * k}px`;
+    big.replaceChildren(holder);
+    cap.textContent = (b.dataset.label || b.dataset.name || b.title || '').replace(/\s*\(\[.*\]\)$/, '');
+    zoom.hidden = false;
+    const w = zoom.offsetWidth, h = zoom.offsetHeight;
+    zoom.style.left = Math.max(8, Math.min(r.left + r.width / 2 - w / 2, innerWidth - w - 8)) + 'px';
+    zoom.style.top = (r.top - h - 8 >= 8 ? r.top - h - 8 : Math.min(r.bottom + 8, innerHeight - h - 8)) + 'px';
+  }
+  document.addEventListener('mouseover', ev => {
+    const b = ev.target.closest?.(SEL);
+    if (b === target) return;
+    hide();
+    if (!b || b.disabled) return;
+    target = b; timer = setTimeout(() => { if (target === b && b.isConnected) show(b); }, 150);
+  });
+  for (const t of ['pointerdown', 'dragstart', 'wheel', 'keydown', 'blur']) addEventListener(t, hide, true);
+  addEventListener('scroll', hide, true);
+}
+
+/* ---------------- AMS strip on the Colours tab ----------------
+   The tab shows the filaments loaded in the printer's AMS (one colour per slot, remembered in this browser). Each part of a bead
+   (bead, letter, spacer detail, spacer beads, outline) picks one of those slots: its colour and filament slot follow from the
+   choice. The colour and slot inputs stay in the page (hidden) as the stored settings, so links, undo and export work as before. */
+const AMS_LS = 'strung.ams';
+const AMS_PARTS = [['Bead', 'beadExt', 'beadColor', 'Bead'], ['Letter', 'letterExt', 'letterColor', 'Letter'], ['Spacer detail', 'detailExt', 'detailColor', 'Detail'],
+  ['Spacer beads', 'accentExt', 'accentColor', 'Spacer'], ['Outline', 'moatExt', 'moatColor', 'Outline']];
+const amsActive = p => AMS_PARTS.filter(r => (r[1] !== 'moatExt' || hasMoat(p)) && (r[1] !== 'detailExt' || p.detailOwn));
+const amsStore = () => { try { localStorage.setItem(AMS_LS, JSON.stringify(amsSlots)); } catch {} };
+function amsPicker(i) {
+  if (!amsInputs[i]) {
+    const el = document.createElement('input');
+    el.type = 'color'; el.className = 'colNative'; el.tabIndex = -1; el.setAttribute('aria-label', `AMS slot ${i + 1} colour`);
+    el.addEventListener('input', () => amsSetSlot(i, el.value));
+    $('amsPickers').append(el); amsInputs[i] = el;
+  }
+  return amsInputs[i];
+}
+function amsSetSlot(i, hex) {
+  hex = hex.toLowerCase(); amsSlots[i] = hex; amsStore();
+  const p = readParams(); let last = null;
+  for (const r of amsActive(p)) if (p[r[1]] === i + 1 && String(p[r[2]]).toLowerCase() !== hex) { $(r[2]).value = hex; last = r[2]; }
+  if (last) onChange(last); else renderAms();
+}
+function amsPick(r, n) {
+  if (r[1] === 'detailExt') $('detailOwn').checked = true; // until a slot is picked, spacer detail follows the Letter slot
+  $(r[1]).value = n; $(r[2]).value = amsSlots[n - 1]; onChange(r[1]); }
+function renderAms() {
+  const view = $('amsView'); if (!view) return;
+  const p = readParams(), parts = amsActive(p);
+  if (!amsSlots) {
+    try { const a = JSON.parse(localStorage.getItem(AMS_LS)); if (Array.isArray(a) && a.length && a.every(c => /^#[0-9a-f]{6}$/i.test(c))) amsSlots = a.slice(0, 16); } catch {}
+    if (!amsSlots) amsSlots = [defaultOf('beadColor'), defaultOf('letterColor'), defaultOf('accentColor'), defaultOf('moatColor')];
+  }
+  const need = Math.min(16, Math.ceil(Math.max(4, amsSlots.length, ...AMS_PARTS.map(r => p[r[1]] || 0)) / 4) * 4);
+  while (amsSlots.length < need) amsSlots.push('#ffffff');
+  // the page's settings win: a slot shows the colour its first part prints in (a link or file may carry colours this browser has not seen)
+  const seen = new Set();
+  for (const r of parts) { const n = p[r[1]]; if (n >= 1 && n <= amsSlots.length && !seen.has(n)) { seen.add(n); amsSlots[n - 1] = String(p[r[2]]).toLowerCase(); } }
+  // saved only when the user edits a slot (amsSetSlot, + AMS unit, Remove last unit): opening someone's link or Reset everything
+  // shows the colours that link or the defaults use, and leaves the AMS remembered in this browser alone
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const frag = document.createDocumentFragment(), box = el('div', 'box'), parts_ = el('div', 'parts');
+  for (let u = 0; u < amsSlots.length / 4; u++) {
+    const unit = el('div', 'unit'), slots = el('div', 'slots');
+    for (let k = 0; k < 4; k++) {
+      const i = u * 4 + k, hex = amsSlots[i], slot = el('div', 'slot'), b = el('button', 'spool');
+      b.type = 'button'; b.style.background = hex; b.title = `Slot ${i + 1}: ${colName(hex)}. Click to change the filament loaded here.`; b.setAttribute('aria-label', b.title);
+      const inp = amsPicker(i); inp.value = hex;
+      b.onclick = () => colOpen(inp, b, `Slot ${i + 1}`);
+      slot.append(b, el('span', 'no', String(i + 1)), el('span', 'nm', colName(hex)), el('span', 'use', [...parts.filter(r => p[r[1]] === i + 1).map(r => r[3]), ...(!p.detailOwn && p.letterExt === i + 1 ? ['Detail'] : [])].join(', ')));
+      slots.append(slot);
+    }
+    unit.append(slots); box.append(unit);
+  }
+  const ctl = el('div', 'ctl'), add = el('button', 'ghost small', '+ AMS unit'), del = el('button', 'ghost small', 'Remove last unit');
+  add.type = del.type = 'button';
+  add.disabled = amsSlots.length >= 16;
+  del.disabled = amsSlots.length <= 4 || Math.max(...AMS_PARTS.map(r => p[r[1]] || 0)) > amsSlots.length - 4;
+  del.title = del.disabled && amsSlots.length > 4 ? 'A part still uses a slot in that unit' : '';
+  add.onclick = () => { for (let i = 0; i < 4; i++) amsSlots.push('#ffffff'); amsStore(); renderAms(); };
+  del.onclick = () => { amsSlots.length -= 4; amsStore(); renderAms(); };
+  ctl.append(add, del); box.append(ctl);
+  for (const r of AMS_PARTS) {
+    if (r[1] === 'moatExt' && !hasMoat(p)) continue;
+    const row = el('div', 'part'), pick = el('div', 'pick'), cur = r[1] === 'detailExt' && !p.detailOwn ? p.letterExt : p[r[1]];
+    row.append(el('span', 'lab', r[0]));
+    for (let n = 1; n <= amsSlots.length; n++) {
+      const b = el('button', cur === n ? 'on' : '', String(n));
+      b.type = 'button'; b.style.background = amsSlots[n - 1];
+      b.title = `${r[0]}: slot ${n}, ${colName(amsSlots[n - 1])}`; b.setAttribute('aria-label', b.title); b.setAttribute('aria-pressed', String(cur === n));
+      b.onclick = () => amsPick(r, n);
+      pick.append(b);
+    }
+    row.append(pick);
+    parts_.append(row);
+  }
+  frag.append(box, parts_);
+  view.replaceChildren(frag);
+}
 
 /* ---------------- settings persistence ---------------- */
 const LS = 'strung.v1'; // storage keys keep the old project name, so saved settings carry over

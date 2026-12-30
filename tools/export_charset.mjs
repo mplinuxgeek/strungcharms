@@ -4,9 +4,10 @@
 // double-sided ones print face up. Letter beads are always 50 mm across and 14 mm thick; the script stops if a set is not.
 //   charset: the full character set (A to Z, 0 to 9, symbols including apostrophes/punctuation, 2026–2028 year beads,
 //            and a stock of emoji) plus one of every spacer bead, which go on their own plate; every other setting is the page default
+//   greek:   the Greek alphabet, capitals and lowercase (Lato Black, the only heavy font here with Greek), with the settings of the share link in SETS below
 //   emoji:   a big set of emoji faces, hearts and more, with the settings of the share link in SETS below
 //
-//   node tools/export_charset.mjs [output dir] [--printer a1,p1s,x1c,p2s,h2s] [--set charset,emoji]
+//   node tools/export_charset.mjs [output dir] [--printer a1,p1s,x1c,p2s,h2s] [--set charset,emoji,greek] [--curve 2-24]
 //
 // Output dir defaults to ~/Downloads. Without --printer it exports for every printer below, and without --set every set.
 // One file per set, printer and variant, e.g. strungcharms_p1s_vertical_double_sided.3mf (charset) or
@@ -44,6 +45,7 @@ const LINES = ['ABCDEFGHIJKLM', 'NOPQRSTUVWXYZ', '0123456789', "!@#$?&*=-'’.,+
 const SETS = {
   charset: ['', 'name=A&diameter=50&thick=14', LINES, { letterMode: 'inlay', splitPlates: true }],
   emoji: ['emoji_', 'name=%F0%9F%98%80%F0%9F%98%83%F0%9F%98%84%F0%9F%98%81%F0%9F%98%86%F0%9F%98%85%F0%9F%A4%A3%F0%9F%98%82%F0%9F%99%82%F0%9F%AB%A0%F0%9F%98%89%F0%9F%98%8A%F0%9F%98%87%F0%9F%A5%B0%F0%9F%98%8D%0A%F0%9F%A4%A9%F0%9F%98%98%F0%9F%98%97%E2%98%BA%F0%9F%98%9A%F0%9F%98%99%F0%9F%A5%B2%F0%9F%98%8B%F0%9F%98%9B%F0%9F%98%9C%F0%9F%A4%AA%F0%9F%98%9D%F0%9F%A4%91%F0%9F%A4%97%F0%9F%A4%AD%0A%F0%9F%AB%A2%F0%9F%AB%A3%F0%9F%A4%AB%F0%9F%A4%94%F0%9F%AB%A1%F0%9F%A4%90%F0%9F%A4%A8%F0%9F%98%90%F0%9F%98%91%F0%9F%98%B6%F0%9F%AB%A5%F0%9F%98%8F%F0%9F%98%92%F0%9F%99%84%F0%9F%98%AC%0A%F0%9F%A4%A5%F0%9F%AB%A8%F0%9F%98%8C%F0%9F%98%94%F0%9F%98%AA%F0%9F%A4%A4%F0%9F%98%B4%F0%9F%98%B7%F0%9F%A4%92%F0%9F%A4%95%F0%9F%A4%A2%F0%9F%A4%AE%F0%9F%A4%A7%F0%9F%A5%B5%F0%9F%A5%B6%0A%F0%9F%A5%B4%F0%9F%98%B5%F0%9F%A4%AF%F0%9F%A4%A0%F0%9F%A5%B3%F0%9F%A5%B8%F0%9F%98%8E%F0%9F%A4%93%F0%9F%A7%90%F0%9F%98%95%F0%9F%AB%A4%F0%9F%98%9F%F0%9F%99%81%E2%98%B9%F0%9F%98%AE%0A%F0%9F%98%AF%F0%9F%98%B2%F0%9F%98%B3%F0%9F%A5%BA%F0%9F%A5%B9%F0%9F%98%A6%F0%9F%98%A7%F0%9F%98%A8%F0%9F%98%B0%F0%9F%98%A5%F0%9F%98%A2%F0%9F%98%AD%F0%9F%98%B1%F0%9F%98%96%F0%9F%98%A3%0A%F0%9F%98%9E%F0%9F%98%93%F0%9F%98%A9%F0%9F%98%AB%F0%9F%A5%B1%F0%9F%98%A4%F0%9F%98%A1%F0%9F%98%A0%F0%9F%A4%AC%F0%9F%98%88%F0%9F%91%BF%F0%9F%92%80%E2%98%A0%F0%9F%92%A9%F0%9F%A4%A1%0A%F0%9F%91%B9%F0%9F%91%BA%F0%9F%91%BB%F0%9F%91%BD%F0%9F%91%BE%F0%9F%A4%96%F0%9F%98%BA%F0%9F%98%B8%F0%9F%98%B9%F0%9F%98%BB%F0%9F%98%BC%F0%9F%98%BD%F0%9F%99%80%F0%9F%98%BF%F0%9F%98%BE%0A%F0%9F%92%98%F0%9F%92%9D%F0%9F%92%96%F0%9F%92%97%F0%9F%92%93%F0%9F%92%9E%F0%9F%92%95%F0%9F%92%94%F0%9F%A4%8D%F0%9F%92%8B%F0%9F%92%AF%F0%9F%92%A5%F0%9F%92%AB%F0%9F%92%A6%F0%9F%92%A8&font=Luckiest+Guy&backLetter=1&plate=p1&diameter=50&thick=14', null, {}],
+  greek: ['greek_', 'name=%CE%91%CE%B1%CE%92%CE%B2%CE%93%CE%B3%CE%94%CE%B4%CE%95%CE%B5%CE%96%CE%B6%0A%CE%97%CE%B7%CE%98%CE%B8%CE%99%CE%B9%CE%9A%CE%BA%CE%9B%CE%BB%CE%9C%CE%BC%0A%CE%9D%CE%BD%CE%9E%CE%BE%CE%9F%CE%BF%CE%A0%CF%80%CE%A1%CF%81%CE%A3%CF%83%CF%82%0A%CE%A4%CF%84%CE%A5%CF%85%CE%A6%CF%86%CE%A7%CF%87%CE%A8%CF%88%CE%A9%CF%89&font=Lato+Black&upper=0&plate=p1&diameter=50&thick=14', null, {}],
 };
 const args = process.argv.slice(2);
 const listArg = (flag, all, what) => {
@@ -52,6 +54,9 @@ const listArg = (flag, all, what) => {
   if (bad.length || !list.length) { console.error(`Unknown ${what} ${bad.join(', ')}. Choose from: ${Object.keys(all).join(', ')}`); process.exit(1); }
   return list;
 };
+// --curve N: the page's "Letter smoothness" (curve segments per letter curve, default 8); fewer makes smaller files
+const ci = args.indexOf('--curve'), curve = ci < 0 ? 0 : +args.splice(ci, 2)[1];
+if (ci >= 0 && !(curve >= 2 && curve <= 24)) { console.error('--curve takes a number from 2 to 24'); process.exit(1); }
 const printers = listArg('--printer', PRINTERS, 'printer'), sets = listArg('--set', SETS, 'set');
 const OUT = resolve(args[0] || join(homedir(), 'Downloads'));
 const VARIANTS = [ // [file name part, cord hole axis, letter on both faces]
@@ -141,7 +146,7 @@ try {
         e.dispatchEvent(new Event('input', { bubbles: true })); e.dispatchEvent(new Event('change', { bubbles: true })); };
       const lines = ${JSON.stringify(lines)}, spacers = [...document.querySelectorAll('[data-ins]')].map(b => b.dataset.ins).join('');
       const name = lines ? lines.concat(spacers).join('\\n') : $('name').value;
-      for (const [id, v] of Object.entries(${JSON.stringify(extra)})) set(id, v);
+      for (const [id, v] of Object.entries(${JSON.stringify(curve ? { ...extra, curveSeg: curve } : extra)})) set(id, v);
       set('holeAxis', ${JSON.stringify(axis)}); set('backLetter', ${both}); set('faceDown', ${!both}); set('bblPrinter', ${JSON.stringify(printer)});
       if (lines) set('name', name);
       const sleep = ms => new Promise(r => setTimeout(r, ms));
